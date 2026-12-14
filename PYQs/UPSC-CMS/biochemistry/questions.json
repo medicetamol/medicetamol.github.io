@@ -1,0 +1,41 @@
+[
+  {
+    "id": "CMSBC001",
+    "y": 2026,
+    "t": "MOL",
+    "q": "Consider the following statements with regard to point mutations :\n1. If a purine is replaced by another purine, it is called 'transition'.\n2. If a purine is replaced by a pyrimidine, it is called 'transversion'.\n3. If a pyrimidine is replaced by another pyrimidine, it is called 'transversion'.\nWhich of the statements given above are correct ?",
+    "o": [
+      "1 and 2 only",
+      "2 and 3 only",
+      "1 and 3 only",
+      "1, 2 and 3"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSBC002",
+    "y": 2026,
+    "t": "MOL",
+    "q": "Which one of the following terms correctly denotes the mechanism and phenotypic changes that are not a result of variation in the underlying DNA sequence, but are caused by secondary modifications of DNA or histones in response to other heritable or environmental influences ?",
+    "o": [
+      "Pleiotropy",
+      "Epigenetics",
+      "Co-dominance",
+      "Epistasis"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSBC003",
+    "y": 2026,
+    "t": "VIT",
+    "q": "Casal's Necklace is a characteristic erythema seen in deficiency of which one of the following vitamins ?",
+    "o": [
+      "Thiamin",
+      "Riboflavin",
+      "Niacin",
+      "Pyridoxine"
+    ],
+    "a": 2
+  }
+]

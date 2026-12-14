@@ -1,0 +1,34 @@
+[
+  {
+    "id": "CMSPM001",
+    "e": "Metoclopramide ↑es methemoglobinemia in children: cyanosis c̅ normal PaO2 but low SpO2."
+  },
+  {
+    "id": "CMSPM002",
+    "e": "Aspirin - antiplatelet; Enoxaparin - anticoagulant (LMWH); Dabigatran - direct thrombin inhibitor; Alteplase - thrombolytic."
+  },
+  {
+    "id": "CMSPM003",
+    "e": "Vancomycin rapid infusion → histamine release → Red man syndrome."
+  },
+  {
+    "id": "CMSPM004",
+    "e": "Long-acting analogues: glargine, detemir, degludec.\nLispro is rapid-acting."
+  },
+  {
+    "id": "CMSPM005",
+    "e": "Pegvisomant = GH receptor antagonist.\nOctreotide, lanreotide, pasireotide = somatostatin analogues."
+  },
+  {
+    "id": "CMSPM006",
+    "e": "Thyroxine causes weight loss (↑ metabolism).\nSulfonylureas, steroids and β-blockers cause weight gain."
+  },
+  {
+    "id": "CMSPM007",
+    "e": "Teriparatide = recombinant PTH (1-34) fragment: daily subcutaneous, anabolic - stimulates new bone formation.\nRANKL inhibition is denosumab."
+  },
+  {
+    "id": "CMSPM008",
+    "e": "Metoprolol - β-blocker; Telmisartan - ARB; Enalapril - ACE inhibitor; Eplerenone - aldosterone antagonist."
+  }
+]

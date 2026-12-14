@@ -1,0 +1,80 @@
+[
+  {
+    "id": "CMSGS001",
+    "y": 2026,
+    "t": "PDS",
+    "q": "A newborn delivered at 37 weeks gestation and birth weight 2.7 kg, presents at 12 h of life with bilious vomiting. On examination, RR is 36/m, HR is 110/m, CRT is < 3s, and there is abdominal distention. Abdominal radiograph reveals multiple air-fluid levels with absent distal gas pattern. The most likely etiology is :",
+    "o": [
+      "Malrotation leading to volvulus",
+      "Congenital hypertrophic pyloric stenosis",
+      "Jejunal-ileal atresia",
+      "Necrotizing enterocolitis"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGS002",
+    "y": 2026,
+    "t": "PDS",
+    "q": "Consider the following statements regarding the management of trachea-esophageal fistula in neonates :\n1. The baby should be nursed in prone position.\n2. The neonate should be kept nil per orally and started on intravenous fluids.\n3. The neonate needs continuous oral suction using a slow suction device.\n4. Surgery should be planned once the neonate attains 2.5 kg weight.\nWhich of the statements given above are correct ?",
+    "o": [
+      "1 and 2 only",
+      "1, 2 and 3",
+      "2 and 3 only",
+      "3 and 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGS003",
+    "y": 2026,
+    "t": "PDS",
+    "q": "[Image: Neonatal abdominal radiograph.] A neonate is noted to have bilious vomiting at 6 hours of life with abdominal distention. An X-ray is ordered (see image). The most likely diagnosis is :",
+    "o": [
+      "Pyloric stenosis",
+      "Esophageal atresia",
+      "Duodenal atresia",
+      "Hirschsprung's disease"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGS004",
+    "y": 2026,
+    "t": "GNS",
+    "q": "Consider the following statements regarding gas gangrene :\n1. It is caused by clostridial species, e.g., Clostridium perfringens.\n2. It is characterized by foul-smelling, painful wound containing serosanguineous discharge and gas bubbles.\n3. It requires an aerobic environment and affects sites which are richly supplied with blood.\n4. Radical amputation carries a high risk of advancing the infection to healthy tissue and is strictly contraindicated.\nWhich of the statements given above are correct ?",
+    "o": [
+      "1 and 2",
+      "2 and 3",
+      "3 and 4",
+      "1 and 4"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGS005",
+    "y": 2026,
+    "t": "GIS",
+    "q": "The presence of which of the following is suggestive of metastatic spread of an underlying gastrointestinal malignancy ?\n1. Krukenberg Tumour\n2. Virchow's Node\n3. Meigs' Syndrome\n4. Sister Mary Joseph's Nodule\nSelect the correct answer using the code given below :",
+    "o": [
+      "1, 2 and 3",
+      "1, 2 and 4",
+      "1, 3 and 4",
+      "2, 3 and 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGS006",
+    "y": 2026,
+    "t": "TCC",
+    "q": "[Image: CT chest of a trauma patient.] A 22-year-old male presents with left-sided chest pain and breathlessness after a road traffic accident. Examination reveals absent left-sided breath sounds. CT Chest image is shown below. What is the diagnosis of this patient ?",
+    "o": [
+      "Pneumothorax",
+      "Pleural effusion",
+      "Lung cavity",
+      "Bowel loops herniation"
+    ],
+    "a": 0
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "CMSOP001",
+    "y": 2026,
+    "t": "RTV",
+    "q": "Retinal ischaemia, flame-shaped haemorrhages and cotton-wool exudates are fundoscopy findings in which of the following grades of hypertensive retinopathy ?\n1. Grade 1\n2. Grade 2\n3. Grade 3\n4. Grade 4\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 and 2 only",
+      "3 and 4 only",
+      "2, 3 and 4 only",
+      "1, 2, 3 and 4"
+    ],
+    "a": 1
+  }
+]

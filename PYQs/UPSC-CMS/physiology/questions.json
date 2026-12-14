@@ -1,0 +1,15 @@
+[
+  {
+    "id": "CMSPH001",
+    "y": 2026,
+    "t": "ENR",
+    "q": "Consider the following statements regarding glucagon-like peptide-1 (GLP-1) and gastric inhibitory polypeptide (GIP) :\n1. GLP-1 is an incretin hormone.\n2. GIP is an incretin hormone.\n3. GLP-1 is released from gastrointestinal 'L-cells'.\n4. GIP is released from gastrointestinal 'M-cells'.\nWhich of the statements given above are correct ?",
+    "o": [
+      "1 and 2 only",
+      "1, 2 and 3",
+      "3 and 4 only",
+      "2, 3 and 4"
+    ],
+    "a": 1
+  }
+]

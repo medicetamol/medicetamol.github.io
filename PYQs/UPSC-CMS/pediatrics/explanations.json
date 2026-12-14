@@ -1,0 +1,62 @@
+[
+  {
+    "id": "CMSPD001",
+    "e": "HIV child c̅ CD4 >25% (non-severe immunosuppression): inactivated vaccines (Hep B) safe; IPV preferred over OPV.\nMMR is contraindicated only in severe immunosuppression."
+  },
+  {
+    "id": "CMSPD002",
+    "e": "MUAC 11.5–<12.5 cm = moderate acute malnutrition; severe palmar pallor = severe anemia."
+  },
+  {
+    "id": "CMSPD003",
+    "e": "Extensive mouth ulcers (also corneal clouding / deep ulcers) = severe complicated measles in IMNCI."
+  },
+  {
+    "id": "CMSPD004",
+    "e": "Term baby c̅ gasping after initial steps → PPV c̅ bag and mask using room air (21% O2)."
+  },
+  {
+    "id": "CMSPD005",
+    "e": "Pink/'brick-dust' diaper staining on day 3-4 in a well baby = urate crystals."
+  },
+  {
+    "id": "CMSPD006",
+    "e": "Hypothermia causes metabolic acidosis (anaerobic metabolism), not alkalosis.\nAlso ↑es hypoglycemia, hyperbilirubinemia, hypoxemia."
+  },
+  {
+    "id": "CMSPD007",
+    "e": "Trivandrum Development Screening Chart is for 0-2 years only - not suitable at 3 years.\nBaroda (0-30 mo) also falls short; ASQ and Denver II cover this age."
+  },
+  {
+    "id": "CMSPD008",
+    "e": "DQ = developmental age/chronological age × 100.\nDQ 62.5 = developmental age 5 yr in an 8-yr-old (5/8 × 100)."
+  },
+  {
+    "id": "CMSPD009",
+    "e": "Croup c̅ stridor and retractions: nebulized adrenaline gives rapid relief (along c̅ dexamethasone)."
+  },
+  {
+    "id": "CMSPD010",
+    "e": "Infantile spasms in tuberous sclerosis → vigabatrin (GABA transaminase inhibitor) is the drug of choice."
+  },
+  {
+    "id": "CMSPD011",
+    "e": "Fever, pancytopenia, ↑ ferritin, ↓ fibrinogen, ↑ triglycerides, organomegaly = HLH."
+  },
+  {
+    "id": "CMSPD012",
+    "e": "L-asparaginase ↑es risk of acute pancreatitis; Cullen's sign = hemorrhagic pancreatitis."
+  },
+  {
+    "id": "CMSPD013",
+    "e": "Tumour lysis syndrome (↑K, ↓Ca, ↑creatinine): rasburicase rapidly ↓es uric acid."
+  },
+  {
+    "id": "CMSPD014",
+    "e": "Donor milk: voluntary, unpaid, screened; pasteurized donor milk ↓es NEC.\nIt is not non-inferior to mother's own milk."
+  },
+  {
+    "id": "CMSPD015",
+    "e": "Lennox-Gastaut: multiple seizure types + intellectual disability + slow (<3 Hz) spike-and-wave on EEG."
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "CMSDR001",
+    "y": 2026,
+    "t": "MSD",
+    "q": "Which one of the following correctly denotes a flat, coloured lesion, < 2 cm in diameter, not raised above the surface of the surrounding skin ?",
+    "o": [
+      "Macule",
+      "Patch",
+      "Papule",
+      "Nodule"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSDR002",
+    "y": 2026,
+    "t": "PAP",
+    "q": "Wickham's striae are typically seen in which one of the following diseases ?",
+    "o": [
+      "Iron-deficiency anemia",
+      "Psoriasis",
+      "Lichen planus",
+      "Pityriasis versicolor"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSDR003",
+    "y": 2026,
+    "t": "FVI",
+    "q": "Consider the following statements regarding Molluscum contagiosum :\n1. It is caused by Papilloma virus skin infection.\n2. It occurs frequently in immunosuppressed patients.\n3. Lesions are dome-shaped, umbilicated, skin-coloured papules with central punctum.\n4. Gently squeezing the lesions with forceps after bathing can hasten resolution.\nWhich of the statements given above are correct ?",
+    "o": [
+      "1, 2 and 3",
+      "1, 2 and 4",
+      "1, 3 and 4",
+      "2, 3 and 4"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSDR004",
+    "y": 2026,
+    "t": "PAP",
+    "q": "Which one of the following refers to the appearance of punctate bleeding spots on scraping the surface of a skin lesion ?",
+    "o": [
+      "Punshi's sign",
+      "Barnett's sign",
+      "Gottron's sign",
+      "Auspitz's sign"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSDR005",
+    "y": 2026,
+    "t": "BLA",
+    "q": "Which one of the following can be classically elicited in a patient of Staphylococcal scalded skin syndrome ?",
+    "o": [
+      "Auspitz sign",
+      "Koebner phenomenon",
+      "Gottron's sign",
+      "Nikolsky sign"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSDR006",
+    "y": 2026,
+    "t": "STI",
+    "q": "A 25-year-old male presents with complaints of urethral discharge and dysuria for the past 1 week. The discharge was scant and mucoid for a few days but he reports profuse and yellowish discharge since 2 days. Gram staining of the urethral discharge reveals gram-negative intracellular monococci and diplococci. On further questioning, he gives a history of unprotected sexual intercourse 15 days ago. Which one of the following conditions will be your most probable diagnosis ?",
+    "o": [
+      "Gonorrhea",
+      "Chancroid",
+      "Syphilis",
+      "Lymphogranuloma venereum"
+    ],
+    "a": 0
+  }
+]

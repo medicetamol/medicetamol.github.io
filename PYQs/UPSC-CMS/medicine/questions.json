@@ -1,0 +1,730 @@
+[
+  {
+    "id": "CMSGM001",
+    "y": 2026,
+    "t": "HML",
+    "q": "A 26-year-old female complains of severe fatigue and myalgia. Examination reveals pallor and mild splenomegaly. Haematological investigations are shown below :\nHaemoglobin – 10 g/dL\nPeripheral smear – Microcytic hypochromic picture with anisocytosis\nReticulocyte count – 5%\nSerum ferritin – 300 microgram/L\nWhat is the most likely underlying diagnosis ?",
+    "o": [
+      "Iron deficiency",
+      "Folic acid deficiency",
+      "Vitamin B12 deficiency",
+      "β-Thalassemia"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM002",
+    "y": 2026,
+    "t": "HML",
+    "q": "Which of the following infectious agents are associated with the development of lymphoid malignancies ?\n1. HIV\n2. Hepatitis B\n3. Hepatitis C\nSelect the correct answer using the code given below :",
+    "o": [
+      "1, 2 and 3",
+      "1 and 2 only",
+      "1 and 3 only",
+      "2 and 3 only"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM003",
+    "y": 2026,
+    "t": "HML",
+    "q": "Which of the following statements regarding Blood component transfusion related acute lung injury are correct ?\n1. Transfusion related acute lung injury (TRALI) usually manifests within 6 hours of transfusion.\n2. Risk factors for TRALI include high titre anti-HLA class II antibodies in donor plasma.\n3. TRALI due to cytokines or chemokines can occur even in the absence of HLA mediated interactions.\nSelect the answer using the code given below :",
+    "o": [
+      "1, 2 and 3",
+      "1 and 2 only",
+      "1 and 3 only",
+      "2 and 3 only"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM004",
+    "y": 2026,
+    "t": "NRL",
+    "q": "Which of the following features are present in Locked-in syndrome ?\n1. Cerebral cortex is intact.\n2. Bilateral motor tracts are damaged.\n3. Some response to verbal stimuli may be present.\n4. Limb movement occurs in response to noxious stimuli.\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 and 4",
+      "1 and 2 only",
+      "2, 3 and 4",
+      "1, 2 and 3"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM005",
+    "y": 2026,
+    "t": "RHU",
+    "q": "Which of the following classical disease-modifying anti-rheumatic drugs is/are considered safe for use during pregnancy ?\n1. Methotrexate\n2. Sulfasalazine\n3. Hydroxychloroquine\n4. Leflunomide\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 only",
+      "1 and 3 only",
+      "2 and 3",
+      "1, 3 and 4"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM006",
+    "y": 2026,
+    "t": "IFD",
+    "q": "A 35-year-old female presents with generalized muscle rigidity, difficulty in swallowing and laryngeal spasms for the past one week. She has developed trismus over the past 2 days and has a pulse rate of 130 beats/minute and a respiratory rate of 35 breaths/minute on presentation. She gives a history of getting her ears pierced from a roadside jewellery seller 2 weeks ago. What is the most probable diagnosis ?",
+    "o": [
+      "Enteric fever",
+      "Pertussis",
+      "Diphtheria",
+      "Tetanus"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM007",
+    "y": 2026,
+    "t": "END",
+    "q": "Consider the following statements regarding 'Factitious Thyrotoxicosis' :\n1. Induced when patients consume excessive amounts of levothyroxine.\n2. The exogenous levothyroxine supresses secretion of pituitary TSH (thyroid-stimulating hormone).\n3. Serum thyroglobulin level is elevated.\n4. T4 : T3 ratio is high.\nWhich of the statements given above are correct ?",
+    "o": [
+      "1, 2 and 3",
+      "1, 2 and 4",
+      "1, 3 and 4",
+      "2, 3 and 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM008",
+    "y": 2026,
+    "t": "END",
+    "q": "Deficiency of which of the following mineral(s) can lead to hypocalcemia by impairing the ability of the parathyroid gland to secrete parathyroid hormone ?\n1. Phosphate\n2. Magnesium\n3. Sodium\n4. Potassium\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 and 2",
+      "2 only",
+      "3 and 4",
+      "3 only"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM009",
+    "y": 2026,
+    "t": "END",
+    "q": "Which one of the following levels of hypoglycaemia corresponds to a blood glucose level of 50 mg/dL leading to cognitive impairment and need for corrective treatment ?",
+    "o": [
+      "Level 0",
+      "Level 1",
+      "Level 2",
+      "Level 3"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM010",
+    "y": 2026,
+    "t": "END",
+    "q": "Liquorice misuse, by inhibiting 11 beta-hydroxysteroid dehydrogenase type 2 enzyme, can cause a condition which resembles the clinical features of :",
+    "o": [
+      "Gonadotropin excess",
+      "Thyrotropin excess",
+      "Mineralocorticoid excess",
+      "Parathyroid hormone excess"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM011",
+    "y": 2026,
+    "t": "END",
+    "q": "Which of the following statements regarding Autoimmune Polyendocrine Syndromes (APS) is/are correct ?\n1. APS Type 1 is more common than APS Type 2.\n2. APS Type 1 is inherited as an autosomal recessive condition.\n3. APS Type 2 is inherited as an autosomal dominant condition.\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 only",
+      "1 and 2 only",
+      "2 and 3 only",
+      "1, 2 and 3"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM012",
+    "y": 2026,
+    "t": "NRL",
+    "q": "Which of the following are the clinical features of multiple sclerosis ?\n1. Loss or blurring of vision\n2. Tingling in limbs on neck flexion\n3. Generalized tonic-clonic seizures\n4. Gait ataxia\nSelect the correct answer using the code given below :",
+    "o": [
+      "1, 2 and 4",
+      "2, 3 and 4",
+      "2 and 4 only",
+      "1 and 3"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM013",
+    "y": 2026,
+    "t": "NRL",
+    "q": "A 42-year-old labourer developed a sudden, severe and persistent headache, accompanied by vomiting and neck pain. He was evaluated at the nearest hospital where an emergency computed tomography was negative for stroke. Which one of the following investigations is best to confirm the diagnosis ?",
+    "o": [
+      "Electroencephalogram",
+      "Carotid Doppler",
+      "Lumbar puncture after 12 hours",
+      "Upper gastrointestinal endoscopy"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM014",
+    "y": 2026,
+    "t": "NRL",
+    "q": "Consider the following pairs with respect to muscle channelopathies :\n(Channel) – (Muscle disease)\n1. Sodium – Paramyotonia congenita\n2. Calcium – Malignant hyperthermia\n3. Ryanodine receptor – Becker disease\n4. Chloride – Thomsen disease\nWhich of the pairs given above are correctly matched ?",
+    "o": [
+      "1, 2, 3 and 4",
+      "1, 3 and 4 only",
+      "1, 2 and 4 only",
+      "2 and 3 only"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM015",
+    "y": 2026,
+    "t": "NRL",
+    "q": "A 47-year-old man with a large frontoparietal lesion in the right hemisphere was asked to circle all the A's. Only targets on the right were circled. This is a manifestation of :",
+    "o": [
+      "Left hemispatial neglect",
+      "Simultanagnosia",
+      "Constructional apraxia",
+      "Alien hand syndrome"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM016",
+    "y": 2026,
+    "t": "NRL",
+    "q": "A 40-year-old man was found to have weakness of the right shoulder and arm 6 hours before presentation. This was followed by weakness of the ipsilateral leg, then left leg, followed by left arm (around-the-clock pattern). Where in the neuraxis is the lesion likely to be present ?",
+    "o": [
+      "Cerebral cortex",
+      "Foramen magnum",
+      "Midbrain",
+      "Pons"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM017",
+    "y": 2026,
+    "t": "NRL",
+    "q": "Which one of the following refers to agraphesthesia ?",
+    "o": [
+      "Inability to identify common objects by palpation recognising their shape, texture and size",
+      "Inability to recognize with eyes closed, letters or numbers drawn by the examiner's fingertip on the palm of the hand",
+      "Inability to discriminate two points set 3 mm apart on fingertips",
+      "Inability to stand and walk with both the eyes closed"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM018",
+    "y": 2026,
+    "t": "NRL",
+    "q": "Which one of the following is a type of Mitochondrial myopathy ?",
+    "o": [
+      "Myoclonic epilepsy with ragged red fibres",
+      "Familial focal epilepsy with variable foci",
+      "Sleep related hypermotor epilepsy",
+      "Severe myoclonic epilepsy of infancy"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM019",
+    "y": 2026,
+    "t": "END",
+    "q": "With regard to the treatment of phaeochromocytoma, beta-blocker should never be given before alpha-blocker because it may cause :",
+    "o": [
+      "Paradoxical rise in blood pressure due to unopposed alpha-mediated vasoconstriction",
+      "Paradoxical fall in blood pressure due to unopposed alpha-mediated vasoconstriction",
+      "Paradoxical rise in blood pressure due to unopposed alpha-mediated vasodilatation",
+      "Paradoxical fall in blood pressure due to unopposed alpha-mediated vasodilatation"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM020",
+    "y": 2026,
+    "t": "END",
+    "q": "Which of the following may be seen during clinical examination in a patient of Diabetes mellitus ?\n1. Necrobiosis lipoidica\n2. Charcot neuroarthropathy\n3. Exudative maculopathy\n4. Acanthosis nigricans\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 only",
+      "1 and 2 only",
+      "2 and 3 only",
+      "1, 2, 3 and 4"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM021",
+    "y": 2026,
+    "t": "NEP",
+    "q": "Sodium zirconium cyclosilicate and patiromer are commonly prescribed to chronic kidney disease patients because of their property of binding to which one of the following electrolytes ?",
+    "o": [
+      "Calcium",
+      "Sodium",
+      "Potassium",
+      "Phosphate"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM022",
+    "y": 2026,
+    "t": "NEP",
+    "q": "Calcium resonium, which is used to treat hyperkalaemia over a short-term in chronic kidney disease, is associated with the development of which one of the following conditions ?",
+    "o": [
+      "Prostatomegaly",
+      "Myocarditis",
+      "Renal Artery Stenosis",
+      "Bowel Necrosis"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM023",
+    "y": 2026,
+    "t": "NEP",
+    "q": "In multiple myeloma, monoclonal immunoglobulin light chains combine with Tamm – Horsfall protein precipitate in the renal tubules which leads to the development of which one of the following conditions ?",
+    "o": [
+      "IgA Nephropathy",
+      "Cast Nephropathy",
+      "Membranous Glomerulonephritis",
+      "Interstitial Nephritis"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM024",
+    "y": 2026,
+    "t": "NEP",
+    "q": "Multiple myeloma can cause proximal tubular injury due to light chain deposition in the tubular epithelium causing acquired Fanconi Syndrome. Which of the following are characteristic findings in this condition ?\n1. Little/no proteinuria\n2. Aminoaciduria\n3. Phosphaturia\n4. Glycosuria\nSelect the correct answer using the code given below :",
+    "o": [
+      "1, 2 and 3",
+      "1, 2 and 4",
+      "1, 3 and 4",
+      "2, 3 and 4"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM025",
+    "y": 2026,
+    "t": "NEP",
+    "q": "Which one of the following hereditary tubulo-interstitial kidney diseases, shows Autosomal Recessive pattern of inheritance ?",
+    "o": [
+      "Nephronophthisis",
+      "Juvenile hyperuricaemic nephropathy",
+      "Medullary cystic kidney disease type 1",
+      "Medullary cystic kidney disease type 2"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM026",
+    "y": 2026,
+    "t": "NEP",
+    "q": "Which one of the following is a contraindication of Renal Biopsy ?",
+    "o": [
+      "Nephritic syndrome",
+      "Acute renal injury of uncertain etiology",
+      "Uncontrolled hypertension",
+      "Renal transplant dysfunction"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM027",
+    "y": 2026,
+    "t": "NEP",
+    "q": "Anti-PLA2R antibodies, which are directed against the 'M-type phospholipase A2 receptor', are a key biomarker for which one of the following conditions ?",
+    "o": [
+      "Primary membranous nephropathy",
+      "IgA Nephropathy",
+      "Crescentic glomerulonephritis",
+      "Mesangioproliferative glomerulonephritis"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM028",
+    "y": 2026,
+    "t": "NEP",
+    "q": "Which one of the following stages of chronic kidney disease corresponds to a glomerular filtration rate of 55 mL/min/1.73 m² ?",
+    "o": [
+      "1",
+      "2",
+      "3A",
+      "3B"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM029",
+    "y": 2026,
+    "t": "NRL",
+    "q": "Which one of the following hereditary neuropathies is characterized by elevated serum 'phytanic acid' levels and manifests with the tetrad of peripheral neuropathy, retinitis pigmentosa, cerebellar ataxia and elevated protein concentration in cerebrospinal fluid ?",
+    "o": [
+      "Krabbe's disease",
+      "Fabry's disease",
+      "Tangier disease",
+      "Refsum's disease"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM030",
+    "y": 2026,
+    "t": "END",
+    "q": "Which one of the following is true regarding asymmetrical motor diabetic neuropathy ?",
+    "o": [
+      "Weakness and wasting of proximal muscles of lower limbs",
+      "Painless wasting of muscles",
+      "Hyper-exaggerated reflexes in the affected limb",
+      "Glucocorticoids are the treatment of choice"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM031",
+    "y": 2026,
+    "t": "GAS",
+    "q": "Infiltration of the small-intestine mucosa with foamy macrophages, which stain positive with Periodic Acid-Schiff (PAS) reagent, is a characteristic feature of which one of the following conditions ?",
+    "o": [
+      "Radiation enteropathy",
+      "Coeliac disease",
+      "Tropical sprue",
+      "Whipple's disease"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM032",
+    "y": 2026,
+    "t": "GAS",
+    "q": "Which one of the following is not a risk factor for the acquisition of chronic hepatitis C ?",
+    "o": [
+      "Intravenous drug abuse",
+      "Unscreened infected blood transfusion",
+      "Vertical transmission",
+      "Sharing food"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM033",
+    "y": 2026,
+    "t": "GAS",
+    "q": "Which one of the following is a predictor of liver fibrosis ?",
+    "o": [
+      "Serum transaminase levels",
+      "AST-to-Platelet Ratio Index",
+      "Coagulation profile",
+      "Serum albumin and pre-albumin"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM034",
+    "y": 2026,
+    "t": "GAS",
+    "q": "A 30-year-old female with irritable bowel syndrome presents with predominant symptom of diarrhea. Which of the following will be helpful in her treatment ?\n1. Loperamide\n2. Lactulose\n3. Lubiprostone\n4. Sorbitol\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 and 2",
+      "1 only",
+      "2 and 3",
+      "2 and 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM035",
+    "y": 2026,
+    "t": "GAS",
+    "q": "'Melanosis coli' (brownish discoloration of colonic mucosa) can occur due to the long-term consumption of which one of the following ?",
+    "o": [
+      "Stimulant laxatives",
+      "Non-steroidal anti-inflammatory drugs",
+      "Proton pump inhibitors",
+      "3rd generation cephalosporins"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM036",
+    "y": 2026,
+    "t": "GAS",
+    "q": "Patients suffering from which of the following condition(s) can get symptomatic relief by consuming a gluten-free diet ?\n1. Coeliac disease\n2. Peptic ulcer disease\n3. Dermatitis herpetiformis\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 only",
+      "1 and 3 only",
+      "2 and 3 only",
+      "1, 2 and 3"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM037",
+    "y": 2026,
+    "t": "GAS",
+    "q": "The '13C-urea breath test' and the 'faecal antigen test' are non-invasive techniques to diagnose infection with which one of the following ?",
+    "o": [
+      "Haemophilus influenzae",
+      "Leishmania donovani",
+      "Giardia lamblia",
+      "Helicobacter pylori"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM038",
+    "y": 2026,
+    "t": "GAS",
+    "q": "Consider the following statements regarding Ménétrier's disease :\n1. There is excessive production of Transforming Growth Factor-alpha (TGF-α).\n2. Majority of the patients present with features of protein-losing enteropathy.\n3. Mucus secreting cells are replaced by parietal and chief cells.\n4. The mucosal folds of the body and fundus of the stomach are greatly enlarged.\nWhich of the statements given above are correct ?",
+    "o": [
+      "1, 2 and 3",
+      "1, 2 and 4",
+      "1, 3 and 4",
+      "2, 3 and 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM039",
+    "y": 2026,
+    "t": "GAS",
+    "q": "Consider the following statements regarding 'Barrett's Oesophagus' :\n1. It is a pre-malignant condition.\n2. The normal columnar mucosa of lower oesophagus is replaced by squamous cells.\n3. It is an adaptive response to chronic gastro-oesophageal reflux.\nWhich of the statements given above is/are correct ?",
+    "o": [
+      "3 only",
+      "1 and 2 only",
+      "1 and 3 only",
+      "1, 2 and 3"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM040",
+    "y": 2026,
+    "t": "PUL",
+    "q": "A patient presented with pain on the left side of the chest. On examination, there was dullness on percussion on left infra-axillary area. X-ray Chest showed left opaque hemithorax. Which one of the following is an indication for tube thoracentesis in this case ?",
+    "o": [
+      "Presence of straw-coloured fluid",
+      "Pleural fluid pH > 7.2",
+      "Pleural fluid glucose < 60 mg/dL",
+      "Pleural fluid LDH < 600 IU/L"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM041",
+    "y": 2026,
+    "t": "PUL",
+    "q": "A patient with a history of smoking presents to the emergency with a complaint of breathlessness for the last two days. On examination, he was found to be cyanosed and had bilateral rhonchi. ABG was done, which shows :\npH : 7.12\nPaCO2 : 80 mmHg\nPaO2 : 46 mmHg\nHCO3– : 29 mEq/L\nBased on the history, clinical examination and ABG finding, the most likely diagnosis is :",
+    "o": [
+      "Pulmonary embolism",
+      "Pneumonia",
+      "COPD exacerbation",
+      "Pulmonary fibrosis"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM042",
+    "y": 2026,
+    "t": "PUL",
+    "q": "A patient with a history of chronic smoking presented with breathlessness for the last one year. On examination, there were bilateral rhonchi in the chest. The Chest X-ray was suggestive of hyper-inflated lung field. Which of the following parameters of the pulmonary function test are consistent with the diagnosis of chronic obstructive pulmonary disease in this case ?\n1. Decreased FEV1\n2. Increased diffusion capacity\n3. Increased residual volume\n4. Decreased peak expiratory flow rate\nSelect the correct answer using the code given below :",
+    "o": [
+      "1, 2 and 3",
+      "1, 3 and 4",
+      "2, 3 and 4",
+      "2 and 4 only"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM043",
+    "y": 2026,
+    "t": "PUL",
+    "q": "Omalizumab is helpful in which of the following diseases ?\n1. Asthma\n2. Idiopathic pulmonary fibrosis\n3. Nasal polyposis\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 and 3 only",
+      "1 and 2 only",
+      "1, 2 and 3",
+      "2 and 3 only"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM044",
+    "y": 2026,
+    "t": "PUL",
+    "q": "A 50-year-old male working in a stone industry presents with breathlessness and cough. CT Chest shows calcified mediastinal lymph nodes and pulmonary nodules. He is diagnosed with silicosis. Which of the following statements are correct ?\n1. Silicosis typically involves lower lobes of the lung.\n2. The patient is at a higher risk of developing pulmonary tuberculosis.\n3. Pulmonary fibrosis after occupational exposure to silica is dose-dependent.\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 and 2 only",
+      "1, 2 and 3",
+      "1 and 3 only",
+      "2 and 3 only"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM045",
+    "y": 2026,
+    "t": "PUL",
+    "q": "A 70-year-old male, with a history of smoking presents with progressive dyspnea and dry cough. Examination reveals clubbing and fine basal crackles. Spirometry shows low forced vital capacity (FVC) and low diffusion capacity (DLCO). CT Chest shows extensive bilateral reticular shadows and subpleural honeycombing. What is the most likely diagnosis ?",
+    "o": [
+      "Idiopathic pulmonary fibrosis",
+      "Sarcoidosis",
+      "Chronic obstructive pulmonary disease",
+      "Bronchiectasis"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM046",
+    "y": 2026,
+    "t": "PUL",
+    "q": "A 40-year-old obese bank accountant presents with complaints of excessive daytime sleepiness and fatigue. His spouse reports that he has loud snoring and early morning tiredness. Which of the following statements is/are correct ?\n1. The patient is most likely suffering from obstructive sleep apnea.\n2. The diagnosis requires CT/MRI of the neck.\n3. Treatment of choice is Zolpidem.\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 only",
+      "2 only",
+      "2 and 3",
+      "1 and 3"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM047",
+    "y": 2026,
+    "t": "PUL",
+    "q": "A 34-year-old medical student has fever, chest pain, severe breathlessness, and dry cough. Chest X-ray shows right homogeneous opacity. Ultrasound lung confirms massive pleural effusion on the right side. Which of the following statements are correct ?\n1. A therapeutic pleural tap should be done to relieve dyspnoea and sent for analysis.\n2. If pleural fluid analysis is inconclusive, a thoracoscopy may be done.\n3. Thoracoscopy should be done under general anesthesia.\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 and 2 only",
+      "2 and 3 only",
+      "1 and 3 only",
+      "1, 2 and 3"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM048",
+    "y": 2026,
+    "t": "CAD",
+    "q": "[Image: Chest X-ray of a patient on chronic dialysis.] A 42-year-old male with chronic kidney disease undergoing chronic dialysis presents with worsening breathlessness. Examination reveals muffled heart sounds. Chest X-ray image is shown below. What is the most likely diagnosis of this patient ?",
+    "o": [
+      "Pneumothorax",
+      "Pleural effusion",
+      "Pericardial effusion",
+      "Pulmonary embolism"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSGM049",
+    "y": 2026,
+    "t": "CAD",
+    "q": "A 35-year-old man presented with serial blood pressure recordings of above 140/90 mmHg. Which one of the following signs is not a clue for an underlying cause of hypertension (secondary hypertension) ?",
+    "o": [
+      "Radio-femoral delay",
+      "Enlarged kidneys",
+      "Bull neck and buffalo hump",
+      "Vitiligo"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM050",
+    "y": 2026,
+    "t": "CAD",
+    "q": "A 71-year-old male presents with headache, dizziness, nausea with palpitations. The patient is already on treatment for diabetes and hypertension. The blood pressure reading is 220/140 mmHg. Which of the following statements is/are correct ?\n1. This is a case of hypertensive emergency which can be managed by intravenous sodium nitroprusside.\n2. An immediate normalization of the blood pressure should be the target.\n3. Secondary causes of hypertension like renovascular disease are uncommon in patients with hypertensive emergency.\nSelect the answer using the code given below :",
+    "o": [
+      "1 only",
+      "1, 2 and 3",
+      "2 and 3 only",
+      "1 and 3 only"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM051",
+    "y": 2026,
+    "t": "CAD",
+    "q": "Consider the following statements regarding Takotsubo cardiomyopathy :\n1. There is acute right ventricular dysfunction characterized by dilatation of the right ventricular apex.\n2. It can be precipitated by acute emotional stress and is frequently associated with an underlying neuro-psychiatric disorder.\n3. Symptoms and ECG findings often mimic acute ST-elevation myocardial infarction.\n4. Ventriculography shows normal (left) ventricle and apical ballooning of the right ventricle.\nWhich of the statements given above are correct ?",
+    "o": [
+      "1 and 2",
+      "2 and 3",
+      "1 and 4",
+      "3 and 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM052",
+    "y": 2026,
+    "t": "CAD",
+    "q": "With regard to Hypertrophic Cardiomyopathy, match List I with List II and select the correct answer using the code given below the lists :\nList I (Mutation)\nA. Beta-myosin heavy chain mutations\nB. Troponin mutations\nC. Myosin-binding protein-C mutations\nList II (Phenotype)\n1. Marked ventricular hypertrophy\n2. Hypertension and arrhythmia\n3. Myocardial fibre disarray with minimal hypertrophy\nCode :\nA B C",
+    "o": [
+      "1 2 3",
+      "1 3 2",
+      "2 1 3",
+      "3 2 1"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSGM053",
+    "y": 2026,
+    "t": "CAD",
+    "q": "'Tumour Plop' is a characteristic auscultatory finding seen in which one of the following conditions ?",
+    "o": [
+      "Atrial myxoma",
+      "Arrhythmogenic ventricular cardiomyopathy",
+      "Constrictive pericarditis",
+      "Dilated cardiomyopathy"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM054",
+    "y": 2026,
+    "t": "CAD",
+    "q": "Aschoff Nodules are a pathognomonic cardiac finding in which one of the following conditions ?",
+    "o": [
+      "Rheumatic carditis",
+      "Infective endocarditis",
+      "Rheumatoid arthritis",
+      "Takayasu's arteritis"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSGM055",
+    "y": 2026,
+    "t": "CAD",
+    "q": "Consider the following statements regarding Eisenmenger Syndrome :\n1. In patients with severe and prolonged pulmonary hypertension, the right-to-left shunt gets reversed to a left-to-right shunt.\n2. There is marked cyanosis, which may be more apparent in the feet and toes than in the upper part of the body.\n3. Antihypertensives which cause peripheral vasodilatation can exacerbate the shunting and worsen the symptoms.\nWhich of the statements given above is/are correct ?",
+    "o": [
+      "1 only",
+      "2 only",
+      "1 and 3",
+      "2 and 3"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSGM056",
+    "y": 2026,
+    "t": "CAD",
+    "q": "Consider the following statements regarding the murmur of Patent Ductus Arteriosus :\n1. It is a continuous 'machinery' murmur.\n2. There is a late diastolic accentuation.\n3. It is maximal in the second left intercostal space below the clavicle.\n4. With the development of Eisenmenger Syndrome, the murmur becomes louder and rumbling in character.\nWhich of the statements given above is/are correct ?",
+    "o": [
+      "1 only",
+      "1 and 3",
+      "2 and 3 only",
+      "2, 3 and 4"
+    ],
+    "a": 1
+  }
+]

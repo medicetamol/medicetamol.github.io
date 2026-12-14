@@ -1,4 +1,4 @@
-export type Exam = "NEET-PG" | "INI-CET" | "FMGE";
+export type Exam = "NEET-PG" | "INI-CET" | "FMGE" | "UPSC-CMS";
 export type StatusFilter = "all" | "incorrect" | "correct" | "bookmark" | "skipped" | "reviewed" | "guessing";
 
 export interface Topic {

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "CMSPS001",
+    "y": 2026,
+    "t": "CHP",
+    "q": "A 6-year-old boy is brought with complaints of involuntary, non-rhythmic, jerky movements of upper limbs and snorting sounds, noticed for the past 12 months. His MRI brain and EEG are normal. The child was mocked at by classmates in school and he stopped attending classes for the past 6 months. His ASLO titres and serum ceruloplasmin are non-contributory. The ideal therapy would be a trial of :",
+    "o": [
+      "Oral Clonidine",
+      "Oral Methylphenidate",
+      "Oral Benzodiazepines",
+      "Oral Olanzapine"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSPS002",
+    "y": 2026,
+    "t": "SCH",
+    "q": "Which of the following are 'first-rank' symptoms of acute schizophrenia ?\n1. Auditory hallucinations\n2. Broadcasting of thoughts\n3. Memory loss\n4. Delusional perceptions\nSelect the correct answer using the code given below :",
+    "o": [
+      "1, 2 and 3",
+      "1, 2 and 4",
+      "1, 3 and 4",
+      "2, 3 and 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSPS003",
+    "y": 2026,
+    "t": "ANX",
+    "q": "A 44-year-old woman has fear of contamination leading to her repeated hand-washing. With regard to her management, consider the following statements :\n1. Diagnosis is made on the basis of history.\n2. The disorder responds to antidepressant drugs.\n3. Patients may be subjected to cognitive behaviour therapy.\n4. Admission to a psychiatry ward is mandatory.\nWhich of the statements given above is/are correct ?",
+    "o": [
+      "1, 2 and 3",
+      "4 only",
+      "3 and 4",
+      "1 only"
+    ],
+    "a": 0
+  }
+]

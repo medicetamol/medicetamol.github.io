@@ -1,0 +1,22 @@
+[
+  {
+    "id": "CMSCM001",
+    "e": "India UIP PCV schedule = 2+1: 6 wk, 14 wk, booster at 9 months."
+  },
+  {
+    "id": "CMSCM002",
+    "e": "Rabies vaccine schedule is Day 0, 3, 7 (14/28) - doses <4 weeks apart."
+  },
+  {
+    "id": "CMSCM003",
+    "e": "Oral typhoid (Ty21a) is not inactivated by Ig - Ig interferes c̅ parenteral live vaccines (MMR, varicella)."
+  },
+  {
+    "id": "CMSCM004",
+    "e": "Kala-azar first line (NVBDCP): single-dose liposomal amphotericin B 10 mg/kg IV."
+  },
+  {
+    "id": "CMSCM005",
+    "e": "RBSK 4Ds: Defects at birth (Down), Diseases (RHD), Deficiencies (goitre), Developmental delay.\nChildhood cancer is not covered."
+  }
+]

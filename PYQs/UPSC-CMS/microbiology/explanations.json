@@ -1,0 +1,38 @@
+[
+  {
+    "id": "CMSMB001",
+    "e": "Katayama fever is due to Schistosoma, not Loa loa (Loa loa → Calabar swelling)."
+  },
+  {
+    "id": "CMSMB002",
+    "e": "Diphtheria: cutaneous punched-out ulcers, pharyngeal/laryngeal symptoms, 'bull neck', myocarditis/arrhythmias."
+  },
+  {
+    "id": "CMSMB003",
+    "e": "Sandfly (Phlebotomus argentipes) transmits L. donovani."
+  },
+  {
+    "id": "CMSMB004",
+    "e": "PTLD is driven by EBV in immunosuppressed transplant recipients."
+  },
+  {
+    "id": "CMSMB005",
+    "e": "Exanthem subitum (roseola) = HHV-6 (and HHV-7)."
+  },
+  {
+    "id": "CMSMB006",
+    "e": "Slapped-cheek rash (erythema infectiosum) = Parvovirus B19."
+  },
+  {
+    "id": "CMSMB007",
+    "e": "Muttering delirium / coma vigil is a feature of typhoid (Salmonella Typhi)."
+  },
+  {
+    "id": "CMSMB008",
+    "e": "Necrotizing fasciitis: Type 1 polymicrobial, Type 2 GAS, Type 3 Vibrio/Clostridium, Type 4 fungal (Mucorales)."
+  },
+  {
+    "id": "CMSMB009",
+    "e": "Creeping, serpiginous pruritic track after beach exposure (hookworm larvae) = cutaneous larva migrans.\nLarva currens is fast-moving, perianal (Strongyloides)."
+  }
+]

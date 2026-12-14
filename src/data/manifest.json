@@ -7,227 +7,251 @@
   },
   "INI-CET": {
     "anatomy": {
-      "total": 24,
+      "total": 38,
       "topics": {
-        "HIS": 4,
-        "NEU": 6,
-        "ABP": 1,
-        "THX": 1,
-        "HNK": 5,
+        "HIS": 5,
+        "NEU": 8,
+        "ABP": 3,
+        "THX": 2,
+        "HNK": 9,
         "EMB": 4,
         "OST": 1,
-        "LWL": 2
+        "LWL": 4,
+        "UPL": 2
       }
     },
     "anesthesiology": {
-      "total": 7,
+      "total": 11,
       "topics": {
-        "AIV": 5,
-        "ARG": 2
+        "AIV": 6,
+        "ARG": 3,
+        "AOP": 1,
+        "AVC": 1
       }
     },
     "biochemistry": {
-      "total": 29,
+      "total": 36,
       "topics": {
-        "LIP": 3,
-        "MOL": 10,
-        "PRO": 4,
-        "CAR": 5,
-        "MSC": 5,
+        "LIP": 4,
+        "MOL": 12,
+        "PRO": 5,
+        "CAR": 7,
+        "MSC": 6,
         "VIT": 2
       }
     },
     "community-medicine": {
-      "total": 23,
+      "total": 33,
       "topics": {
-        "EPI": 12,
-        "NHP": 2,
-        "FPD": 2,
+        "EPI": 19,
+        "NHP": 4,
+        "FPD": 3,
         "VAC": 4,
         "HAD": 2,
         "ENV": 1
       }
     },
     "dermatology": {
-      "total": 15,
+      "total": 22,
       "topics": {
         "BLA": 2,
         "SKT": 3,
-        "STI": 2,
-        "FVI": 3,
-        "MSD": 4,
+        "STI": 5,
+        "FVI": 4,
+        "MSD": 7,
         "BKI": 1
       }
     },
     "ent": {
-      "total": 7,
+      "total": 13,
       "topics": {
-        "LRY": 2,
-        "EAR": 4,
-        "NOS": 1
+        "LRY": 3,
+        "EAR": 7,
+        "NOS": 2,
+        "PHR": 1
       }
     },
     "forensic-medicine": {
-      "total": 24,
+      "total": 37,
       "topics": {
-        "TOX": 7,
-        "TRM": 9,
+        "TOX": 12,
+        "TRM": 12,
         "SXO": 4,
-        "THA": 2,
+        "THA": 4,
         "ASP": 1,
-        "FSP": 1
+        "FSP": 1,
+        "JUR": 3
       }
     },
     "medicine": {
-      "total": 30,
+      "total": 48,
       "topics": {
-        "NRL": 5,
-        "RHU": 3,
+        "NRL": 8,
+        "RHU": 5,
         "MSM": 3,
         "END": 4,
-        "IFD": 3,
-        "CAD": 5,
+        "IFD": 6,
+        "CAD": 10,
         "HML": 1,
         "GAS": 1,
-        "PUL": 4,
-        "NEP": 1
+        "PUL": 5,
+        "NEP": 3,
+        "EMR": 2
       }
     },
     "microbiology": {
-      "total": 34,
+      "total": 43,
       "topics": {
-        "BAC": 11,
-        "GEN": 3,
-        "MYC": 8,
-        "PAR": 8,
-        "VIR": 4
+        "BAC": 14,
+        "GEN": 4,
+        "MYC": 9,
+        "PAR": 11,
+        "VIR": 4,
+        "CLM": 1
       }
     },
     "obstetrics-gynecology": {
-      "total": 18,
+      "total": 29,
       "topics": {
         "PLF": 1,
         "MNA": 1,
         "FTP": 1,
-        "PPP": 3,
+        "PPP": 4,
         "NPA": 1,
-        "HRP": 2,
-        "LBD": 1,
-        "IFR": 2,
+        "HRP": 5,
+        "LBD": 2,
+        "IFR": 4,
         "IPR": 1,
         "APH": 1,
         "IST": 1,
-        "GYM": 2,
-        "CNT": 1
+        "GYM": 5,
+        "CNT": 2
       }
     },
     "ophthalmology": {
-      "total": 8,
+      "total": 18,
       "topics": {
-        "RFQ": 2,
-        "UVO": 1,
+        "RFQ": 4,
+        "UVO": 2,
         "GLC": 2,
-        "CJC": 2,
-        "NRO": 1
+        "CJC": 4,
+        "NRO": 1,
+        "RTV": 2,
+        "TRM": 1,
+        "LNC": 1,
+        "ORL": 1
       }
     },
     "orthopedics": {
-      "total": 10,
+      "total": 14,
       "topics": {
         "FRG": 3,
-        "FLL": 2,
-        "FUL": 2,
+        "FLL": 3,
+        "FUL": 3,
         "NMM": 1,
         "BNT": 1,
-        "PDO": 1
+        "PDO": 1,
+        "BJI": 1,
+        "ARJ": 1
       }
     },
     "pathology": {
-      "total": 26,
+      "total": 47,
       "topics": {
-        "GIP": 2,
-        "GNC": 4,
+        "GIP": 3,
+        "GNC": 5,
         "CVP": 4,
-        "LVR": 2,
-        "HAM": 6,
-        "IMP": 2,
-        "RNP": 2,
-        "NEO": 2,
-        "CIN": 2
+        "LVR": 3,
+        "HAM": 9,
+        "IMP": 5,
+        "RNP": 4,
+        "NEO": 7,
+        "CIN": 3,
+        "RPD": 2,
+        "RSP": 1,
+        "INF": 1
       }
     },
     "pediatrics": {
-      "total": 22,
+      "total": 34,
       "topics": {
-        "GRW": 2,
-        "NEN": 7,
-        "PEM": 3,
-        "PCR": 3,
-        "PGS": 4,
+        "GRW": 3,
+        "NEN": 10,
+        "PEM": 4,
+        "PCR": 4,
+        "PGS": 7,
         "PKI": 1,
         "PRR": 1,
-        "PNR": 1
+        "PNR": 1,
+        "PIM": 1,
+        "PHO": 1,
+        "NUM": 1
       }
     },
     "pharmacology": {
-      "total": 38,
+      "total": 50,
       "topics": {
-        "CNF": 8,
-        "CVF": 5,
-        "GNP": 5,
+        "CNF": 12,
+        "CVF": 7,
+        "GNP": 8,
         "ANS": 3,
-        "ACI": 2,
-        "AMI": 10,
+        "ACI": 3,
+        "AMI": 12,
         "ANM": 2,
         "GRF": 2,
         "ENF": 1
       }
     },
     "physiology": {
-      "total": 26,
+      "total": 36,
       "topics": {
-        "ENR": 5,
-        "REN": 5,
+        "ENR": 6,
+        "REN": 6,
         "SPS": 1,
-        "NPH": 4,
+        "NPH": 6,
         "GIT": 2,
-        "CVS": 5,
-        "GNM": 4
+        "CVS": 6,
+        "GNM": 7,
+        "RES": 2
       }
     },
     "psychiatry": {
-      "total": 7,
+      "total": 12,
       "topics": {
-        "MOD": 1,
+        "MOD": 3,
         "ANX": 2,
-        "SUB": 1,
+        "SUB": 3,
         "PSF": 1,
         "CHP": 1,
-        "SCH": 1
+        "SCH": 2
       }
     },
     "radiology": {
-      "total": 12,
+      "total": 23,
       "topics": {
-        "RDB": 4,
-        "RDN": 3,
-        "RDW": 1,
+        "RDB": 5,
+        "RDN": 5,
+        "RDW": 2,
         "RDR": 3,
-        "RDM": 1
+        "RDM": 5,
+        "RDI": 1,
+        "RDG": 2
       }
     },
     "surgery": {
-      "total": 30,
+      "total": 46,
       "topics": {
-        "GNS": 5,
-        "GIS": 10,
-        "PDS": 1,
-        "TCC": 5,
-        "URO": 1,
-        "VAS": 1,
+        "GNS": 7,
+        "GIS": 13,
+        "PDS": 2,
+        "TCC": 8,
+        "URO": 2,
+        "VAS": 2,
         "ENS": 1,
-        "BRS": 1,
-        "HBP": 5
+        "BRS": 3,
+        "HBP": 5,
+        "PLB": 2,
+        "HNS": 1
       }
     }
   },
@@ -470,11 +494,11 @@
       }
     },
     "surgery": {
-      "total": 57,
+      "total": 56,
       "topics": {
         "GIS": 13,
         "BRS": 3,
-        "GNS": 7,
+        "GNS": 6,
         "TCC": 3,
         "ENS": 3,
         "VAS": 6,
@@ -485,6 +509,147 @@
         "PLB": 5,
         "NRS": 3,
         "GYM": 1
+      }
+    }
+  },
+  "UPSC-CMS": {
+    "anatomy": {
+      "total": 0,
+      "topics": {}
+    },
+    "anesthesiology": {
+      "total": 1,
+      "topics": {
+        "APC": 1
+      }
+    },
+    "biochemistry": {
+      "total": 3,
+      "topics": {
+        "MOL": 2,
+        "VIT": 1
+      }
+    },
+    "community-medicine": {
+      "total": 5,
+      "topics": {
+        "VAC": 3,
+        "NHP": 2
+      }
+    },
+    "dermatology": {
+      "total": 6,
+      "topics": {
+        "MSD": 1,
+        "PAP": 2,
+        "FVI": 1,
+        "BLA": 1,
+        "STI": 1
+      }
+    },
+    "ent": {
+      "total": 0,
+      "topics": {}
+    },
+    "forensic-medicine": {
+      "total": 4,
+      "topics": {
+        "JUR": 1,
+        "TOX": 3
+      }
+    },
+    "medicine": {
+      "total": 56,
+      "topics": {
+        "HML": 3,
+        "NRL": 9,
+        "RHU": 1,
+        "IFD": 1,
+        "END": 8,
+        "NEP": 8,
+        "GAS": 9,
+        "PUL": 8,
+        "CAD": 9
+      }
+    },
+    "microbiology": {
+      "total": 9,
+      "topics": {
+        "PAR": 3,
+        "BAC": 2,
+        "VIR": 3,
+        "MYC": 1
+      }
+    },
+    "obstetrics-gynecology": {
+      "total": 0,
+      "topics": {}
+    },
+    "ophthalmology": {
+      "total": 1,
+      "topics": {
+        "RTV": 1
+      }
+    },
+    "orthopedics": {
+      "total": 1,
+      "topics": {
+        "ARJ": 1
+      }
+    },
+    "pathology": {
+      "total": 0,
+      "topics": {}
+    },
+    "pediatrics": {
+      "total": 15,
+      "topics": {
+        "PIM": 1,
+        "NUM": 1,
+        "PKI": 1,
+        "NEN": 4,
+        "GRW": 2,
+        "PRR": 1,
+        "PNR": 2,
+        "PHO": 3
+      }
+    },
+    "pharmacology": {
+      "total": 8,
+      "topics": {
+        "GRF": 1,
+        "CVF": 2,
+        "AMI": 1,
+        "ENF": 4
+      }
+    },
+    "physiology": {
+      "total": 1,
+      "topics": {
+        "ENR": 1
+      }
+    },
+    "psychiatry": {
+      "total": 3,
+      "topics": {
+        "CHP": 1,
+        "SCH": 1,
+        "ANX": 1
+      }
+    },
+    "radiology": {
+      "total": 1,
+      "topics": {
+        "RDM": 1
+      }
+    },
+    "surgery": {
+      "total": 6,
+      "topics": {
+        "PDS": 3,
+        "GNS": 1,
+        "GIS": 1,
+        "TCC": 1
       }
     }
   }

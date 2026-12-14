@@ -1,0 +1,106 @@
+[
+  {
+    "id": "CMSPM001",
+    "y": 2026,
+    "t": "GRF",
+    "q": "A 2-year-old boy was brought to the emergency when his mother noticed that he had developed dusky appearance and lethargy over the past 6 – 8 hours. The child had been prescribed some medicine for vomiting by a local practitioner. Examination revealed normal sized pupils reacting to light, GCS 9, and shallow breathing with cyanosis. Arterial blood gas revealed a PaO2 of 80 mmHg and SpO2 of 60%. Which one of the following drugs may be implicated ?",
+    "o": [
+      "Domperidone",
+      "Granisetron",
+      "Aprepitant",
+      "Metoclopramide"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSPM002",
+    "y": 2026,
+    "t": "CVF",
+    "q": "Match List I with List II and select the correct answer using the code given below the lists :\nList I (Drug)\nA. Aspirin\nB. Enoxaparin\nC. Dabigatran\nD. Alteplase\nList II (Mechanism of action)\n1. Thrombolytic\n2. Antiplatelet\n3. Anticoagulant\n4. Direct thrombin inhibitor\nCode :\nA B C D",
+    "o": [
+      "2 3 4 1",
+      "2 4 3 1",
+      "1 3 4 2",
+      "1 4 3 2"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSPM003",
+    "y": 2026,
+    "t": "AMI",
+    "q": "Infusion of which one of the following antibacterial agents may cause the 'Red Man Syndrome' characterized by rapid onset of erythematous rash and pruritus on the head, face, neck and upper trunk ?",
+    "o": [
+      "Vancomycin",
+      "Minocycline",
+      "Levofloxacin",
+      "Metronidazole"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSPM004",
+    "y": 2026,
+    "t": "ENF",
+    "q": "Which of the following are long-acting insulin analogues ?\n1. Lispro\n2. Glargine\n3. Detemir\n4. Degludec\nSelect the correct answer using the code given below :",
+    "o": [
+      "2 only",
+      "2 and 4",
+      "1, 3 and 4",
+      "2, 3 and 4"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSPM005",
+    "y": 2026,
+    "t": "ENF",
+    "q": "Which of the following is/are growth hormone receptor antagonist(s) indicated in the treatment of Acromegaly ?\n1. Octreotide\n2. Lanreotide\n3. Pasireotide\n4. Pegvisomant\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 and 2 only",
+      "3 and 4",
+      "1, 2 and 3",
+      "4 only"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSPM006",
+    "y": 2026,
+    "t": "ENF",
+    "q": "Which one of the following drugs is not a secondary cause of weight gain ?",
+    "o": [
+      "Sulphonylureas",
+      "Glucocorticoids",
+      "Thyroxine",
+      "β-blockers"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSPM007",
+    "y": 2026,
+    "t": "ENF",
+    "q": "Which one of the following is true for Teriparatide for treatment of osteoporosis ?",
+    "o": [
+      "It inhibits bone resorption by neutralizing effect of RANKL",
+      "It is a fragment of human PTH and works by stimulating new bone formation.",
+      "It is administered subcutaneously once a year for 5 years.",
+      "Teriparatide should be combined with bisphosphonates for better efficacy."
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSPM008",
+    "y": 2026,
+    "t": "CVF",
+    "q": "Match List I with List II and select the correct answer using the code given below the lists :\nList I (Drug used in heart failure)\nA. Metoprolol\nB. Telmisartan\nC. Enalapril\nD. Eplerenone\nList II (Mechanism of action)\n1. Aldosterone antagonist\n2. Angiotensin-receptor blocker\n3. ACE inhibitor\n4. Beta-blocker\nCode :\nA B C D",
+    "o": [
+      "4 3 2 1",
+      "4 2 3 1",
+      "1 3 2 4",
+      "1 2 3 4"
+    ],
+    "a": 1
+  }
+]

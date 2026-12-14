@@ -1,0 +1,119 @@
+[
+  {
+    "id": "CMSMB001",
+    "y": 2026,
+    "t": "PAR",
+    "q": "Which of the following pairs of parasites and associated clinical manifestations are correct ?\n1. Ancylostoma duodenale : Anemia\n2. Ascaris lumbricoides : Löffler Syndrome\n3. Loa loa : Katayama Fever\n4. Trichinella spiralis : Myositis\nSelect the answer using the code given below :",
+    "o": [
+      "1, 2 and 4",
+      "2, 3 and 4",
+      "1, 3 and 4",
+      "1, 2 and 3"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSMB002",
+    "y": 2026,
+    "t": "BAC",
+    "q": "Which of the following correctly denote(s) the clinical manifestations of diphtheria ?\n1. Dermatosis characterized by punched-out ulcerative lesions with necrotic sloughing\n2. Dysphonia, dysphagia and headache\n3. Myocarditis, cardiac arrhythmias and congestive heart failure\n4. Massive tonsillar, submandibular and paratracheal oedema presenting as 'bull-neck' appearance\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 only",
+      "1 and 3 only",
+      "2 and 3 only",
+      "1, 2, 3 and 4"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSMB003",
+    "y": 2026,
+    "t": "PAR",
+    "q": "Which one of the following is the vector for Leishmania donovani, the causative organism of Visceral Leishmaniasis ?",
+    "o": [
+      "Tsetse fly",
+      "Sandfly",
+      "Anopheles mosquito",
+      "Reduviid bug"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSMB004",
+    "y": 2026,
+    "t": "VIR",
+    "q": "Post-transplant lymphoproliferative disorder, a lymphoma that follows organ transplantation, is associated with infection with which one of the following ?",
+    "o": [
+      "Epstein-Barr virus",
+      "Mycobacterium tuberculosis",
+      "Capnocytophaga canimorsus",
+      "Histoplasma capsulatum"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSMB005",
+    "y": 2026,
+    "t": "VIR",
+    "q": "'Exanthem Subitum' is caused due to infection of which of the following viruses ?\n1. Human herpesvirus 6\n2. Hepatitis-B virus\n3. Human herpesvirus 7\n4. Hepatitis-C virus\nSelect the correct answer using the code given below :",
+    "o": [
+      "2 and 4",
+      "1 and 2",
+      "1 and 3",
+      "3 and 4"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSMB006",
+    "y": 2026,
+    "t": "VIR",
+    "q": "'Slapped-cheek' rash is caused by infection with which one of the following viruses ?",
+    "o": [
+      "Zika virus",
+      "Human herpesvirus 6",
+      "Parvovirus B-19",
+      "Varicella zoster virus"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSMB007",
+    "y": 2026,
+    "t": "BAC",
+    "q": "The neuropsychiatric manifestations of the infections caused by which one of the following infectious agents presents as 'Muttering Delirium' or 'Coma Vigil' in which patients pick randomly at bed clothes or imaginary objects ?",
+    "o": [
+      "Neisseria gonorrheae",
+      "Cardiobacterium hominis",
+      "Salmonella typhi",
+      "Campylobacter jejuni"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSMB008",
+    "y": 2026,
+    "t": "MYC",
+    "q": "Necrotizing fasciitis caused by fungi such as mucoraceous moulds is classified as which one of the following types ?",
+    "o": [
+      "Type 1",
+      "Type 2",
+      "Type 3",
+      "Type 4"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSMB009",
+    "y": 2026,
+    "t": "PAR",
+    "q": "A 40-year-old male, upon returning from a beach holiday, noticed a serpiginous, intensely pruritic linear lesion over the dorsum of foot which moved slowly across the skin to reach up to his toes in 5 – 6 days. The most likely clinical diagnosis is :",
+    "o": [
+      "Cutaneous larva migrans",
+      "Anisakiasis",
+      "Cutaneous larva currens",
+      "Schistosomiasis"
+    ],
+    "a": 0
+  }
+]

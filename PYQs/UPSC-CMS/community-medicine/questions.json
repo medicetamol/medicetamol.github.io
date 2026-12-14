@@ -1,0 +1,67 @@
+[
+  {
+    "id": "CMSCM001",
+    "y": 2026,
+    "t": "VAC",
+    "q": "As per the National Immunization Schedule, PCV (Pneumococcal Conjugate Vaccine) is offered at :",
+    "o": [
+      "6 weeks, 10 weeks and 14 weeks",
+      "6 weeks and 14 weeks",
+      "6 weeks, 10 weeks and 9 months",
+      "6 weeks, 14 weeks, 9 months"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSCM002",
+    "y": 2026,
+    "t": "VAC",
+    "q": "Which one of the following vaccines is an exception to the principle \"At least 4 weeks interval is needed between two doses of the same vaccine to ensure adequate immune response\" ?",
+    "o": [
+      "Rabies vaccine",
+      "HPV vaccine",
+      "Varicella vaccine",
+      "Hepatitis B vaccine"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSCM003",
+    "y": 2026,
+    "t": "VAC",
+    "q": "Administration of immunoglobulins interferes with the response to live vaccines, except :",
+    "o": [
+      "Measles vaccine",
+      "Rubella vaccine",
+      "Oral typhoid vaccine",
+      "Mumps vaccine"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSCM004",
+    "y": 2026,
+    "t": "NHP",
+    "q": "As per the National Vector Borne Disease Control Programme, the first-line agent for treatment of Kala-azar (visceral leishmaniasis) is :",
+    "o": [
+      "Amphotericin B, liposomal, IV, single dose",
+      "Sodium stibogluconate, IV, 30-day regimen",
+      "Oral Miltefosine, 28-day regimen",
+      "Amphotericin B deoxycholate, IV, 30 doses"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSCM005",
+    "y": 2026,
+    "t": "NHP",
+    "q": "Which one of the following illnesses is not covered under the Rashtriya Bal Swasthya Karyakram ?",
+    "o": [
+      "Childhood cancer",
+      "Down syndrome",
+      "Goitre",
+      "Rheumatic heart disease"
+    ],
+    "a": 0
+  }
+]

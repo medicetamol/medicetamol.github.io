@@ -1,0 +1,54 @@
+[
+  {
+    "id": "CMSFM001",
+    "y": 2026,
+    "t": "JUR",
+    "q": "A 14-year-old boy is reported by his neighbour to the police for repeated aggressive activities including beating up children in the neighbourhood. The boy's neighbour also noticed that he also snorts heroin sometimes. He will be categorized legally as suffering from :",
+    "o": [
+      "Oppositional defiant disorder",
+      "Conduct disorder",
+      "Juvenile delinquency",
+      "Drug addiction"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSFM002",
+    "y": 2026,
+    "t": "TOX",
+    "q": "A 12-year-old boy is brought to the emergency in an unconscious state with a history of shallow breathing and increasing drowsiness noticed for two hours. He is noticed to have a dry mouth, cold extremities, is limp and has pin point pupils. The emergency physician suspects poisoning. Which one of the following antidotes should be administered ?",
+    "o": [
+      "Flumazenil",
+      "Adrenaline",
+      "Pralidoxime",
+      "Naloxone"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSFM003",
+    "y": 2026,
+    "t": "TOX",
+    "q": "'Latrodectism', characterized by local pain and sweating, is caused by the bite of which one of the following animals ?",
+    "o": [
+      "Widow spider",
+      "King cobra",
+      "Lonomia caterpillar",
+      "Solenopsis ants"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSFM004",
+    "y": 2026,
+    "t": "TOX",
+    "q": "A farmer was suspected of some unknown substance poisoning, as he presented with bronchorrhoea, sweating and excessive salivation. Examination revealed bradycardia with bilateral miosis. Consider the following statements regarding his poisoning :\n1. The symptoms represent Anti-Cholinergic Syndrome.\n2. Activation of Acetylcholinesterase (AChE) enzyme is the underlying mechanism.\n3. Intravenous Atropine should be given for treatment.\nWhich of the statements given above is/are correct ?",
+    "o": [
+      "1 and 2",
+      "2 and 3",
+      "1 and 3",
+      "3 only"
+    ],
+    "a": 3
+  }
+]

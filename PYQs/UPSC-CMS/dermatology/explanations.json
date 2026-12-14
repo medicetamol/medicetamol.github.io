@@ -1,0 +1,26 @@
+[
+  {
+    "id": "CMSDR001",
+    "e": "Macule = flat, colour change <1-2 cm; patch is larger (>1-2 cm)."
+  },
+  {
+    "id": "CMSDR002",
+    "e": "Wickham's striae = lichen planus."
+  },
+  {
+    "id": "CMSDR003",
+    "e": "Molluscum contagiosum is caused by a poxvirus (not papilloma).\nDome-shaped umbilicated papules; ↑ in immunosuppressed."
+  },
+  {
+    "id": "CMSDR004",
+    "e": "Auspitz sign = pinpoint bleeding on scale removal (psoriasis)."
+  },
+  {
+    "id": "CMSDR005",
+    "e": "Nikolsky sign (epidermal separation on gentle pressure) is positive in SSSS."
+  },
+  {
+    "id": "CMSDR006",
+    "e": "Intracellular gram-negative diplococci in urethral discharge after 2-week incubation = gonorrhea."
+  }
+]

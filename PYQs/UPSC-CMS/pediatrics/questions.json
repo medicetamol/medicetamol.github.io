@@ -1,0 +1,197 @@
+[
+  {
+    "id": "CMSPD001",
+    "y": 2026,
+    "t": "PIM",
+    "q": "A 4-year-old unimmunized HIV-positive child on antiretroviral therapy for the last 2 years and weighing 15 kg is brought for vaccination. His records reveal a recent CD4 count of 750/mm³, with no evidence of any opportunistic infections in the past. Which of the following statements are applicable to this child ?\n1. Recombinant Hepatitis B vaccine can be safely administered.\n2. MMR vaccine is always contraindicated.\n3. BCG may be administered if chest radiograph is normal.\n4. IPV is preferred over OPV.\nSelect the correct answer using the code given below :",
+    "o": [
+      "1 and 2",
+      "2 and 3",
+      "1 and 4",
+      "2 and 4"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSPD002",
+    "y": 2026,
+    "t": "NUM",
+    "q": "A 2-year-old child is brought with complaints of not growing well. On examination, he weighs 8.1 kg, height 80 cm (WFL score between 0 and -2 SD), has a mid-arm circumference (MUAC) of 11.5 cm and both his palms are white. There is no edema of the feet. As per IMNCI, he will be classified as :",
+    "o": [
+      "No acute malnutrition and anemia",
+      "No acute malnutrition and severe anemia",
+      "Moderate acute malnutrition and anemia",
+      "Moderate acute malnutrition and severe anemia"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSPD003",
+    "y": 2026,
+    "t": "PKI",
+    "q": "A 2-year-old previously unimmunized girl is brought with poor feeding and fever for 6 days. On day 4 of fever, her mother noticed a maculopapular reddish rash starting from the face and spreading over the neck, chest, arms and trunk over the next one day and she has developed extensive mouth ulcers. The child has a mid-arm circumference of 11 cm but no edema. As per IMNCI, she will be classified as :",
+    "o": [
+      "Measles with eye or mouth complications",
+      "Measles",
+      "Severe complicated measles",
+      "Measles with severe acute malnutrition"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSPD004",
+    "y": 2026,
+    "t": "NEN",
+    "q": "A term neonate weighing 2 kg, delivered to a primigravida mother through vaginal route and through clear liquor, is found having gasping respiratory efforts after performing the initial steps in the delivery room. The next step in resuscitation is :",
+    "o": [
+      "Initiate positive pressure ventilation with bag and mask using 30% oxygen",
+      "Intubate and initiate positive pressure ventilation using 30% oxygen",
+      "Initiate positive pressure ventilation with bag and mask using room air",
+      "Intubate and initiate positive pressure ventilation using room air"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSPD005",
+    "y": 2026,
+    "t": "NEN",
+    "q": "An apparently well male neonate delivered by vaginal route in hospital is discharged on day 2 of life. He is brought to the outpatient department on day 4 of life as the mother complains of pink staining of his diapers. There is no bleeding from urethra or per rectum noticed during examination, and urine dipstick test for RBCs is negative. The baby is appearing playful and active. The most likely etiology of pink staining of diapers is :",
+    "o": [
+      "Porphyria",
+      "Urate crystals in urine",
+      "Hemoglobinuria",
+      "Hematuria"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSPD006",
+    "y": 2026,
+    "t": "NEN",
+    "q": "A preterm neonate is brought to the emergency and the body temperature is noted to be 32°C. Which one of the following metabolic complications is unlikely ?",
+    "o": [
+      "Metabolic alkalosis",
+      "Hypoglycemia",
+      "Hyperbilirubinemia",
+      "Hypoxemia"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSPD007",
+    "y": 2026,
+    "t": "GRW",
+    "q": "A 3-year-old boy is brought to the outpatient department with complaints of developmental delay. He can feed himself a biscuit, can draw a line, can climb steps, and only says bisyllables. Which one of the following developmental screening tools is not suitable for him ?",
+    "o": [
+      "Phatak's Baroda Screening Test",
+      "Ages and Stages Questionnaire",
+      "Trivandrum Development Screening Chart",
+      "Denver II"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSPD008",
+    "y": 2026,
+    "t": "GRW",
+    "q": "[Image: Two block/cube structures labelled A and B.] An 8-year-old girl is provided a few cubes and asked to create the structure in the image provided. If she can create the Structure A, but cannot make the Structure B, her developmental quotient (DQ) in the fine motor domain is :",
+    "o": [
+      "50",
+      "62.5",
+      "75",
+      "100"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSPD009",
+    "y": 2026,
+    "t": "PRR",
+    "q": "A 3-year-old boy is brought with barking cough and noisy breathing of 2 days' duration. He has a history of running nose and some fever for the preceding 3 - 4 days. Examination reveals respiratory rate of 40 per min, subcostal retractions and stridor. The most important step in the management is :",
+    "o": [
+      "Nebulized adrenaline",
+      "Nebulized salbutamol",
+      "Subcutaneous adrenaline",
+      "Intravenous hydrocortisone"
+    ],
+    "a": 0
+  },
+  {
+    "id": "CMSPD010",
+    "y": 2026,
+    "t": "PNR",
+    "q": "A 3-year-old boy presents to the emergency room with seizures. He has been receiving oral phenytoin since the age of 6 months and has a history of epileptic spasms despite therapy. Examination reveals some hypopigmented lesions over the chest. MRI brain shows subependymal nodules. Which one of the following is the best anti-epileptic drug for him after stabilization in the emergency room ?",
+    "o": [
+      "Oral Phenytoin",
+      "Oral Zonisamide",
+      "Oral Topiramate",
+      "Oral Vigabatrin"
+    ],
+    "a": 3
+  },
+  {
+    "id": "CMSPD011",
+    "y": 2026,
+    "t": "PHO",
+    "q": "A 10-year-old girl presents to the emergency with high grade fever of 2-weeks duration and rashes over lower limbs for the last 7 days. Examination reveals mild pallor, generalized petechiae and hepatosplenomegaly. Investigations reveal : Hemoglobin 9 g/dL, total leucocyte count 2100/mm³, platelet count 20,000/mm³, peripheral smear shows pancytopenia, SGOT 50 IU/dL, SGPT 64 IU/dL, serum ferritin 1200 µg/L, serum fibrinogen 100 mg/dL and serum triglycerides of 350 mg/dL. The most likely diagnosis is :",
+    "o": [
+      "Aplastic anemia",
+      "Immune thrombocytopenic purpura",
+      "Hemophagocytic lymphohistiocytosis",
+      "Acute promyelocytic leukemia"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSPD012",
+    "y": 2026,
+    "t": "PHO",
+    "q": "A 5-year-old boy, started on induction chemotherapy for acute lymphoblastic leukemia, develops acute abdominal pain on day 14 of chemotherapy. On abdominal examination, there is marked abdominal tenderness and Cullen's sign is positive. The most likely chemotherapeutic drug which can be implicated is :",
+    "o": [
+      "Vincristine",
+      "Daunorubicin",
+      "L-asparaginase",
+      "Methotrexate"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSPD013",
+    "y": 2026,
+    "t": "PHO",
+    "q": "A 5-year-old boy who was started on treatment for Burkitt lymphoma develops acute onset respiratory distress and decreased urine output. Investigations reveal : Hb 8 g/dL, TLC 15000/mm³, platelet count 1 lakh/mm³, serum potassium 6.5 mEq/L, corrected serum calcium 6.7 mg/dL and serum creatinine 2 mg/dL. The most important drug for emergency management is :",
+    "o": [
+      "Dexamethasone",
+      "Broad-spectrum antibiotics",
+      "Rasburicase",
+      "Folinic acid rescue"
+    ],
+    "a": 2
+  },
+  {
+    "id": "CMSPD014",
+    "y": 2026,
+    "t": "NEN",
+    "q": "Consider the following statements regarding human milk banking :\n1. The banks accept voluntary milk donations from lactating women who are given nominal payments governed by law.\n2. Donor mothers are screened via blood tests for HIV, and Hepatitis B and C, similar to blood donation.\n3. Pasteurized donor milk reduces the chances of NEC in preterm neonates.\n4. Pasteurized donor milk is non-inferior to fresh mother's own milk (MOM).\nWhich of the statements given above are correct ?",
+    "o": [
+      "1, 2 and 3",
+      "2 and 3 only",
+      "3 and 4 only",
+      "1, 2, 3 and 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": "CMSPD015",
+    "y": 2026,
+    "t": "PNR",
+    "q": "Which one of the following is a childhood onset epilepsy syndrome characterized by multiple seizure types, developmental delay and slow (< 3 Hz) spike-and-wave discharges on an electroencephalogram ?",
+    "o": [
+      "Juvenile Myoclonic Epilepsy Syndrome",
+      "Lennox–Gastaut Syndrome",
+      "Mesial Temporal Lobe Epilepsy Syndrome",
+      "Rasmussen Syndrome"
+    ],
+    "a": 1
+  }
+]

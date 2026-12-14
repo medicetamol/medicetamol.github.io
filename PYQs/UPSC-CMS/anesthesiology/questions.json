@@ -1,0 +1,15 @@
+[
+  {
+    "id": "CMSAS001",
+    "y": 2026,
+    "t": "APC",
+    "q": "Consider the following statements regarding Complex Regional Pain Syndrome (CRPS) :\n1. Type 1 CRPS may be precipitated by a traumatic event such as a fracture.\n2. Type 1 CRPS is associated with peripheral nerve damage.\n3. Type 2 CRPS is associated with peripheral nerve damage.\n4. Budapest criteria are used for diagnosis of CRPS.\nWhich of the statements given above are correct ?",
+    "o": [
+      "1, 2 and 3",
+      "1, 2 and 4",
+      "1, 3 and 4",
+      "2, 3 and 4"
+    ],
+    "a": 2
+  }
+]

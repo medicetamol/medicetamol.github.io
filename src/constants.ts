@@ -4,6 +4,7 @@ import type { Exam, Subject } from "./types";
 export const EXAMS: Array<{ id: Exam; name: string; description: string; prefix: string }> = [
   { id: "NEET-PG", name: "NEET PG", description: "National Eligibility cum Entrance Test", prefix: "PG" },
   { id: "INI-CET", name: "INI-CET", description: "Institute of National Importance", prefix: "IN" },
+  { id: "UPSC-CMS", name: "UPSC-CMS", description: "UPSC Combined Medical Services Examination", prefix: "CMS" },
   { id: "FMGE", name: "FMGE", description: "Foreign Medical Graduate Examination", prefix: "FM" }
 ];
 
