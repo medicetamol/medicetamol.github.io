@@ -2,7 +2,7 @@ import { ChevronLeft, LayoutGrid, Play } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getCustomModuleHistory, saveCustomModuleHistory, RESUME_WINDOW_MS } from "../lib/db";
-import { findQuestion } from "../data/questions";
+import { loadQuestionsByIds } from "../data/questions";
 import { readModuleDraft } from "../lib/moduleDraft";
 import type { CustomModuleHistoryEntry, PYQQuestion, QuizAnswer } from "../types";
 
@@ -169,8 +169,7 @@ export default function SolvedModules() {
     if (opening) return;
     setOpening(entry.id);
     try {
-      const resolved = await Promise.all(entry.questionIds.map((qid) => findQuestion(qid)));
-      const questions = resolved.filter((q): q is PYQQuestion => Boolean(q));
+      const questions = await loadQuestionsByIds(entry.questionIds);
       const answers: QuizAnswer[] = questions.map((q, i) => {
         const selected = entry.answers[i];
         return { qid: q.id, selected, correct: selected !== null && selected === q.answer };

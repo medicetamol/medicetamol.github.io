@@ -12,6 +12,22 @@ export const EXAM_PREFIX: Record<Exam, string> = Object.fromEntries(
   EXAMS.map((e) => [e.id, e.prefix])
 ) as Record<Exam, string>;
 
+/**
+ * Splits a question id into exam prefix, 2-letter subject code and serial.
+ * Exam prefixes have different lengths (PG, IN, FM, CMS), so a fixed slice(0, 2) is not safe.
+ */
+export function splitQid(qid: string): { exam: Exam; prefix: string; code: string; serial: string } | null {
+  const id = qid.toUpperCase();
+  const byLength = [...EXAMS].sort((a, b) => b.prefix.length - a.prefix.length);
+  for (const e of byLength) {
+    if (!id.startsWith(e.prefix)) continue;
+    const code = id.slice(e.prefix.length, e.prefix.length + 2);
+    const serial = id.slice(e.prefix.length + 2);
+    if (/^[A-Z]{2}$/.test(code) && /^\d+$/.test(serial)) return { exam: e.id, prefix: e.prefix, code, serial };
+  }
+  return null;
+}
+
 export const SUBJECTS: Subject[] = [
   {
     id: "anatomy", name: "Anatomy", code: "AN", short: "Anat",

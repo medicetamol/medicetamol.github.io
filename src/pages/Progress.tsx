@@ -7,7 +7,7 @@ import Streak from "../components/Streak";
 import SyncButton from "../components/SyncButton";
 import { useAuth } from "../lib/AuthContext";
 import { syncAfterClear } from "../lib/syncEngine";
-import manifest from "../data/manifest.json";
+import { useManifest } from "../data/manifestStore";
 import type { DailyActivity, LifetimeStats, QuestionAnswer, Exam } from "../types";
 
 // ─── Confirm modal ────────────────────────────────────────────────────────────
@@ -127,12 +127,13 @@ export default function Progress() {
   const streakInfo = computeStreak(activity);
   const streakAtRisk = streakInfo.days > 0 && !streakGoalMet;
 
+  const manifest = useManifest();
   const [selectedExam, setSelectedExam] = useState<Exam>(locationState?.exam ?? "NEET-PG");
 
   const subjectStats = SUBJECTS.map((subject) => {
     const examPrefix = EXAM_PREFIX[selectedExam];
     const prefix = `${examPrefix}${subject.code}`;
-    const rows = answers.filter((a) => a.qid.slice(0, 4) === prefix);
+    const rows = answers.filter((a) => a.qid.startsWith(prefix));
     const qids = rows.map((a) => a.qid);
     const attempts = rows.length;
     const c = rows.filter((a) => a.incorrect === undefined).length;

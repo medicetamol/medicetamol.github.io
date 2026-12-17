@@ -25,6 +25,10 @@ export interface PYQQuestion {
   options: string[];
   answer: number;
   image?: string;
+  /** Short explanation, delivered together with the question by the API. */
+  explanation?: string;
+  /** True when a long ("View more") explanation exists. */
+  hasLong?: boolean;
 }
 
 export interface PYQExplanation {

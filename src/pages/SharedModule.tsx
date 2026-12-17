@@ -2,7 +2,7 @@ import { ChevronLeft } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { EXAMS, SUBJECTS } from "../constants";
-import { loadQuestions } from "../data/questions";
+import { loadQuestionsByIds } from "../data/questions";
 import { decodeModuleParams, subjectNamesFromIds } from "../lib/moduleShareCode";
 
 // ─── Typewriter caption (same pattern as Step 2) ────────────────────────────
@@ -103,22 +103,11 @@ export default function SharedModule() {
     if (!decoded) return;
     let cancelled = false;
 
-    // Which subjects are actually referenced in the id list
-    const subjectIdsNeeded = Array.from(
-      new Set(
-        decoded.ids
-          .map((id) => {
-            const code = id.slice(2, 4);
-            return SUBJECTS.find((s) => s.code === code)?.id;
-          })
-          .filter((x): x is string => Boolean(x))
-      )
-    );
-
-    Promise.all(subjectIdsNeeded.map((sid) => loadQuestions(decoded.exam, sid)))
+    // Ask the API for exactly the questions in the link; ids that no longer exist are dropped.
+    loadQuestionsByIds(decoded.ids)
       .then((results) => {
         if (cancelled) return;
-        const loadedIds = new Set(results.flat().map((q) => q.id));
+        const loadedIds = new Set(results.map((q) => q.id));
         const stillValid = decoded.ids.filter((id) => loadedIds.has(id));
         if (stillValid.length === 0) {
           setLoadFailed(true);

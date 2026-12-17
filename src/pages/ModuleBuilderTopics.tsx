@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
 import { getSubject } from "../constants";
 import type { Exam } from "../types";
-import manifest from "../data/manifest.json";
+import { useManifest } from "../data/manifestStore";
 import {
   loadModuleBuilderState,
   saveModuleBuilderState,
@@ -12,12 +12,12 @@ import {
 
 type SubjectManifest = { total: number; topics: Record<string, number> };
 type Manifest = Record<string, Record<string, SubjectManifest>>;
-const counts = manifest as Manifest;
 
 export default function ModuleBuilderTopics() {
   const { exam, subjectId } = useParams();
   const examId = exam as Exam;
   const subject = getSubject(subjectId ?? "");
+  const counts = useManifest() as Manifest;
 
   const [state, setState] = useState<ModuleBuilderState>(() => loadModuleBuilderState(examId));
 

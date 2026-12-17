@@ -2,7 +2,7 @@ import { ChevronLeft, Play, Trash2 } from "lucide-react";
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { EXAMS, getSubject } from "../constants";
 import { loadQuestions } from "../data/questions";
-import manifest from "../data/manifest.json";
+import { useManifest } from "../data/manifestStore";
 import EmptyState from "../components/EmptyState";
 import React, { useEffect, useMemo, useState } from 'react';
 import { getAllAnswers, getAllBookmarks } from "../lib/db";
@@ -10,7 +10,6 @@ import type { PYQQuestion, QuestionAnswer } from "../types";
 
 type SubjectManifest = { total: number; topics: Record<string, number> };
 type Manifest = Record<string, Record<string, SubjectManifest>>;
-const manifestCounts = manifest as Manifest;
 
 export default function Subject() {
   const { exam, subjectId } = useParams();
@@ -18,6 +17,7 @@ export default function Subject() {
   const subject = getSubject(subjectId ?? "");
   const examId = exam as "NEET-PG" | "INI-CET" | "FMGE";
 
+  const manifestCounts = useManifest() as Manifest;
   const manifestEntry = manifestCounts[examId]?.[subjectId ?? ""];
 
   // Serial order — no shuffle

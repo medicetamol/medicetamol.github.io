@@ -12,9 +12,10 @@ import {
 import QuestionNavigator, { type NavStatus } from "../components/QuestionNavigator";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getSubject, SUBJECTS, EXAM_PREFIX } from "../constants";
+import { getSubject, SUBJECTS, splitQid } from "../constants";
 import {
-  findQuestion,
+  loadQuestionsByIds,
+  explanationBaseUrl,
   hasDetailedExplanation,
   loadDetailedExplanation,
   loadExplanations,
@@ -35,14 +36,11 @@ const LAST_TEN_SECONDS = 10;
 // which is always single-exam-scoped via the URL). Reuses the same fixed
 // 2+2+3 char qid format and centralized EXAM_PREFIX map as questions.ts. ──
 function decodeQid(qid: string): { exam: Exam; subjectId: string } | null {
-  if (qid.length < 4) return null;
-  const examPrefix = qid.slice(0, 2);
-  const exam = (Object.keys(EXAM_PREFIX) as Exam[]).find((e) => EXAM_PREFIX[e] === examPrefix);
-  if (!exam) return null;
-  const code = qid.slice(2, 4).toUpperCase();
-  const subject = SUBJECTS.find((s) => s.code === code);
+  const parts = splitQid(qid);
+  if (!parts) return null;
+  const subject = SUBJECTS.find((s) => s.code === parts.code);
   if (!subject) return null;
-  return { exam, subjectId: subject.id };
+  return { exam: parts.exam as Exam, subjectId: subject.id };
 }
 
 type LoadState = "loading" | "ready" | "empty";
@@ -67,8 +65,7 @@ export default function BookmarkQuiz() {
       if (cancelled) return;
       const bookmarkedIds = items.map((b) => b.qid);
       const relevantIds = bookmarkedIds.filter((qid) => decodeQid(qid)?.subjectId === subjectId);
-      const resolved = await Promise.all(relevantIds.map((id) => findQuestion(id)));
-      const questions = resolved.filter((q): q is PYQQuestion => Boolean(q));
+      const questions = await loadQuestionsByIds(relevantIds);
 
       if (cancelled) return;
       setBundle(questions);
@@ -575,7 +572,7 @@ function ReviewSession({
                   <div className="mt-4 border-t border-slate-800 pt-4">
                     <MarkdownContent
                       content={detailedExplanation}
-                      baseUrl={`/PYQs/${question.exam}/${question.subjectId}/explanations/${question.id}.md`}
+                      baseUrl={explanationBaseUrl(question.exam, question.subjectId, question.id)}
                     />
                   </div>
                 )}

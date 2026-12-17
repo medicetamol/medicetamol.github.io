@@ -1,4 +1,4 @@
-import { EXAMS, SUBJECTS } from "../constants";
+import { EXAMS, SUBJECTS, splitQid } from "../constants";
 import type { Exam } from "../types";
 
 // URL shape: /custom/module?e=pg&m=q&i=AN1,5,PH23,BC34
@@ -35,10 +35,11 @@ export function encodeModuleParams(mod: EncodedModule): string {
   const parts: string[] = [];
 
   for (const fullId of mod.ids) {
-    // fullId = {examPrefix:2}{subjectCode:2}{serial:3}
-    const idSubjectCode = fullId.slice(2, 4);
-    const serialStr = fullId.slice(4); // e.g. "005"
-    const serial = String(parseInt(serialStr, 10)); // drop leading zeros
+    // fullId = {examPrefix}{subjectCode:2}{serial}; the prefix length differs per exam (PG, IN, FM, CMS)
+    const sp = splitQid(fullId);
+    if (!sp) continue;
+    const idSubjectCode = sp.code;
+    const serial = String(parseInt(sp.serial, 10)); // drop leading zeros
 
     if (idSubjectCode !== lastSubjectCode) {
       parts.push(`${idSubjectCode}${serial}`);
@@ -94,7 +95,7 @@ export function subjectNamesFromIds(ids: string[]): string[] {
   const seen = new Set<string>();
   const names: string[] = [];
   for (const id of ids) {
-    const code = id.slice(2, 4);
+    const code = splitQid(id)?.code ?? "";
     const subjectId = SUBJECT_CODE_TO_ID[code];
     const subject = SUBJECTS.find((s) => s.id === subjectId);
     if (subject && !seen.has(subject.id)) {

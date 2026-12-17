@@ -16,9 +16,13 @@ import ReadOnlyNavigator, { type ReadOnlyQuestionMeta, type ReadOnlyStatus } fro
 import type { StatusFilter } from "../types";
 import { useHeaderAction } from "../components/Layout";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { getManifest } from "../data/manifestStore";
 import {
   findQuestion,
   loadQuestions,
+  loadQuestionsByIds,
+  fetchQuiz,
+  explanationBaseUrl,
   hasDetailedExplanation,
   loadDetailedExplanation,
   loadExplanations,
@@ -182,38 +186,25 @@ export default function Quiz() {
         if (!targetQuestion) {
           result = [];
         } else {
-          const subjectQuestions = await loadQuestions(examId, targetQuestion.subjectId);
+          // The question itself plus 4 random neighbours (same topic when it has enough questions).
+          // Only these few rows are fetched, not the whole subject.
+          const topicCount = getManifest()[examId]?.[targetQuestion.subjectId]?.topics?.[targetQuestion.topicId] ?? 0;
+          const selection = topicCount >= 5
+            ? `${examId}:${targetQuestion.subjectId}:${targetQuestion.topicId}`
+            : `${examId}:${targetQuestion.subjectId}`;
+          const extras = await fetchQuiz([selection], 6);
           if (cancelled) return;
-          const topicQuestions = subjectQuestions.filter((q) => q.topicId === targetQuestion.topicId);
-          const candidates = topicQuestions.length >= 5 ? topicQuestions : subjectQuestions;
-          const remaining = shuffle(candidates.filter((q) => q.id !== targetQuestion.id)).slice(0, 4);
+          const remaining = shuffle(extras.filter((q) => q.id !== targetQuestion.id)).slice(0, 4);
           result = [targetQuestion, ...remaining];
         }
       } else if (isCustom) {
-        // Only fetch the subjects actually referenced by the id list — decode
-        // subject from each id's 2-letter code (qid format: exam+subject+serial).
-        const neededSubjectIds = Array.from(
-          new Set(
-            ids
-              .map((id) => {
-                const code = id.slice(2, 4);
-                return SUBJECTS.find((s) => s.code === code)?.id;
-              })
-              .filter((s): s is string => Boolean(s))
-          )
-        );
-        const bySubject = await Promise.all(
-          neededSubjectIds.map((sid) => loadQuestions(examId, sid))
-        );
+        // Fetch exactly the questions in the id list (already cached when the module was just built).
+        // The order from the ids param is kept (already shuffled in ModuleBuilder).
+        result = await loadQuestionsByIds(ids);
         if (cancelled) return;
-        const loaded = bySubject.flat();
-        // Maintain the order from the ids param (already shuffled in ModuleBuilder)
-        result = ids
-          .map((id) => loaded.find((q) => q.id === id))
-          .filter((q): q is PYQQuestion => q !== undefined);
       } else {
         // Direct PYQ: only the one subject from the route param, serial order
-        const questions = await loadQuestions(examId, subjectId ?? "");
+        const questions = await loadQuestions(examId, subjectId ?? "", topic !== "all" ? [topic] : undefined);
         if (cancelled) return;
         result = topic !== "all" ? questions.filter((q) => q.topicId === topic) : questions;
       }
@@ -1603,7 +1594,7 @@ export default function Quiz() {
                   <div className="mt-4 border-t border-slate-800 pt-4">
                     <MarkdownContent
                       content={detailedExplanation}
-                      baseUrl={`/PYQs/${examId}/${question.subjectId}/explanations/${question.id}.md`}
+                      baseUrl={explanationBaseUrl(examId, question.subjectId, question.id)}
                     />
                   </div>
                 )}

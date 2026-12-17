@@ -1,20 +1,20 @@
 import { ChevronLeft, History, Sparkles } from "lucide-react";
 import { Link, useParams } from 'react-router-dom';
 import { SUBJECTS, EXAMS, EXAM_PREFIX } from "../constants";
-import manifest from "../data/manifest.json";
+import { useManifest } from "../data/manifestStore";
 import React, { useEffect, useState } from 'react';
 import { getAllAnswers } from "../lib/db";
 import { prefetchQuestions } from "../data/questions";
 
 type SubjectManifest = { total: number; topics: Record<string, number> };
 type Manifest = Record<string, Record<string, SubjectManifest>>;
-const counts = manifest as Manifest;
 
 export default function SubjectSelect() {
   const { exam } = useParams<{ exam: "NEET-PG" | "INI-CET" | "FMGE" }>();
   const examId: "NEET-PG" | "INI-CET" | "FMGE" =
     exam && EXAMS.some((x) => x.id === exam) ? exam : "NEET-PG";
   const currentExam = EXAMS.find((x) => x.id === examId);
+  const counts = useManifest() as Manifest;
 
   const [answeredQids, setAnsweredQids] = useState<Set<string>>(new Set());
 

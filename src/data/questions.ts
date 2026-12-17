@@ -1,207 +1,187 @@
 import type { Exam, PYQExplanation, PYQQuestion } from "../types";
-import { SUBJECTS, EXAM_PREFIX } from "../constants";
+import { SUBJECTS } from "../constants";
+import { API_BASE, apiGet, apiGetText } from "../lib/api";
 
-// Lazy: each subject's questions.json/explanations.json is fetched only when requested,
-// instead of the whole ~7.5MB dataset loading into every visitor's bundle upfront.
-const questionModules = import.meta.glob("../../PYQs/*/*/questions.json", {
-  query: "?raw",
-  import: "default",
-}) as Record<string, () => Promise<string>>;
+// Questions now come from the medicetamol API (Cloudflare D1) instead of JSON files bundled into the site.
+//   whole subject / some topics -> /api/subject   (cached at the edge, so repeat opens cost nothing)
+//   a handful of random picks    -> /api/quiz
+//   specific ids                 -> /api/questions
+//   long explanation             -> /api/long/:id
 
-const explanationModules = import.meta.glob("../../PYQs/*/*/explanations.json", {
-  query: "?raw",
-  import: "default",
-}) as Record<string, () => Promise<string>>;
-
-const detailedExplanationModules = import.meta.glob(
-  "../../PYQs/*/*/explanations/*.md",
-  {
-    query: "?raw",
-    import: "default",
-  }
-) as Record<string, () => Promise<string>>;
-
-type CompactQuestion = {
+type ApiQuestion = {
   id: string;
-  y: number;
+  exam: string;
+  subject: string;
   t: string;
   q: string;
   o: string[];
-  a: number;
+  a: number | number[];
+  y?: number;
+  ys?: string;
+  c?: string;
+  e?: string;
   img?: true | string;
+  L?: 1;
 };
 
-function resolveImage(
-  image: true | string | undefined,
-  exam: Exam,
-  subjectId: string,
-  id: string
-): string | undefined {
+// ── caches (per page load) ──
+const SUBJECT_TTL_MS = 5 * 60 * 1000;
+const byId = new Map<string, PYQQuestion>();
+const subjectCache = new Map<string, { at: number; list: PYQQuestion[] }>();
+const inflight = new Map<string, Promise<PYQQuestion[]>>();
+const longCache = new Map<string, string>();
+
+/** Public address of an image stored for a question/explanation (served by the API, from R2 or the old site images). */
+function imageUrl(exam: string, subjectId: string, file: string): string {
+  return `${API_BASE}/api/img/${exam}/${subjectId}/${file}`;
+}
+
+function resolveImage(image: true | string | undefined, exam: string, subjectId: string, id: string): string | undefined {
   if (!image) return undefined;
-  if (image === true) return `/PYQs/${exam}/${subjectId}/images/${id}.webp`;
+  if (image === true) return imageUrl(exam, subjectId, `${id}.webp`);
   if (image.startsWith("http")) return image;
-  return `/PYQs/${exam}/${subjectId}/images/${image}`;
+  return imageUrl(exam, subjectId, image);
 }
 
-function parseQuestions(
-  raw: string,
-  exam: Exam,
-  subjectId: string
-): PYQQuestion[] {
+/** Base URL for resolving image paths written inside a long explanation (e.g. ../images/PGAN001e.webp). */
+export function explanationBaseUrl(exam: string, subjectId: string, questionId: string): string {
+  return `${API_BASE}/api/img/${exam}/${subjectId}/explanations/${questionId}.md`;
+}
+
+function toQuestion(r: ApiQuestion): PYQQuestion {
+  const subject = SUBJECTS.find((s) => s.id === r.subject);
+  const topic = subject?.topics.find((t) => t.id === r.t);
+  const img = resolveImage(r.img, r.exam, r.subject, r.id);
+  const question: PYQQuestion = {
+    id: r.id,
+    exam: r.exam as Exam,
+    year: r.y ?? 0,
+    subjectId: r.subject,
+    topicId: r.t,
+    topicName: topic?.name ?? r.t,
+    question: r.q,
+    options: r.o,
+    answer: typeof r.a === "number" ? r.a : r.a[0] ?? 0,
+    ...(img ? { image: img } : {}),
+    ...(r.e ? { explanation: r.e } : {}),
+    ...(r.L ? { hasLong: true } : {}),
+  };
+  byId.set(question.id, question);
+  return question;
+}
+
+function serialOf(id: string): number {
+  const m = /(\d+)$/.exec(id);
+  return m ? parseInt(m[1], 10) : 0;
+}
+
+const subjectKey = (exam: string, subjectId: string, topics?: string[]) =>
+  `${exam}|${subjectId}|${topics && topics.length ? [...topics].sort().join(",") : ""}`;
+
+/**
+ * All questions of a subject (serial order), or only those of the given topics.
+ * Errors resolve to [] (like a missing file used to), after logging a warning.
+ */
+export async function loadQuestions(exam: Exam, subjectId: string, topics?: string[]): Promise<PYQQuestion[]> {
+  const now = Date.now();
+  const whole = subjectCache.get(subjectKey(exam, subjectId));
+  if (whole && now - whole.at < SUBJECT_TTL_MS) {
+    return topics && topics.length ? whole.list.filter((q) => topics.includes(q.topicId)) : whole.list;
+  }
+  const key = subjectKey(exam, subjectId, topics);
+  const cached = subjectCache.get(key);
+  if (cached && now - cached.at < SUBJECT_TTL_MS) return cached.list;
+  const pending = inflight.get(key);
+  if (pending) return pending;
+
+  const qs = new URLSearchParams({ exam, subject: subjectId });
+  if (topics && topics.length) qs.set("topic", topics.join(","));
+  const p = apiGet<{ questions: ApiQuestion[] }>(`/api/subject?${qs.toString()}`)
+    .then((res) => {
+      const list = res.questions.map(toQuestion);
+      subjectCache.set(key, { at: Date.now(), list });
+      return list;
+    })
+    .catch((err) => {
+      console.warn("Could not load questions", err);
+      return [] as PYQQuestion[];
+    })
+    .finally(() => { inflight.delete(key); });
+  inflight.set(key, p);
+  return p;
+}
+
+// Kept so existing call sites keep working. Opening a subject is a single cached request,
+// so there is nothing worth warming up in advance (and "select all subjects" must not fire 19 requests).
+export function prefetchQuestions(_exam: Exam, _subjectId: string): void {
+  /* intentionally empty */
+}
+
+/** Specific questions by id, in the order asked. Unknown ids are skipped. */
+export async function loadQuestionsByIds(ids: string[]): Promise<PYQQuestion[]> {
+  const unique = Array.from(new Set(ids.filter(Boolean)));
+  const missing = unique.filter((id) => !byId.has(id));
+  for (let i = 0; i < missing.length; i += 100) {
+    const chunk = missing.slice(i, i + 100);
+    try {
+      const res = await apiGet<{ questions: ApiQuestion[] }>(`/api/questions?ids=${encodeURIComponent(chunk.join(","))}`);
+      res.questions.forEach(toQuestion);
+    } catch (err) {
+      console.warn("Could not load questions", err);
+    }
+  }
+  return ids.map((id) => byId.get(id)).filter((q): q is PYQQuestion => q !== undefined);
+}
+
+export async function findQuestion(questionId: string): Promise<PYQQuestion | undefined> {
+  if (!questionId) return undefined;
+  return (await loadQuestionsByIds([questionId]))[0];
+}
+
+/**
+ * Random questions across topics. Each selection is "exam:subject" (whole subject) or "exam:subject:topic".
+ * The API reads only the rows it returns, so this is the cheapest way to build a quiz.
+ */
+export async function fetchQuiz(selections: string[], count: number): Promise<PYQQuestion[]> {
+  if (selections.length === 0 || count <= 0) return [];
   try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const questions = parsed as CompactQuestion[];
-    const subject = SUBJECTS.find((s) => s.id === subjectId);
-
-    return questions.map((q) => {
-      const topic = subject?.topics.find((t) => t.id === q.t);
-
-      return {
-        id: q.id,
-        exam,
-        year: q.y,
-        subjectId,
-        topicId: q.t,
-        topicName: topic?.name ?? q.t,
-        question: q.q,
-        options: q.o,
-        answer: q.a,
-        ...(q.img ? { image: resolveImage(q.img, exam, subjectId, q.id) } : {}),
-      };
-    });
-  } catch {
+    const res = await apiGet<{ questions: ApiQuestion[] }>(`/api/quiz?t=${encodeURIComponent(selections.join(","))}&n=${count}`);
+    return res.questions.map(toQuestion);
+  } catch (err) {
+    console.warn("Could not load quiz", err);
     return [];
   }
 }
 
-function parseExplanations(raw: string): PYQExplanation[] {
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    // Placeholder files ("{}"), empty files or any other non-array shape are treated as
-    // "no explanations yet". Callers rely on this being a real array (they .find() on it).
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is PYQExplanation =>
-        item !== null &&
-        typeof item === "object" &&
-        typeof (item as PYQExplanation).id === "string" &&
-        typeof (item as PYQExplanation).e === "string"
-    );
-  } catch {
-    return [];
+/**
+ * Short explanations arrive together with their questions, so this just collects the ones
+ * already loaded for the subject (a question is always loaded before its explanation is shown).
+ */
+export async function loadExplanations(exam: Exam, subjectId: string): Promise<PYQExplanation[]> {
+  const out: PYQExplanation[] = [];
+  for (const q of byId.values()) {
+    if (q.exam === exam && q.subjectId === subjectId && q.explanation) out.push({ id: q.id, e: q.explanation });
   }
+  return out;
 }
 
-function findQuestionModuleKey(
-  modules: Record<string, unknown>,
-  exam: Exam,
-  subjectId: string,
-  filename: string
-): string | undefined {
-  return Object.keys(modules).find(
-    (key) =>
-      key.includes(`PYQs/${exam}/`) &&
-      key.includes(`/${subjectId}/${filename}`)
-  );
+export function hasDetailedExplanation(_exam: Exam, _subjectId: string, questionId: string): boolean {
+  return byId.get(questionId)?.hasLong === true;
 }
 
-export async function loadQuestions(
-  exam: Exam,
-  subjectId: string
-): Promise<PYQQuestion[]> {
-  const key = findQuestionModuleKey(questionModules, exam, subjectId, "questions.json");
-  if (!key) return [];
-
-  const raw = await questionModules[key]();
-  return parseQuestions(raw, exam, subjectId);
-}
-
-// Fire-and-forget: triggers the same dynamic import as loadQuestions so the browser
-// starts (and caches) the fetch ahead of navigation. Call on click, not hover/touchstart.
-export function prefetchQuestions(exam: Exam, subjectId: string): void {
-  const key = findQuestionModuleKey(questionModules, exam, subjectId, "questions.json");
-  if (key) void questionModules[key]();
-}
-
-export async function loadExplanations(
-  exam: Exam,
-  subjectId: string
-): Promise<PYQExplanation[]> {
-  const key = findQuestionModuleKey(explanationModules, exam, subjectId, "explanations.json");
-  if (!key) return [];
-
-  const raw = await explanationModules[key]();
-  return parseExplanations(raw);
-}
-
-export function hasDetailedExplanation(
-  exam: Exam,
-  subjectId: string,
-  questionId: string
-): boolean {
-  const suffix = `PYQs/${exam}/${subjectId}/explanations/${questionId}.md`;
-  return Object.keys(detailedExplanationModules).some((key) => key.endsWith(suffix));
-}
-
-export async function loadDetailedExplanation(
-  exam: Exam,
-  subjectId: string,
-  questionId: string
-): Promise<string | null> {
-  const suffix = `PYQs/${exam}/${subjectId}/explanations/${questionId}.md`;
-  const key = Object.keys(detailedExplanationModules).find((item) => item.endsWith(suffix));
-
-  if (!key) return null;
-
+export async function loadDetailedExplanation(_exam: Exam, _subjectId: string, questionId: string): Promise<string | null> {
+  const hit = longCache.get(questionId);
+  if (hit !== undefined) return hit;
   try {
-    return await detailedExplanationModules[key]();
+    const text = await apiGetText(`/api/long/${encodeURIComponent(questionId)}`);
+    longCache.set(questionId, text);
+    return text;
   } catch {
     return null;
   }
 }
 
-// qid format: {examPrefix}{subjectCode}{serial} — fixed 2+2+3 chars, e.g. PGAN001.
-// Fully decodable: exam + subject resolve directly from the id, so only that one
-// subject file loads instead of scanning every exam/subject.
-function decodeQid(questionId: string): { exam: Exam; subjectId: string } | undefined {
-  if (questionId.length < 4) return undefined;
-
-  const examPrefix = questionId.slice(0, 2);
-  const subjectCode = questionId.slice(2, 4);
-
-  const exam = (Object.keys(EXAM_PREFIX) as Exam[]).find(
-    (e) => EXAM_PREFIX[e] === examPrefix
-  );
-  if (!exam) return undefined;
-
-  const subject = SUBJECTS.find((s) => s.code === subjectCode);
-  if (!subject) return undefined;
-
-  return { exam, subjectId: subject.id };
-}
-
-export async function findQuestion(questionId: string): Promise<PYQQuestion | undefined> {
-  const decoded = decodeQid(questionId);
-  if (!decoded) return undefined;
-
-  const questions = await loadQuestions(decoded.exam, decoded.subjectId);
-  return questions.find((q) => q.id === questionId);
-}
-
-export async function getAllQuestions(exam: Exam): Promise<PYQQuestion[]> {
-  const entries = Object.entries(questionModules).filter(([key]) =>
-    key.includes(`PYQs/${exam}/`)
-  );
-
-  const results = await Promise.all(
-    entries.map(async ([key, load]) => {
-      const subjectId =
-        key.match(/PYQs\/[^/]+\/([^/]+)\/questions\.json$/)?.[1] ?? "";
-      const raw = await load();
-      return parseQuestions(raw, exam, subjectId);
-    })
-  );
-
-  return results.flat();
+/** Sorts by serial number, the order direct practice uses. */
+export function sortBySerial(list: PYQQuestion[]): PYQQuestion[] {
+  return [...list].sort((a, b) => serialOf(a.id) - serialOf(b.id));
 }

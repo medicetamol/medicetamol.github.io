@@ -2,7 +2,8 @@ import { ChevronLeft, Minus, Plus } from "lucide-react";
 import { useNavigate, useParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { SUBJECTS } from "../constants";
-import { loadQuestions } from "../data/questions";
+import { loadQuestions, fetchQuiz } from "../data/questions";
+import { useManifest } from "../data/manifestStore";
 import { getAllAnswers, getAllBookmarks } from "../lib/db";
 import type { QuestionAnswer } from "../types";
 import type { Exam, PYQQuestion, StatusFilter } from "../types";
@@ -156,18 +157,30 @@ export default function ModuleBuilderCraft() {
     }
   }, [selectedSubjects.length, examId, navigate]);
 
-  // ── Background fetch of all selected subjects' questions ──
+  // ── Status filter (chosen below). "all" needs no question list at all: the counts come from the
+  // manifest and the API picks the random questions itself, so only the final N rows are read. ──
+  const [statuses, setStatuses] = useState<StatusFilter[]>(["all"]);
+  const needList = !statuses.includes("all");
+  const manifest = useManifest();
+
+  // ── Background fetch of the selected subjects' questions (only for Incorrect / Correct / Bookmarked) ──
   const [questionsBySubject, setQuestionsBySubject] = useState<Record<string, PYQQuestion[]>>({});
   const [dataLoading, setDataLoading] = useState(true);
+  const topicsKey = JSON.stringify(builderState.topicsBySubject);
 
   useEffect(() => {
     if (selectedSubjects.length === 0) return;
+    if (!needList) {
+      setDataLoading(false);
+      return;
+    }
     let cancelled = false;
     setDataLoading(true);
 
     Promise.all(
       selectedSubjects.map(async (subjectId) => {
-        const qs = await loadQuestions(examId, subjectId);
+        const chosen = builderState.topicsBySubject[subjectId] ?? ["all"];
+        const qs = await loadQuestions(examId, subjectId, chosen.includes("all") ? undefined : chosen);
         return [subjectId, qs] as const;
       })
     ).then((results) => {
@@ -179,7 +192,7 @@ export default function ModuleBuilderCraft() {
     return () => {
       cancelled = true;
     };
-  }, [examId, selectedSubjects.join(",")]);
+  }, [examId, selectedSubjects.join(","), needList, topicsKey]);
 
   // ── Progress data (separate, fast source — loads independently of JSON fetch) ──
   const [answers, setAnswers] = useState<Record<string, QuestionAnswer>>({});
@@ -193,7 +206,6 @@ export default function ModuleBuilderCraft() {
   }, []);
 
   // ── User choices (all available immediately, independent of fetch) ──
-  const [statuses, setStatuses] = useState<StatusFilter[]>(["all"]);
   const [mode, setMode] = useState<"quiz" | "guide" | null>("quiz"); // Exam Mode preselected
   const [modeError, setModeError] = useState(false);
   const [questionCount, setQuestionCount] = useState(20);
@@ -223,7 +235,19 @@ export default function ModuleBuilderCraft() {
     });
   }, [allLoaded, builderState.topicsBySubject, statuses, answers, bookmarkedQids]);
 
-  const matchingCount = matching.length;
+  // Without a status filter the count comes straight from the manifest.
+  const manifestCount = useMemo(
+    () =>
+      selectedSubjects.reduce((sum, subjectId) => {
+        const entry = manifest[examId]?.[subjectId];
+        if (!entry) return sum;
+        const chosen = builderState.topicsBySubject[subjectId] ?? ["all"];
+        if (chosen.includes("all")) return sum + entry.total;
+        return sum + chosen.reduce((a, t) => a + (entry.topics[t] ?? 0), 0);
+      }, 0),
+    [manifest, examId, selectedSubjects, builderState.topicsBySubject]
+  );
+  const matchingCount = needList ? matching.length : manifestCount;
 
   const subjectSummary = useMemo(() => {
     const names = selectedSubjects
@@ -236,7 +260,7 @@ export default function ModuleBuilderCraft() {
     return `${names.slice(0, 3).join(", ")}, and ${names.length - 3} more`;
   }, [selectedSubjects]);
 
-  const handleCreate = () => {
+  const handleCreate = async () => {
     if (!mode) {
       setModeError(true);
       window.setTimeout(() => setModeError(false), 1600);
@@ -245,8 +269,18 @@ export default function ModuleBuilderCraft() {
     if (dataLoading || matchingCount === 0 || creating) return;
     setCreating(true);
 
-    const unique = Array.from(new Map(matching.map((q) => [q.id, q])).values());
-    const shuffled = [...unique].sort(() => Math.random() - 0.5).slice(0, questionCount);
+    let shuffled: PYQQuestion[];
+    if (needList) {
+      const unique = Array.from(new Map(matching.map((q) => [q.id, q])).values());
+      shuffled = [...unique].sort(() => Math.random() - 0.5).slice(0, questionCount);
+    } else {
+      // Ask the API for N random questions across the chosen subjects/topics (reads only those N rows).
+      const selections = selectedSubjects.flatMap((subjectId) => {
+        const chosen = builderState.topicsBySubject[subjectId] ?? ["all"];
+        return chosen.includes("all") ? [`${examId}:${subjectId}`] : chosen.map((t) => `${examId}:${subjectId}:${t}`);
+      });
+      shuffled = await fetchQuiz(selections, Math.min(questionCount, matchingCount));
+    }
 
     if (shuffled.length) {
       const params = new URLSearchParams();

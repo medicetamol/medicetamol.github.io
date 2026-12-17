@@ -1,7 +1,7 @@
 import type { Exam, PYQQuestion } from "../types";
 import { EXAMS } from "../constants";
 import { loadQuestions } from "./questions";
-import manifest from "./manifest.json";
+import { getManifest } from "./manifestStore";
 
 type Manifest = Record<string, Record<string, { total: number; topics: Record<string, number> }>>;
 
@@ -34,7 +34,7 @@ function pickWeighted(seed: number, weights: number[]): number {
  */
 export async function getDailyQuestion(): Promise<PYQQuestion | undefined> {
   const dateKey = new Date().toISOString().slice(0, 10);
-  const data = manifest as Manifest;
+  const data = getManifest() as Manifest;
 
   type Entry = { exam: Exam; subjectId: string; total: number };
   const entries: Entry[] = [];
@@ -51,7 +51,11 @@ export async function getDailyQuestion(): Promise<PYQQuestion | undefined> {
   const subjectIndex = pickWeighted(seed, entries.map((e) => e.total));
   const chosen = entries[subjectIndex];
 
-  const questions = await loadQuestions(chosen.exam, chosen.subjectId);
+  // Pick a topic (weighted by its question count) so only that topic's few rows are fetched.
+  const topicCounts = data[chosen.exam]?.[chosen.subjectId]?.topics ?? {};
+  const topicIds = Object.keys(topicCounts).filter((t) => (topicCounts[t] ?? 0) > 0).sort();
+  const topicIndex = pickWeighted(seedFromString(dateKey + chosen.subjectId + "t"), topicIds.map((t) => topicCounts[t]));
+  const questions = await loadQuestions(chosen.exam, chosen.subjectId, topicIds.length ? [topicIds[topicIndex]] : undefined);
   if (questions.length === 0) return undefined;
 
   // Different derived seed for the in-subject pick, so it doesn't always land on index 0.
