@@ -2,7 +2,7 @@ import { AlertTriangle, ChevronLeft, ImagePlus, Loader2, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../lib/AuthContext";
-import { REPORT_CATEGORIES, submitReport, type ReportCategory } from "../lib/reportError";
+import { MAX_DESCRIPTION, QUERY_CATEGORIES, compressImage, markRaised, submitQuery, type QueryCategory } from "../lib/queries";
 import { findQuestion, loadExplanations } from "../data/questions";
 import type { PYQQuestion } from "../types";
 import AuthPromptModal from "../components/AuthPromptModal";
@@ -14,7 +14,7 @@ export default function ReportError() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
 
-  const [category, setCategory] = useState<ReportCategory>("question");
+  const [category, setCategory] = useState<QueryCategory>("question");
   const [description, setDescription] = useState("");
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -22,6 +22,8 @@ export default function ReportError() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  // The ID comes from the link (/report/PGAN022); when opened from Settings the person types it.
+  const [qid, setQid] = useState((questionId ?? "").toUpperCase());
 
   // Display-only reference for the person filling the report — fetched
   // purely so they can see exactly what they're reporting on. None of this
@@ -73,16 +75,19 @@ export default function ReportError() {
     );
   }
 
-  const handleImagePick = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImagePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Image must be under 5MB.");
-      return;
-    }
     setError(null);
-    setImage(file);
-    setImagePreview(URL.createObjectURL(file));
+    try {
+      // shrunk in the browser first: the server accepts WebP / PNG / JPEG up to 1.5 MB
+      const small = await compressImage(file);
+      setImage(small);
+      setImagePreview(URL.createObjectURL(small));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Couldn't use that image.");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
   };
 
   const clearImage = () => {
@@ -94,6 +99,10 @@ export default function ReportError() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
+    if (!/^(PG|IN|CMS|FM)[A-Z]{2}\d{1,6}$/.test(qid.trim().toUpperCase())) {
+      setError("Enter a valid question ID, like PGAN022.");
+      return;
+    }
     if (!description.trim()) {
       setError("Please describe the issue.");
       return;
@@ -101,17 +110,12 @@ export default function ReportError() {
     setError(null);
     setSubmitting(true);
     try {
-      await submitReport({
-        category,
-        description: description.trim(),
-        image,
-        questionId,
-        user,
-      });
+      await submitQuery({ questionId: qid, category, description, image });
+      markRaised(user.uid); // from now on this device checks for the outcome (the dot on Settings)
       setDone(true);
     } catch (err) {
       console.error(err);
-      setError("Couldn't submit the report. Please try again.");
+      setError(err instanceof Error ? err.message : "Couldn't submit the query. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -123,16 +127,16 @@ export default function ReportError() {
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald-500/10 text-emerald-400">
           <AlertTriangle size={26} />
         </div>
-        <h1 className="mt-4 text-lg font-semibold text-slate-100">Report submitted</h1>
+        <h1 className="mt-4 text-lg font-semibold text-slate-100">Query raised</h1>
         <p className="mt-2 text-sm text-slate-400">
-          Thanks — we'll take a look. You can close this page now.
+          Thanks — we'll take a look. You can follow it under Settings → Raise a Query → My queries.
         </p>
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => navigate("/settings")}
           className="mt-6 rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-medium text-slate-100 hover:bg-slate-800"
         >
-          Back
+          See my queries
         </button>
       </div>
     );
@@ -148,7 +152,7 @@ export default function ReportError() {
         <ChevronLeft size={16} /> Back
       </button>
 
-      <h1 className="text-lg font-semibold text-slate-100">Report an error</h1>
+      <h1 className="text-lg font-semibold text-slate-100">Raise a query</h1>
 
       {/* Read-only question reference — shown so the person can point to
           exactly what's wrong without retyping the question themselves.
@@ -193,10 +197,29 @@ export default function ReportError() {
       )}
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-5">
+        {!questionId && (
+          <div>
+            <label htmlFor="query-qid" className="mb-2 block text-sm font-medium text-slate-300">
+              Question ID
+            </label>
+            <input
+              id="query-qid"
+              value={qid}
+              onChange={(e) => setQid(e.target.value.toUpperCase())}
+              placeholder="PGAN022"
+              maxLength={9}
+              autoCapitalize="characters"
+              autoCorrect="off"
+              spellCheck={false}
+              className="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5 text-sm uppercase text-slate-100 placeholder:normal-case placeholder:text-slate-600 focus:border-slate-600 focus:outline-none"
+            />
+            <p className="mt-1 text-xs text-slate-500">You can find it under the question, or use the Question ID search in the menu.</p>
+          </div>
+        )}
         <div>
           <label className="mb-2 block text-sm font-medium text-slate-300">Category</label>
           <div className="grid grid-cols-2 gap-2">
-            {REPORT_CATEGORIES.map((c) => (
+            {QUERY_CATEGORIES.map((c) => (
               <button
                 key={c.value}
                 type="button"
@@ -221,6 +244,7 @@ export default function ReportError() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={5}
+            maxLength={MAX_DESCRIPTION}
             placeholder="What's wrong, and what should it say instead?"
             className="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-slate-600 focus:outline-none"
           />
@@ -260,7 +284,7 @@ export default function ReportError() {
             ref={fileInputRef}
             type="file"
             accept="image/*"
-            onChange={handleImagePick}
+            onChange={(e) => void handleImagePick(e)}
             className="hidden"
           />
         </div>
@@ -277,7 +301,7 @@ export default function ReportError() {
               <Loader2 size={16} className="animate-spin" /> Submitting…
             </span>
           ) : (
-            "Submit report"
+            "Submit query"
           )}
         </button>
       </form>

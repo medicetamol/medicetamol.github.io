@@ -1,6 +1,8 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, BarChart3, Bookmark, BookOpen, Menu, Search, Settings, Table2, X } from "lucide-react";
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import AdminBell from "./AdminBell";
+import { useQueryDot, useQueryDotCheck } from "../lib/queryDot";
 
 // ─── Header actions slot ────────────────────────────────────────────────────
 // Lets any page register a right-side icon/button in the top navbar (e.g. the
@@ -28,6 +30,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const qidInputRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
+  useQueryDotCheck(); // one request per site open, only for people who have raised a query
+  const queryDot = useQueryDot(); // my query was resolved / rejected since I last looked
 
   // Detect active custom module quiz session:
   // path is /quiz/:exam/custom and source=custom param is present
@@ -162,6 +166,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       >
                         <Icon size={17} />
                         {label}
+                        {to === "/settings" && queryDot && <span aria-label="New update on your query" className="h-2 w-2 rounded-full bg-rose-500" />}
                       </Link>
                     )
                 )}
@@ -172,6 +177,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {/* Page-registered action (e.g. question navigator legend icon) */}
               {headerAction}
 
+              {/* Admins only: open queries (hidden during a custom module) */}
+              {!isCustomQuiz && <AdminBell />}
+
               {/* Hamburger — hidden during custom module */}
               {!isCustomQuiz && (
                 <button
@@ -179,7 +187,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   onClick={() => setOpen(true)}
                   className="rounded-lg p-2 text-slate-300 hover:bg-slate-900 md:hidden"
                 >
-                  <Menu size={21} />
+                  <span className="relative block">
+                    <Menu size={21} />
+                    {queryDot && <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-rose-500" />}
+                  </span>
                 </button>
               )}
             </div>
@@ -281,6 +292,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <Link key={to} to={to} onClick={() => setOpen(false)} className={navLinkClass}>
                     <Icon size={18} />
                     {label}
+                    {to === "/settings" && queryDot && <span aria-label="New update on your query" className="h-2 w-2 rounded-full bg-rose-500" />}
                   </Link>
                 ))}
               </div>

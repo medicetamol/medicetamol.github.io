@@ -9,6 +9,7 @@ import { useAuth } from "../lib/AuthContext";
 import { signInWithGoogle } from "../lib/auth";
 import SignOutModal from "../components/SignOutModal";
 import SyncButton from "../components/SyncButton";
+import RaiseQuerySection from "../components/RaiseQuerySection";
 
 const THEMES: Array<{ id: Theme; label: string; icon: typeof Sun }> = [
   { id: "dark", label: "Dark", icon: Moon },
@@ -94,6 +95,9 @@ export default function Settings() {
           </div>
         </div>
       </section>
+
+      {/* Raise a Query + My queries */}
+      <RaiseQuerySection />
 
       {/* Appearance */}
       <section className="mt-4 rounded-3xl border border-slate-800 bg-slate-900/60 p-5">
