@@ -8,19 +8,22 @@ export type StemBlock =
   | { type: "match"; left: StemItem[]; right: StemItem[] }
   | { type: "pairs"; rows: { left: StemItem; right: StemItem }[] };
 
-type Kind = "D" | "U" | "L";
-const ITEM = /^\(?([A-Za-z]|\d{1,2})[.)]\s+(\S.*)$/;
+type Kind = "D" | "U" | "L" | "R" | "r";
+const ITEM = /^\(?([IVX]{2,4}|[ivx]{2,4}|[A-Za-z]|\d{1,2})[.)]\s+(\S.*)$/;
 const PAIR = /^(.*?)\s+[—–-]\s+\(?([A-Za-z]|\d{1,2})[.)]\s+(\S.*)$/;
 
-function kindOf(label: string): Kind {
+// roman: the stem has an "II." / "ii." line, so I, V and X are numerals there, not letters.
+function kindOf(label: string, roman: { upper: boolean; lower: boolean }): Kind {
+  if (roman.upper && /^[IVX]+$/.test(label)) return "R";
+  if (roman.lower && /^[ivx]+$/.test(label)) return "r";
   if (/^\d+$/.test(label)) return "D";
   return label === label.toUpperCase() ? "U" : "L";
 }
 
-function parseItem(line: string): (StemItem & { kind: Kind }) | null {
+function parseItem(line: string, roman: { upper: boolean; lower: boolean }): (StemItem & { kind: Kind }) | null {
   const m = line.match(ITEM);
   if (!m) return null;
-  return { label: m[1], text: m[2].trim(), kind: kindOf(m[1]) };
+  return { label: m[1], text: m[2].trim(), kind: kindOf(m[1], roman) };
 }
 
 // Stems stored on one line ("... 1. A 2. B 3. C" or "(A) x - 1. y (B) ...") get their
@@ -74,6 +77,10 @@ function expandInline(stem: string): string {
 
 export function parseStem(stem: string): StemBlock[] {
   const lines = expandInline(stem.replace(/\r/g, "")).split("\n");
+  const roman = {
+    upper: lines.some((l) => /^\s*\(?II[.)]\s/.test(l)),
+    lower: lines.some((l) => /^\s*\(?ii[.)]\s/.test(l)),
+  };
   type Run = { kind: Kind; items: StemItem[] };
   const blocks: StemBlock[] = [];
   let textBuf: string[] = [];
@@ -95,7 +102,7 @@ export function parseStem(stem: string): StemBlock[] {
 
   for (const raw of lines) {
     const line = raw.trim();
-    const it = line ? parseItem(line) : null;
+    const it = line ? parseItem(line, roman) : null;
 
     if (it) {
       if (run && run.kind === it.kind) {

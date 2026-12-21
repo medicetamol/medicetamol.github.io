@@ -48,6 +48,11 @@ export function explanationBaseUrl(exam: string, subjectId: string, questionId: 
   return `${API_BASE}/api/img/${exam}/${subjectId}/explanations/${questionId}.md`;
 }
 
+// Some stored text has a typed "\\n" instead of a real line break. LaTeX commands such as \\neq are left alone.
+function fixNewlines(text: string): string {
+  return text.replace(/\\n(?!(?:u|e|eq|eg|i|ot|otin|abla)(?![a-z]))/g, "\n");
+}
+
 function toQuestion(r: ApiQuestion): PYQQuestion {
   const subject = SUBJECTS.find((s) => s.id === r.subject);
   const topic = subject?.topics.find((t) => t.id === r.t);
@@ -59,11 +64,11 @@ function toQuestion(r: ApiQuestion): PYQQuestion {
     subjectId: r.subject,
     topicId: r.t,
     topicName: topic?.name ?? r.t,
-    question: r.q,
+    question: fixNewlines(r.q),
     options: r.o,
     answer: typeof r.a === "number" ? r.a : r.a[0] ?? 0,
     ...(img ? { image: img } : {}),
-    ...(r.e ? { explanation: r.e } : {}),
+    ...(r.e ? { explanation: fixNewlines(r.e) } : {}),
     ...(r.L ? { hasLong: true } : {}),
   };
   byId.set(question.id, question);
