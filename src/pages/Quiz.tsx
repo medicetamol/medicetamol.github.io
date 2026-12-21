@@ -1556,7 +1556,12 @@ export default function Quiz() {
             </div>
 
             {explanation ? (
-              <p className="mt-2 text-sm leading-6 text-slate-300">{explanation.e}</p>
+              <p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-300">
+                {/* **text** is shown in bold */}
+                {explanation.e.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+                  i % 2 ? <strong key={i} className="font-bold">{part}</strong> : part
+                )}
+              </p>
             ) : (
               <div className="mt-3">
                 <p className="text-sm leading-6 text-slate-400">Explanation not available yet.</p>
