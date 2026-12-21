@@ -99,7 +99,7 @@ export default function AdminBell() {
   const items = summary?.items ?? [];
 
   return (
-    <div ref={wrap} className="relative">
+    <div ref={wrap} className="sm:relative">
       <button
         type="button"
         aria-label={pending ? `${pending} pending queries` : "Queries"}
@@ -122,7 +122,7 @@ export default function AdminBell() {
         <div
           role="dialog"
           aria-label="Open queries"
-          className="absolute right-0 top-full z-50 mt-2 max-h-[70vh] w-[min(92vw,24rem)] overflow-y-auto rounded-2xl border border-slate-800 bg-page p-3 shadow-2xl"
+          className="absolute inset-x-3 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-slate-800 bg-page p-3 shadow-2xl sm:inset-x-auto sm:right-0 sm:w-96"
         >
           <div className="mb-2 flex items-center justify-between">
             <p className="text-sm font-bold text-slate-100">Open queries{summary ? ` (${summary.open})` : ""}</p>
