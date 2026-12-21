@@ -23,6 +23,7 @@ const About = lazy(() => import("./pages/About"));
 const Allotments = lazy(() => import("./pages/Allotments"));
 const Settings = lazy(() => import("./pages/Settings"));
 const ReportError = lazy(() => import("./pages/ReportError"));
+const MyQueries = lazy(() => import("./pages/MyQueries"));
 
 // React Router doesn't reset scroll position on navigation by default, so a
 // scrolled-down page (e.g. reading the bottom of Home) leaves new pages
@@ -79,6 +80,7 @@ export default function App() {
         <Route path="/bookmarks/:subjectId" element={<BookmarkQuiz />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/report/:questionId?" element={<ReportError />} />
+        <Route path="/queries" element={<MyQueries />} />
       </Routes>
       </Suspense>
       </ErrorBoundary>

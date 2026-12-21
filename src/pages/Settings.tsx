@@ -64,6 +64,7 @@ export default function Settings() {
                 <p className="mt-2 flex items-center gap-1.5 text-xs text-emerald-300">
                   <Check size={14} /> Signed in as {user.displayName ?? user.email}
                 </p>
+                {user.displayName && user.email && <p className="mt-1 break-all pl-[1.375rem] text-xs text-slate-400">{user.email}</p>}
                 <div className="mt-3">
                   <SyncButton />
                 </div>
