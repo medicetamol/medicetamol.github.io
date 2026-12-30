@@ -2,6 +2,7 @@ import { ChevronRight, BarChart3, Bookmark, BookOpen, History, Sparkles, type Lu
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Streak from "../components/Streak";
+import ExamRing from "../components/ExamRing";
 import InstallButton from "../components/InstallButton";
 import VisitorCount from "../components/VisitorCount";
 import { getDailyQuestion } from "../data/dailyQuestion";
@@ -65,6 +66,8 @@ export default function Home() {
           Proceed to PYQs <ChevronRight size={17} />
         </Link>
       </section>
+
+      <ExamRing />
 
       {daily === undefined ? (
         // Reserves the card's space while the question loads, so nothing jumps.

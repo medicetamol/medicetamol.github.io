@@ -17,12 +17,23 @@ export default function SubjectSelect() {
   const counts = useManifest() as Manifest;
 
   const [answeredQids, setAnsweredQids] = useState<Set<string>>(new Set());
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     getAllAnswers().then((items) => {
       setAnsweredQids(new Set(items.map((a) => a.qid)));
-    });
+    })
+    // show the ring even if local storage cannot be read
+    .finally(() => setLoaded(true));
   }, []);
+
+  const examTotal = Object.values(counts[examId] ?? {}).reduce((sum, s) => sum + s.total, 0);
+  let answered = 0;
+  for (const qid of answeredQids) {
+    if (qid.startsWith(EXAM_PREFIX[examId])) answered++;
+  }
+  const solved = Math.min(answered, examTotal);
+  const ringLength = 2 * Math.PI * 40;
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -30,9 +41,42 @@ export default function SubjectSelect() {
         <ChevronLeft size={16} /> Exams
       </Link>
 
-      <div className="mb-7">
-        <h1 className="text-3xl font-bold tracking-tight">{currentExam?.name ?? "PYQs"}</h1>
-        <p className="mt-1 text-sm text-slate-400">Choose a Subject.</p>
+      {/* fixed height: the ring and its skeleton take the same space */}
+      <div className="mb-5 flex h-24 items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-3xl font-bold tracking-tight">{currentExam?.name ?? "PYQs"}</h1>
+          <p className="mt-1 truncate text-sm text-slate-400">
+            {loaded && examTotal > 0
+              ? `${solved.toLocaleString()} solved \u00b7 ${(examTotal - solved).toLocaleString()} to go`
+              : "Choose a Subject."}
+          </p>
+        </div>
+
+        {!loaded ? (
+          <div aria-hidden="true" className="h-24 w-24 shrink-0 animate-pulse rounded-full border-8 border-slate-800" />
+        ) : (
+          <div className="relative h-24 w-24 shrink-0">
+            <svg viewBox="0 0 96 96" aria-hidden="true" className="h-full w-full -rotate-90">
+              <circle cx="48" cy="48" r="40" fill="none" strokeWidth="8" className="stroke-slate-800" />
+              {solved > 0 && (
+                <circle
+                  cx="48"
+                  cy="48"
+                  r="40"
+                  fill="none"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  stroke="rgb(var(--accent-text))"
+                  strokeDasharray={`${(solved / examTotal) * ringLength} ${ringLength}`}
+                />
+              )}
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="text-xl font-bold tabular-nums leading-none">{examTotal.toLocaleString()}</span>
+              <span className="mt-1 text-[10px] text-slate-400">PYQs</span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Create custom module — full-width banner, plus a square shortcut to its history */}
