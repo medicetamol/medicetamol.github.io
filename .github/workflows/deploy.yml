@@ -27,6 +27,8 @@ jobs:
 
       - run: npm install
       - run: npm run build
+        env:
+          SITE_ORIGIN: https://medicetamol.github.io
       - run: find PYQs -type d -name images | while read dir; do dest="dist/$dir"; mkdir -p "$dest"; cp "$dir"/* "$dest/" 2>/dev/null || true; done
 
       - uses: actions/upload-pages-artifact@v5

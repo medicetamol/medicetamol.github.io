@@ -55,11 +55,11 @@ function fromFolder() {
 
 (async () => {
   try {
-    const res = await fetch(`${API_BASE}/api/manifest?v=0`);
+    const res = await fetch(`${API_BASE}/api/v2/manifest?s=0`, { headers: { Origin: process.env.SITE_ORIGIN || '' } });
     if (res.ok) {
       const data = await res.json();
       if (data && data.exams && Object.keys(data.exams).length > 0) {
-        write(fromApi(data.exams), `the API (version ${data.version})`);
+        write(fromApi(data.exams), `the API (version ${data.stamp})`);
         return;
       }
     }

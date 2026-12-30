@@ -8,7 +8,7 @@ import { API_BASE, apiGet, apiGetText } from "../lib/api";
 //   specific ids                 -> /api/questions
 //   long explanation             -> /api/long/:id
 
-type ApiQuestion = {
+export type ApiQuestion = {
   id: string;
   exam: string;
   subject: string;
@@ -53,7 +53,7 @@ function fixNewlines(text: string): string {
   return text.replace(/\\n(?!(?:u|e|eq|eg|i|ot|otin|abla)(?![a-z]))/g, "\n");
 }
 
-function toQuestion(r: ApiQuestion): PYQQuestion {
+export function toQuestion(r: ApiQuestion): PYQQuestion {
   const subject = SUBJECTS.find((s) => s.id === r.subject);
   const topic = subject?.topics.find((t) => t.id === r.t);
   const img = resolveImage(r.img, r.exam, r.subject, r.id);

@@ -6,9 +6,11 @@ import { apiGet } from "../lib/api";
 export type Manifest = Record<string, Record<string, { total: number; topics: Record<string, number> }>>;
 
 // What /api/manifest returns: counts only, plus a version that changes whenever questions are added or removed.
-type ApiManifest = { version: number; exams: Record<string, Record<string, Record<string, number>>> } | { unchanged: true; version: number };
+type ApiManifest =
+  | { stamp: string; exams: Record<string, Record<string, Record<string, number>>>; revs: Record<string, string> }
+  | { unchanged: true; stamp: string };
 
-const KEY = "mc_manifest_v1";
+const KEY = "mc_manifest_v2";
 
 function fromApi(exams: Record<string, Record<string, Record<string, number>>>): Manifest {
   const out: Manifest = {};
@@ -21,13 +23,15 @@ function fromApi(exams: Record<string, Record<string, Record<string, number>>>):
   return out;
 }
 
-let version = 0;
+let stamp = "";
+let revs: Record<string, string> = {};
 let current: Manifest = bundled as Manifest; // snapshot taken at build time: the site works instantly, even offline
 
 try {
-  const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as { version: number; data: Manifest } | null;
-  if (saved && typeof saved.version === "number" && saved.data) {
-    version = saved.version;
+  const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as { stamp: string; revs: Record<string, string>; data: Manifest } | null;
+  if (saved && saved.stamp && saved.revs && saved.data) {
+    stamp = saved.stamp;
+    revs = saved.revs;
     current = saved.data;
   }
 } catch {
@@ -44,6 +48,10 @@ export function getManifest(): Manifest {
   return current;
 }
 
+/** Data version of everything, and of one subject. Used to build cacheable URLs. */
+export const getStamp = (): string => stamp;
+export const revOf = (exam: string, subject: string): string | undefined => revs[`${exam}/${subject}`];
+
 /** React hook: re-renders when a newer manifest arrives. */
 export function useManifest(): Manifest {
   return useSyncExternalStore(subscribe, getManifest, getManifest);
@@ -57,11 +65,12 @@ export async function refreshManifest(force = false): Promise<void> {
   if (!force && now - lastCheck < 10 * 60 * 1000) return;
   lastCheck = now;
   try {
-    const r = await apiGet<ApiManifest>(`/api/manifest?v=${version}`);
+    const r = await apiGet<ApiManifest>(`/api/v2/manifest?s=${stamp}`);
     if ("unchanged" in r) return;
     current = fromApi(r.exams);
-    version = r.version;
-    try { localStorage.setItem(KEY, JSON.stringify({ version, data: current })); } catch { /* storage full or blocked */ }
+    stamp = r.stamp;
+    revs = r.revs;
+    try { localStorage.setItem(KEY, JSON.stringify({ stamp, revs, data: current })); } catch { /* storage full or blocked */ }
     listeners.forEach((l) => l());
   } catch {
     /* offline or API down: keep what we have */
