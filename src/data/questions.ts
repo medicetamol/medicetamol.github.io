@@ -1,13 +1,10 @@
 import type { Exam, PYQExplanation, PYQQuestion } from "../types";
 import { SUBJECTS } from "../constants";
-import { API_BASE, apiGet } from "../lib/api";
+import { API_BASE } from "../lib/api";
 import { getByIds, getLong, pickIds } from "./loader";
 
-// Questions now come from the medicetamol API (Cloudflare D1) instead of JSON files bundled into the site.
-//   whole subject / some topics -> /api/subject   (cached at the edge, so repeat opens cost nothing)
-//   a handful of random picks    -> /api/quiz
-//   specific ids                 -> /api/questions
-//   long explanation             -> /api/long/:id
+// Questions now come from the medicetamol API (Cloudflare D1) through /api/v2 (see loader.ts):
+// compressed, scrambled, and at most 10 full questions per request.
 
 export type ApiQuestion = {
   id: string;
@@ -26,10 +23,7 @@ export type ApiQuestion = {
 };
 
 // ── caches (per page load) ──
-const SUBJECT_TTL_MS = 5 * 60 * 1000;
 const byId = new Map<string, PYQQuestion>();
-const subjectCache = new Map<string, { at: number; list: PYQQuestion[] }>();
-const inflight = new Map<string, Promise<PYQQuestion[]>>();
 const longCache = new Map<string, string>();
 
 /** Public address of an image stored for a question/explanation (served by the API, from R2 or the old site images). */
@@ -79,42 +73,6 @@ export function toQuestion(r: ApiQuestion): PYQQuestion {
 function serialOf(id: string): number {
   const m = /(\d+)$/.exec(id);
   return m ? parseInt(m[1], 10) : 0;
-}
-
-const subjectKey = (exam: string, subjectId: string, topics?: string[]) =>
-  `${exam}|${subjectId}|${topics && topics.length ? [...topics].sort().join(",") : ""}`;
-
-/**
- * All questions of a subject (serial order), or only those of the given topics.
- * Errors resolve to [] (like a missing file used to), after logging a warning.
- */
-export async function loadQuestions(exam: Exam, subjectId: string, topics?: string[]): Promise<PYQQuestion[]> {
-  const now = Date.now();
-  const whole = subjectCache.get(subjectKey(exam, subjectId));
-  if (whole && now - whole.at < SUBJECT_TTL_MS) {
-    return topics && topics.length ? whole.list.filter((q) => topics.includes(q.topicId)) : whole.list;
-  }
-  const key = subjectKey(exam, subjectId, topics);
-  const cached = subjectCache.get(key);
-  if (cached && now - cached.at < SUBJECT_TTL_MS) return cached.list;
-  const pending = inflight.get(key);
-  if (pending) return pending;
-
-  const qs = new URLSearchParams({ exam, subject: subjectId });
-  if (topics && topics.length) qs.set("topic", topics.join(","));
-  const p = apiGet<{ questions: ApiQuestion[] }>(`/api/subject?${qs.toString()}`)
-    .then((res) => {
-      const list = res.questions.map(toQuestion);
-      subjectCache.set(key, { at: Date.now(), list });
-      return list;
-    })
-    .catch((err) => {
-      console.warn("Could not load questions", err);
-      return [] as PYQQuestion[];
-    })
-    .finally(() => { inflight.delete(key); });
-  inflight.set(key, p);
-  return p;
 }
 
 // Kept so existing call sites keep working. Opening a subject is a single cached request,

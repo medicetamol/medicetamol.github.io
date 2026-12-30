@@ -2,7 +2,7 @@ import { ChevronLeft, LayoutGrid, Play } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getCustomModuleHistory, saveCustomModuleHistory, RESUME_WINDOW_MS } from "../lib/db";
-import { loadQuestionsByIds } from "../data/questions";
+import { getByIds } from "../data/loader";
 import { readModuleDraft } from "../lib/moduleDraft";
 import type { CustomModuleHistoryEntry, PYQQuestion, QuizAnswer } from "../types";
 
@@ -169,9 +169,12 @@ export default function SolvedModules() {
     if (opening) return;
     setOpening(entry.id);
     try {
-      const questions = await loadQuestionsByIds(entry.questionIds);
-      const answers: QuizAnswer[] = questions.map((q, i) => {
-        const selected = entry.answers[i];
+      // throws if any block fails, so a half-loaded module is never scored
+      const questions = await getByIds(entry.questionIds);
+      // match by id: a question deleted since must not shift the other answers
+      const picked = new Map(entry.questionIds.map((id, i) => [id, entry.answers[i]]));
+      const answers: QuizAnswer[] = questions.map((q) => {
+        const selected = picked.get(q.id) ?? null;
         return { qid: q.id, selected, correct: selected !== null && selected === q.answer };
       });
       navigate(`/result/${entry.exam}`, {
@@ -187,6 +190,8 @@ export default function SolvedModules() {
           guessedQids: entry.guessedQids,
         },
       });
+    } catch {
+      window.alert("Couldn’t load this module. Check your connection and try again.");
     } finally {
       setOpening(null);
     }

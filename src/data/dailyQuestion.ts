@@ -1,6 +1,6 @@
 import type { Exam, PYQQuestion } from "../types";
 import { EXAMS } from "../constants";
-import { loadQuestions } from "./questions";
+import { BLOCK, getBlock, getList } from "./loader";
 import { getManifest } from "./manifestStore";
 
 type Manifest = Record<string, Record<string, { total: number; topics: Record<string, number> }>>;
@@ -55,10 +55,20 @@ export async function getDailyQuestion(): Promise<PYQQuestion | undefined> {
   const topicCounts = data[chosen.exam]?.[chosen.subjectId]?.topics ?? {};
   const topicIds = Object.keys(topicCounts).filter((t) => (topicCounts[t] ?? 0) > 0).sort();
   const topicIndex = pickWeighted(seedFromString(dateKey + chosen.subjectId + "t"), topicIds.map((t) => topicCounts[t]));
-  const questions = await loadQuestions(chosen.exam, chosen.subjectId, topicIds.length ? [topicIds[topicIndex]] : undefined);
-  if (questions.length === 0) return undefined;
+  const topic = topicIds.length ? topicIds[topicIndex] : undefined;
 
-  // Different derived seed for the in-subject pick, so it doesn't always land on index 0.
-  const questionIndex = seedFromString(dateKey + chosen.subjectId) % questions.length;
-  return questions[questionIndex];
+  try {
+    const list = await getList(chosen.exam, chosen.subjectId);
+    const inTopic = topic ? list.filter((q) => q.topicId === topic) : list;
+    if (inTopic.length === 0) return undefined;
+
+    // Different derived seed for the in-subject pick, so it doesn't always land on index 0.
+    const questionIndex = seedFromString(dateKey + chosen.subjectId) % inTopic.length;
+    // only the block of 10 that holds it (same cached URL the quiz screen uses)
+    const block = await getBlock(chosen.exam, chosen.subjectId, Math.floor(questionIndex / BLOCK), topic);
+    return block[questionIndex % BLOCK];
+  } catch (err) {
+    console.warn("Could not load the daily question", err);
+    return undefined;
+  }
 }
