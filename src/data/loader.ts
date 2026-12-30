@@ -87,7 +87,13 @@ export function getList(exam: string, subject: string): Promise<LightQuestion[]>
     if (!r) return [];
     const path = `list?${new URLSearchParams({ exam, subject, r })}`;
     return once(path, async () => {
-      const rows = (await (await request(path)).json()) as [string, string, number | null][];
+      // saved on the device, so a subject opened before still opens offline
+      let bytes = await readSaved(path);
+      if (!bytes) {
+        bytes = await (await request(path)).arrayBuffer();
+        void save(path, bytes);
+      }
+      const rows = JSON.parse(new TextDecoder().decode(bytes)) as [string, string, number | null][];
       return rows.map(([id, topicId, year]) => ({ id, topicId, year: year ?? 0 }));
     });
   });

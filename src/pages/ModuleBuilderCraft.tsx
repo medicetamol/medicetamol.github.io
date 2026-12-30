@@ -2,7 +2,8 @@ import { ChevronLeft, Minus, Plus } from "lucide-react";
 import { useNavigate, useParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { SUBJECTS } from "../constants";
-import { loadQuestions, fetchQuiz } from "../data/questions";
+import { getList, pickIds } from "../data/loader";
+import { toStubs } from "../data/useLazyPool";
 import { useManifest } from "../data/manifestStore";
 import { getAllAnswers, getAllBookmarks } from "../lib/db";
 import type { QuestionAnswer } from "../types";
@@ -180,7 +181,8 @@ export default function ModuleBuilderCraft() {
     Promise.all(
       selectedSubjects.map(async (subjectId) => {
         const chosen = builderState.topicsBySubject[subjectId] ?? ["all"];
-        const qs = await loadQuestions(examId, subjectId, chosen.includes("all") ? undefined : chosen);
+        const list = await getList(examId, subjectId).catch(() => []);
+        const qs = toStubs(chosen.includes("all") ? list : list.filter((q) => chosen.includes(q.topicId)), examId, subjectId);
         return [subjectId, qs] as const;
       })
     ).then((results) => {
@@ -279,7 +281,8 @@ export default function ModuleBuilderCraft() {
         const chosen = builderState.topicsBySubject[subjectId] ?? ["all"];
         return chosen.includes("all") ? [`${examId}:${subjectId}`] : chosen.map((t) => `${examId}:${subjectId}:${t}`);
       });
-      shuffled = await fetchQuiz(selections, Math.min(questionCount, matchingCount));
+      const picked = await pickIds(selections, Math.min(questionCount, matchingCount)).catch(() => []);
+      shuffled = picked.map((id) => ({ id }) as PYQQuestion); // only the ids are needed here
     }
 
     if (shuffled.length) {

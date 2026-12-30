@@ -1,7 +1,7 @@
 import type { Exam, PYQExplanation, PYQQuestion } from "../types";
 import { SUBJECTS } from "../constants";
 import { API_BASE, apiGet } from "../lib/api";
-import { getLong } from "./loader";
+import { getByIds, getLong, pickIds } from "./loader";
 
 // Questions now come from the medicetamol API (Cloudflare D1) instead of JSON files bundled into the site.
 //   whole subject / some topics -> /api/subject   (cached at the edge, so repeat opens cost nothing)
@@ -125,19 +125,17 @@ export function prefetchQuestions(_exam: Exam, _subjectId: string): void {
 
 /** Specific questions by id, in the order asked. Unknown ids are skipped. */
 export async function loadQuestionsByIds(ids: string[]): Promise<PYQQuestion[]> {
-  const unique = Array.from(new Set(ids.filter(Boolean)));
-  const missing = unique.filter((id) => !byId.has(id));
-  for (let i = 0; i < missing.length; i += 100) {
-    const chunk = missing.slice(i, i + 100);
-    try {
-      const res = await apiGet<{ questions: ApiQuestion[] }>(`/api/questions?ids=${encodeURIComponent(chunk.join(","))}`);
-      res.questions.forEach(toQuestion);
-    } catch (err) {
-      console.warn("Could not load questions", err);
-    }
+  const wanted = Array.from(new Set(ids.filter(Boolean)));
+  try {
+    await getByIds(wanted.filter((id) => !byId.has(id)));
+  } catch (err) {
+    console.warn("Could not load questions", err);
   }
   return ids.map((id) => byId.get(id)).filter((q): q is PYQQuestion => q !== undefined);
 }
+
+/** A question already downloaded in this page load, if any. */
+export const peekQuestion = (id: string): PYQQuestion | undefined => byId.get(id);
 
 export async function findQuestion(questionId: string): Promise<PYQQuestion | undefined> {
   if (!questionId) return undefined;
@@ -151,8 +149,7 @@ export async function findQuestion(questionId: string): Promise<PYQQuestion | un
 export async function fetchQuiz(selections: string[], count: number): Promise<PYQQuestion[]> {
   if (selections.length === 0 || count <= 0) return [];
   try {
-    const res = await apiGet<{ questions: ApiQuestion[] }>(`/api/quiz?t=${encodeURIComponent(selections.join(","))}&n=${count}`);
-    return res.questions.map(toQuestion);
+    return await getByIds(await pickIds(selections, count));
   } catch (err) {
     console.warn("Could not load quiz", err);
     return [];

@@ -55,7 +55,7 @@ function fromFolder() {
 
 (async () => {
   try {
-    const res = await fetch(`${API_BASE}/api/v2/manifest?s=0`, { headers: { Origin: process.env.SITE_ORIGIN || '' } });
+    const res = await fetch(`${API_BASE}/api/v2/manifest?s=0`, { headers: { Origin: process.env.SITE_ORIGIN || 'https://medicetamol.github.io' } });
     if (res.ok) {
       const data = await res.json();
       if (data && data.exams && Object.keys(data.exams).length > 0) {

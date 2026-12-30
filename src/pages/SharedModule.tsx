@@ -2,7 +2,7 @@ import { ChevronLeft } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { EXAMS, SUBJECTS } from "../constants";
-import { loadQuestionsByIds } from "../data/questions";
+import { getMeta } from "../data/loader";
 import { decodeModuleParams, subjectNamesFromIds } from "../lib/moduleShareCode";
 
 // ─── Typewriter caption (same pattern as Step 2) ────────────────────────────
@@ -104,7 +104,7 @@ export default function SharedModule() {
     let cancelled = false;
 
     // Ask the API for exactly the questions in the link; ids that no longer exist are dropped.
-    loadQuestionsByIds(decoded.ids)
+    getMeta(decoded.ids)
       .then((results) => {
         if (cancelled) return;
         const loadedIds = new Set(results.map((q) => q.id));

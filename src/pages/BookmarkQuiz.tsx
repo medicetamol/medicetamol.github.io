@@ -14,13 +14,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getSubject, SUBJECTS, splitQid } from "../constants";
 import {
-  loadQuestionsByIds,
   explanationBaseUrl,
   hasDetailedExplanation,
   loadDetailedExplanation,
   loadExplanations,
 } from "../data/questions";
 import { getAllBookmarks, recordDailyActivity, toggleBookmark } from "../lib/db";
+import { stubsForIds, blockByIds, useLazyPool } from "../data/useLazyPool";
 import QuestionCard from "../components/QuestionCard";
 import { useHeaderAction } from "../components/Layout";
 import AskAiSheet from "../components/AskAiSheet";
@@ -65,7 +65,7 @@ export default function BookmarkQuiz() {
       if (cancelled) return;
       const bookmarkedIds = items.map((b) => b.qid);
       const relevantIds = bookmarkedIds.filter((qid) => decodeQid(qid)?.subjectId === subjectId);
-      const questions = await loadQuestionsByIds(relevantIds);
+      const questions = await stubsForIds(relevantIds).catch(() => []);
 
       if (cancelled) return;
       setBundle(questions);
@@ -174,13 +174,18 @@ export default function BookmarkQuiz() {
 // multiple exams; (2) no progress writes, no IndexedDB answer-restore, no
 // fullscreen/quiz-mode branches — this is guide-mode-only, review-only. ──
 function ReviewSession({
-  questions,
+  questions: initial,
   onExit,
 }: {
   questions: PYQQuestion[];
   onExit: () => void;
 }) {
   const [index, setIndex] = useState(0);
+  const [questions, setQuestions] = useState(initial);
+  const lazy = useLazyPool(true, questions, index, (n) => blockByIds(questions, n), (list) => {
+    const got = new Map(list.map((q) => [q.id, q]));
+    setQuestions((prev) => prev.some((q) => q.stub && got.has(q.id)) ? prev.map((q) => got.get(q.id) ?? q) : prev);
+  });
   const [selected, setSelected] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
@@ -227,6 +232,7 @@ function ReviewSession({
 
   useEffect(() => {
     if (!question) return;
+    if (question.stub) { setTimerEnabled(false); return; }
     const previousAnswer = answersRef.current.find((a) => a.qid === question.id);
     const restoredSelection = previousAnswer?.selected ?? null;
     selectedRef.current = restoredSelection;
@@ -237,7 +243,7 @@ function ReviewSession({
     setSecondsLeft(SECONDS_PER_QUESTION);
     setTimerEnabled(true);
     setFeedback("");
-  }, [index, question?.id]);
+  }, [index, question?.id, question?.stub]);
 
   useEffect(() => {
     setDetailedExplanation(null);
@@ -274,7 +280,7 @@ function ReviewSession({
       if (!cancelled) setExplanations(result);
     });
     return () => { cancelled = true; };
-  }, [question?.exam, question?.subjectId]);
+  }, [question?.exam, question?.subjectId, question?.id, question?.stub]);
 
   const explanation = question
     ? explanations.find((x) => x.id === question.id)
@@ -302,7 +308,7 @@ function ReviewSession({
   }, []);
 
   function submitCurrent(choice: number | null = selectedRef.current, timeout = false) {
-    if (submittedRef.current || !question) return;
+    if (submittedRef.current || !question || question.stub) return;
     const correct = choice !== null && choice === question.answer;
     const nextAnswers: QuizAnswer[] = [
       ...answersRef.current.filter((a) => a.qid !== question.id),
@@ -429,6 +435,17 @@ function ReviewSession({
     if (visited.has(i)) return "not-answered";
     return "not-visited";
   });
+
+  if (question?.stub) {
+    return (
+      <main className="mx-auto max-w-md px-4 py-16 text-center text-sm text-slate-300">
+        {lazy.failed ? (
+          <button type="button" onClick={lazy.retry} className="underline">Couldn’t load. Tap to retry.</button>
+        ) : "Loading…"}
+        <button type="button" onClick={onExit} className="mt-4 block w-full text-slate-400">Back</button>
+      </main>
+    );
+  }
 
   if (!question) {
     return (

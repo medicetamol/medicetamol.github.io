@@ -19,7 +19,6 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from "reac
 import { getManifest } from "../data/manifestStore";
 import {
   findQuestion,
-  loadQuestionsByIds,
   fetchQuiz,
   explanationBaseUrl,
   hasDetailedExplanation,
@@ -42,8 +41,8 @@ import {
 } from "../lib/db";
 import { useAuth } from "../lib/AuthContext";
 import { syncAfterModuleFinish } from "../lib/syncEngine";
-import { getList } from "../data/loader";
-import { toStubs, useLazyPool } from "../data/useLazyPool";
+import { getBlock, getList } from "../data/loader";
+import { toStubs, stubsForIds, hydrate, blockByIds, useLazyPool } from "../data/useLazyPool";
 import { checkDqbMilestone, checkStreakMilestone } from "../lib/authPrompt";
 import AuthPromptModal from "../components/AuthPromptModal";
 import { readModuleDraft, writeModuleDraft, clearModuleDraft } from "../lib/moduleDraft";
@@ -203,8 +202,12 @@ export default function Quiz() {
       } else if (isCustom) {
         // Fetch exactly the questions in the id list (already cached when the module was just built).
         // The order from the ids param is kept (already shuffled in ModuleBuilder).
-        result = await loadQuestionsByIds(ids);
+        const list = await stubsForIds(ids)
+          .then((l) => (isReadOnly ? hydrate(l, readOnlyAnswers) : l))
+          .catch(() => null);
         if (cancelled) return;
+        setListFailed(!list);
+        result = list ?? [];
       } else {
         // Direct PYQ: only the one subject from the route param, serial order
         // light list only: full questions arrive in blocks of 10 (useLazyPool)
@@ -350,7 +353,12 @@ export default function Quiz() {
 
       const draft = readModuleDraft(moduleId);
       const restoredAnswers = draft?.answers ?? entry.answers;
-      const rebuilt: QuizAnswer[] = pool
+      // answered questions are needed to mark them; the rest stay placeholders
+      const full = await hydrate(pool, restoredAnswers).catch(() => null);
+      if (cancelled) return;
+      if (!full) { setPool([]); setListFailed(true); return; }
+      if (full !== pool) setPool(full);
+      const rebuilt: QuizAnswer[] = full
         .map((q, i): QuizAnswer | null => {
           const sel = restoredAnswers[i];
           if (sel === null || sel === undefined) return null;
@@ -636,8 +644,9 @@ export default function Quiz() {
   const question = pool[index];
 
   const lazy = useLazyPool(
-    !isCustom && !isSolveLink && poolReady && startIndexReady,
-    examId, subjectId ?? "", topic !== "all" ? topic : undefined, pool, index,
+    !isSolveLink && poolReady && startIndexReady,
+    pool, index,
+    (n) => isCustom ? blockByIds(pool, n) : getBlock(examId, subjectId ?? "", n, topic !== "all" ? topic : undefined),
     (list) => {
       const byId = new Map(list.map((q) => [q.id, q]));
       answersRef.current = answersRef.current.map((a) =>
@@ -645,7 +654,8 @@ export default function Quiz() {
       );
       setAnswers(answersRef.current);
       setPool((prev) => prev.some((q) => q.stub && byId.has(q.id)) ? prev.map((q) => byId.get(q.id) ?? q) : prev);
-    }
+    },
+    `${examId}|${subjectId}|${topic}|${ids.join(",")}`
   );
 
   useEffect(() => {
