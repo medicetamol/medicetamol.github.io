@@ -1,6 +1,7 @@
 import type { Exam, PYQExplanation, PYQQuestion } from "../types";
 import { SUBJECTS } from "../constants";
-import { API_BASE, apiGet, apiGetText } from "../lib/api";
+import { API_BASE, apiGet } from "../lib/api";
+import { getLong } from "./loader";
 
 // Questions now come from the medicetamol API (Cloudflare D1) instead of JSON files bundled into the site.
 //   whole subject / some topics -> /api/subject   (cached at the edge, so repeat opens cost nothing)
@@ -178,7 +179,7 @@ export async function loadDetailedExplanation(_exam: Exam, _subjectId: string, q
   const hit = longCache.get(questionId);
   if (hit !== undefined) return hit;
   try {
-    const text = await apiGetText(`/api/long/${encodeURIComponent(questionId)}`);
+    const text = await getLong(questionId);
     longCache.set(questionId, text);
     return text;
   } catch {

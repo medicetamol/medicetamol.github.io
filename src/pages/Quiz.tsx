@@ -19,7 +19,6 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from "reac
 import { getManifest } from "../data/manifestStore";
 import {
   findQuestion,
-  loadQuestions,
   loadQuestionsByIds,
   fetchQuiz,
   explanationBaseUrl,
@@ -43,6 +42,8 @@ import {
 } from "../lib/db";
 import { useAuth } from "../lib/AuthContext";
 import { syncAfterModuleFinish } from "../lib/syncEngine";
+import { getList } from "../data/loader";
+import { toStubs, useLazyPool } from "../data/useLazyPool";
 import { checkDqbMilestone, checkStreakMilestone } from "../lib/authPrompt";
 import AuthPromptModal from "../components/AuthPromptModal";
 import { readModuleDraft, writeModuleDraft, clearModuleDraft } from "../lib/moduleDraft";
@@ -173,6 +174,8 @@ export default function Quiz() {
   // ── Build question pool ──
   const [pool, setPool] = useState<PYQQuestion[]>([]);
   const [poolReady, setPoolReady] = useState(false);
+  const [listFailed, setListFailed] = useState(false);
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     if (!examId || !targetReady) return;
@@ -204,9 +207,11 @@ export default function Quiz() {
         if (cancelled) return;
       } else {
         // Direct PYQ: only the one subject from the route param, serial order
-        const questions = await loadQuestions(examId, subjectId ?? "", topic !== "all" ? [topic] : undefined);
+        // light list only: full questions arrive in blocks of 10 (useLazyPool)
+        const list = await getList(examId, subjectId ?? "").catch(() => null);
         if (cancelled) return;
-        result = topic !== "all" ? questions.filter((q) => q.topicId === topic) : questions;
+        setListFailed(!list);
+        result = toStubs((list ?? []).filter((x) => topic === "all" || x.topicId === topic), examId, subjectId ?? "");
       }
 
       if (cancelled) return;
@@ -218,7 +223,8 @@ export default function Quiz() {
       // immediately — no per-question fetch, no live timer, no re-submit.
       if (isReadOnly && readOnlyAnswers.length === result.length) {
         const seeded: QuizAnswer[] = result.map((q, i) => {
-          const sel = readOnlyAnswers[i];
+          // -1 = "the correct option", saved for a question that was never downloaded
+          const sel = readOnlyAnswers[i] === -1 ? q.answer : readOnlyAnswers[i];
           return { qid: q.id, selected: sel, correct: sel !== null && sel === q.answer };
         });
         answersRef.current = seeded;
@@ -228,7 +234,7 @@ export default function Quiz() {
     })();
 
     return () => { cancelled = true; };
-  }, [examId, targetReady, isSolveLink, targetQuestion?.id, isCustom, ids.join(","), subjectId, topic]);
+  }, [examId, targetReady, isSolveLink, targetQuestion?.id, isCustom, ids.join(","), subjectId, topic, reload]);
 
   // ── Restore starting index for direct PYQ (first unanswered) ──
   const [startIndexReady, setStartIndexReady] = useState(isSolveLink || isCustom);
@@ -629,12 +635,26 @@ export default function Quiz() {
   // ── Load question state when index changes ──
   const question = pool[index];
 
+  const lazy = useLazyPool(
+    !isCustom && !isSolveLink && poolReady && startIndexReady,
+    examId, subjectId ?? "", topic !== "all" ? topic : undefined, pool, index,
+    (list) => {
+      const byId = new Map(list.map((q) => [q.id, q]));
+      answersRef.current = answersRef.current.map((a) =>
+        a.selected === -1 && byId.has(a.qid) ? { ...a, selected: byId.get(a.qid)!.answer } : a
+      );
+      setAnswers(answersRef.current);
+      setPool((prev) => prev.some((q) => q.stub && byId.has(q.id)) ? prev.map((q) => byId.get(q.id) ?? q) : prev);
+    }
+  );
+
   useEffect(() => {
     setVisited((prev) => (prev.has(index) ? prev : new Set(prev).add(index)));
   }, [index]);
 
   useEffect(() => {
     if (!question) return;
+    if (question.stub) { setTimerEnabled(false); return; } // wait for its block
 
     isBookmarked(question.id).then(setBookmarked).catch(() => setBookmarked(false));
 
@@ -703,7 +723,7 @@ export default function Quiz() {
     setFeedback("");
 
     return () => { cancelled = true; };
-  }, [index, question?.id, isQuizMode, isCustom, isSolveLink, resumeChecked]);
+  }, [index, question?.id, question?.stub, isQuizMode, isCustom, isSolveLink, resumeChecked]);
 
   useEffect(() => {
     setDetailedExplanation(null);
@@ -780,7 +800,7 @@ export default function Quiz() {
       .then((result) => { if (!cancelled) setExplanations(result); })
       .catch(() => { if (!cancelled) setExplanations([]); });
     return () => { cancelled = true; };
-  }, [examId, question?.subjectId]);
+  }, [examId, question?.subjectId, question?.id, question?.stub]);
 
   const explanation = question
     ? explanations.find((x) => x.id === question.id)
@@ -801,6 +821,7 @@ export default function Quiz() {
   async function submitCurrent(choice: number | null = selectedRef.current, timeout = false) {
     if (submittedRef.current || !question) return;
 
+    if (question.stub) return;
     const correct = choice !== null && choice === question.answer;
     const nextAnswers: QuizAnswer[] = [
       ...answersRef.current.filter((a) => a.qid !== question.id),
@@ -1304,8 +1325,20 @@ export default function Quiz() {
     pool.map((q, i) => (guessMarked.has(q.id) ? i : -1)).filter((i) => i >= 0)
   );
 
-  if (!startIndexReady || !poolReady || !pool.length) {
-    if (!startIndexReady || !poolReady) {
+  if (listFailed || lazy.failed) {
+    return (
+      <main className="mx-auto max-w-md px-4 py-16 text-center">
+        <p className="text-sm text-slate-300">Couldn’t load questions. Check your connection.</p>
+        <button type="button" onClick={() => (listFailed ? setReload((n) => n + 1) : lazy.retry())}
+          className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">
+          Retry
+        </button>
+      </main>
+    );
+  }
+
+  if (!startIndexReady || !poolReady || !pool.length || question?.stub) {
+    if (!startIndexReady || !poolReady || question?.stub) {
       return (
         <main
           className="relative mx-auto min-h-dvh w-full max-w-4xl px-1 pb-24 sm:px-2"

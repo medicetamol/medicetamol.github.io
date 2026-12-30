@@ -1,7 +1,8 @@
 import { ChevronLeft, Play, Trash2 } from "lucide-react";
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { EXAMS, getSubject } from "../constants";
-import { loadQuestions } from "../data/questions";
+import { getList } from "../data/loader";
+import { toStubs } from "../data/useLazyPool";
 import { useManifest } from "../data/manifestStore";
 import EmptyState from "../components/EmptyState";
 import React, { useEffect, useMemo, useState } from 'react';
@@ -23,17 +24,25 @@ export default function Subject() {
   // Serial order — no shuffle
   const [questions, setQuestions] = useState<PYQQuestion[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    loadQuestions(examId, subjectId ?? "").then((result) => {
+    setFailed(false);
+    getList(examId, subjectId ?? "").then((list) => {
       if (cancelled) return;
-      setQuestions(result);
+      setQuestions(toStubs(list, examId, subjectId ?? ""));
+      setLoading(false);
+    }).catch(() => {
+      if (cancelled) return;
+      setQuestions([]);
+      setFailed(true);
       setLoading(false);
     });
     return () => { cancelled = true; };
-  }, [examId, subjectId]);
+  }, [examId, subjectId, reload]);
 
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
 
@@ -149,7 +158,11 @@ export default function Subject() {
         </div>
       </div>
 
-      {!loading && questions.length === 0 ? (
+      {failed ? (
+        <button type="button" onClick={() => setReload((n) => n + 1)} className="text-sm text-slate-300 underline">
+          Couldn’t load. Tap to retry.
+        </button>
+      ) : !loading && questions.length === 0 ? (
         <EmptyState subject={subject.name} />
       ) : (
         <>

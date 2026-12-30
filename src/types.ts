@@ -29,6 +29,8 @@ export interface PYQQuestion {
   explanation?: string;
   /** True when a long ("View more") explanation exists. */
   hasLong?: boolean;
+  /** Placeholder from the light list: text, options and answer not loaded yet. */
+  stub?: boolean;
 }
 
 export interface PYQExplanation {
