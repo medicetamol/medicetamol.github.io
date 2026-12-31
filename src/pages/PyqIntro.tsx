@@ -50,7 +50,7 @@ export default function PyqIntro() {
 
   async function start() {
     if (!user) { setAskSignIn(true); return; }
-    if (!paper || busy) return;
+    if (!paper || paper.hidden || busy) return;
     setBusy(true);
     setError("");
     try {
@@ -104,7 +104,7 @@ export default function PyqIntro() {
         {rules.map((r) => <li key={r}>{r}</li>)}
       </ul>
 
-      {!open && paper.parts !== "one" && (
+      {!open && !paper.hidden && paper.parts !== "one" && (
         <fieldset className="mt-6">
           <legend className="text-sm font-bold">How will you solve it?</legend>
           {paper.parts === "choice" ? (
@@ -128,6 +128,8 @@ export default function PyqIntro() {
           className="mt-7 block w-full rounded-xl bg-accent px-4 py-3.5 text-center text-sm font-bold text-accent-ink">
           {open.state === "active" ? "Resume" : "View part 1 result"}
         </Link>
+      ) : paper.hidden ? (
+        <p className="mt-7 rounded-xl border border-slate-800 px-4 py-3 text-center text-sm text-slate-400">This paper isn’t available for new attempts right now.</p>
       ) : (
         <button type="button" onClick={start} disabled={busy || loading || (Boolean(user) && !checked)}
           className="mt-7 w-full rounded-xl bg-accent px-4 py-3.5 text-sm font-bold text-accent-ink disabled:opacity-60">

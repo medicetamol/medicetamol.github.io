@@ -8,6 +8,8 @@ export type Marking = { correct: number; wrong: number };
 export type PaperInfo = {
   id: string; exam: Exam; year: number; session: string | null; version: number; total: number;
   marking: Marking; parts: "one" | "choice" | "two";
+  /** no longer published: old attempts still open, new ones can't be started */
+  hidden?: boolean;
   sections: { name: string; seconds: number; count: number }[];
 };
 export type Section = { name: string; seconds: number; ids: string[] };
@@ -31,7 +33,10 @@ export async function getPapers(): Promise<PaperInfo[]> {
     throw err;
   }
 }
-export const getPaper = (id: string) => getJson<Paper>(`paper?id=${encodeURIComponent(id)}`);
+/** `version` asks for the question order an older attempt was made on. */
+export const getPaper = (id: string, version?: number) =>
+  getJson<Paper>(`paper?id=${encodeURIComponent(id)}${version ? `&v=${version}` : ""}`);
+export const summaryOf = (p: Paper): PaperInfo => ({ ...p, sections: p.sections.map((s) => ({ name: s.name, seconds: s.seconds, count: s.ids.length })) });
 
 export const paperTitle = (p: { exam: string; year: number; session: string | null }) =>
   `${EXAM_ORDER.find((e) => e.id === p.exam)?.name ?? p.exam} ${p.year}${p.session ? ` · ${p.session}` : ""}`;

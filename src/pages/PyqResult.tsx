@@ -34,10 +34,19 @@ export default function PyqResult() {
   const attempts = user ? attemptsOf(user.uid, paperId).filter((a) => a.state !== "active") : [];
   const attempt: Attempt | undefined = attempts.find((a) => a.id === search.get("a")) ?? attempts[0];
 
-  // the questions as they were: kept on this device, or the paper itself if it has not changed since
+  // made on an older version and not kept on this device (another phone): ask for that version
+  const [old, setOld] = useState<Paper | null>(null);
+  const wanted = paper && attempt && !attempt.layout && paper.version !== attempt.version ? attempt.version : 0;
+  useEffect(() => {
+    setOld(null);
+    if (wanted) getPaper(paperId, wanted).then(setOld).catch(() => {});
+  }, [paperId, wanted]);
+  const asSolved = old && attempt && old.version === attempt.version ? old : paper;
+
+  // the questions as they were: kept on this device, or the paper in the version it was solved
   // (part 2 still to be solved: the paper as it is now will do, as long as the positions line up)
-  const layout = attempt?.layout ?? (paper && attempt && (paper.version === attempt.version || attempt.state === "break") && paper.total === attempt.answers.length ? paper.sections : null);
-  const marking = attempt?.marking ?? paper?.marking;
+  const layout = attempt?.layout ?? (asSolved && attempt && (asSolved.version === attempt.version || attempt.state === "break") && asSolved.total === attempt.answers.length ? asSolved.sections : null);
+  const marking = attempt?.marking ?? asSolved?.marking;
   const ids = layout?.flatMap((s) => s.ids) ?? [];
   const half = layout ? layout.length / 2 : 0;
   const partEnd = layout ? layout.slice(0, half).reduce((n, s) => n + s.ids.length, 0) : 0;
@@ -141,7 +150,7 @@ export default function PyqResult() {
       <div className="mt-4 space-y-2">
         {attempt.state === "break" && <button type="button" className={main} onClick={startPart2} disabled={!layout}>Start part 2</button>}
         {layout && <button type="button" className={attempt.state === "break" ? plain : main} onClick={() => review(positions)}>See Explanations</button>}
-        {attempt.state === "done" && <Link to={`/pyq-papers/${paperId}`} className={`block ${plain}`}>Reattempt</Link>}
+        {attempt.state === "done" && !paper?.hidden && <Link to={`/pyq-papers/${paperId}`} className={`block ${plain}`}>Reattempt</Link>}
       </div>
       {keyFailed && (
         <p className="mt-3 text-center text-xs text-slate-400">Couldn’t check the answer key. <button type="button" className="font-semibold text-accent-text" onClick={() => setRetry((n) => n + 1)}>Retry</button></p>

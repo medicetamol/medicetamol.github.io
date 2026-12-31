@@ -31,7 +31,7 @@ export default function PyqExam() {
     if (!found || found.state !== "active") { setAttempt(null); return; }
     if (found.layout && found.marking) { setAttempt(found); return; }
     setProblem("");
-    getPaper(paperId).then((p) => {
+    getPaper(paperId, found.version).then((p) => {
       if (cancelled) return;
       if (p.total !== found.answers.length) { setProblem(CHANGED); return; }
       const full = { ...found, layout: p.sections, marking: p.marking, version: p.version };
