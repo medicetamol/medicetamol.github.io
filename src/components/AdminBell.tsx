@@ -13,7 +13,7 @@ const quietHours = () => {
   return h >= 2 && h < 10;
 };
 
-// Header bell: admins only. Ordinary users cost one /api/me per tab session and never poll.
+// Header bell: team only (editor, admin, superadmin). Ordinary users cost one /api/me per tab session and never poll.
 export default function AdminBell() {
   const { user } = useAuth();
   const uid = user?.uid ?? null;
@@ -49,7 +49,7 @@ export default function AdminBell() {
     let cancelled = false;
     roleOncePerSession(uid)
       .then((role) => {
-        if (!cancelled) setIsAdmin(role === "admin" || role === "superadmin");
+        if (!cancelled) setIsAdmin(role !== "user");
       })
       .catch(() => {});
     return () => {

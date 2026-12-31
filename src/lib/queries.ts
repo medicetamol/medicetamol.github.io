@@ -3,7 +3,7 @@ import { API_BASE } from "./api";
 
 export type QueryCategory = "question" | "explanation" | "factual" | "technical";
 export type QueryStatus = "pending" | "in_progress" | "resolved" | "rejected";
-export type Role = "user" | "admin" | "superadmin";
+export type Role = "user" | "editor" | "admin" | "superadmin";
 
 export const QUERY_CATEGORIES: { value: QueryCategory; label: string }[] = [
   { value: "question", label: "Question error" },
@@ -85,7 +85,7 @@ async function authed(path: string, init: RequestInit = {}): Promise<Response> {
 
 export async function fetchRole(): Promise<Role> {
   const r = (await (await authed("/api/me")).json()) as { role?: Role };
-  return r.role === "admin" || r.role === "superadmin" ? r.role : "user";
+  return r.role === "editor" || r.role === "admin" || r.role === "superadmin" ? r.role : "user";
 }
 export async function fetchSummary(): Promise<BellSummary> {
   return (await (await authed("/api/queries/admin/summary")).json()) as BellSummary;
@@ -190,7 +190,7 @@ export const newestClosed = (list: MyQuery[]) => list.reduce((m, q) => (q.resolv
 export async function roleOncePerSession(uid: string): Promise<Role> {
   const key = `medicetamol:q:role:${uid}`;
   const cached = safeGet(sessionStorage, key);
-  if (cached === "user" || cached === "admin" || cached === "superadmin") return cached;
+  if (cached === "user" || cached === "editor" || cached === "admin" || cached === "superadmin") return cached;
   const role = await fetchRole();
   safeSet(sessionStorage, key, role);
   return role;
