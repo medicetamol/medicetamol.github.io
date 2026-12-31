@@ -20,12 +20,31 @@ export const isSafePath = (pathname: string): boolean => SAFE_PATH.test(pathname
 let hiddenAt: number | null = null;
 let stale = false;
 
+// The service worker serves the saved app, so the new one must be installed before
+// reloading, otherwise the reload would show the old build again.
+async function updateServiceWorker(): Promise<boolean> {
+  const reg = await navigator.serviceWorker?.getRegistration();
+  if (!reg) return true;
+  await reg.update();
+  const next = reg.installing ?? reg.waiting;
+  if (!next) return true;
+  return new Promise((resolve) => {
+    const check = () => {
+      if (next.state === "activated") resolve(true);
+      else if (next.state === "redundant") resolve(false);
+    };
+    next.addEventListener("statechange", check);
+    check();
+  });
+}
+
 async function reloadIfNewDeploy(): Promise<void> {
   try {
     const res = await fetch(`/version.json?_=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) return; // dev server / offline: stay put
     const data = (await res.json()) as { id?: string };
     if (!data.id || data.id === __BUILD_ID__) return; // already on the latest build
+    if (!(await updateServiceWorker())) return; // download failed: keep the current build
     // The user may have moved to a screen with live state while we were fetching.
     if (SAFE_PATH.test(window.location.pathname)) safeReload();
     else stale = true; // try again on the next safe page
