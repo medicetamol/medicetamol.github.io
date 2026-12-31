@@ -122,7 +122,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
             {/* Logo — non-functional during custom module */}
             {isCustomQuiz ? (
-              <span className="flex cursor-default items-center gap-2.5 select-none">
+              <span className="flex shrink-0 cursor-default items-center gap-2.5 select-none">
                 <img src="/logo.svg" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" />
                 <span className="text-lg font-bold tracking-tight text-slate-300">
                   mediCetamol
@@ -131,7 +131,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             ) : (
               <Link
                 to="/"
-                className="flex items-center gap-2.5"
+                className="flex shrink-0 items-center gap-2.5"
                 onClick={() => setOpen(false)}
               >
                 <img src="/logo.svg" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" />
@@ -141,7 +141,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
             {/* Desktop nav — hidden during custom module */}
             {!isCustomQuiz && (
-              <nav className="hidden items-center gap-1 md:flex">
+              <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1">
                 {[...navBeforeSearch, { to: "#qid", label: "Question ID", icon: Search }, ...navAfterSearch].map(
                   ({ to, label, icon: Icon }) =>
                     to === "#qid" ? (
@@ -149,7 +149,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         key={to}
                         type="button"
                         onClick={openQuestionSearch}
-                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-slate-900 hover:text-slate-50"
+                        className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-[0.8125rem] xl:gap-2 xl:px-3 xl:text-sm text-slate-400 hover:bg-slate-900 hover:text-slate-50"
                       >
                         <Icon size={17} />
                         {label}
@@ -158,7 +158,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <Link
                         key={to}
                         to={to}
-                        className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${
+                        className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-[0.8125rem] xl:gap-2 xl:px-3 xl:text-sm ${
                           location.pathname.startsWith(to)
                             ? "bg-slate-800 text-slate-50"
                             : "text-slate-400 hover:bg-slate-900 hover:text-slate-50"
@@ -185,7 +185,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <button
                   aria-label="Open menu"
                   onClick={() => setOpen(true)}
-                  className="rounded-lg p-2 text-slate-300 hover:bg-slate-900 md:hidden"
+                  className="rounded-lg p-2 text-slate-300 hover:bg-slate-900 lg:hidden"
                 >
                   <span className="relative block">
                     <Menu size={21} />
