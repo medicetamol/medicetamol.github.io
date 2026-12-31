@@ -37,6 +37,7 @@ export default function QuestionNavigator({
   guessedIndices,
   onFinalSubmit,
   finalSubmitLabel = "FINAL SUBMIT",
+  offset = 0,
 }: {
   open: boolean;
   onClose: () => void;
@@ -54,6 +55,8 @@ export default function QuestionNavigator({
   // same handler as the bottom bar's button, just reachable from here too.
   onFinalSubmit?: () => void;
   finalSubmitLabel?: string;
+  /** number shown on the first tile is offset + 1 (a section in the middle of a paper) */
+  offset?: number;
 }) {
   if (!open) return null;
 
@@ -129,10 +132,10 @@ export default function QuestionNavigator({
                 className={`relative aspect-square rounded-lg text-sm font-semibold transition-colors ${STATUS_STYLE[status]} ${
                   isCurrent ? "ring-2 ring-accent" : ""
                 }`}
-                aria-label={`Go to question ${i + 1}`}
+                aria-label={`Go to question ${offset + i + 1}`}
                 aria-current={isCurrent ? "true" : undefined}
               >
-                {i + 1}
+                {offset + i + 1}
                 {status === "answered-review" && (
                   <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-violet-400" />
                 )}

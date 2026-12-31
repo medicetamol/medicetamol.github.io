@@ -1,4 +1,4 @@
-import { ChevronRight, BarChart3, Bookmark, BookOpen, History, Sparkles, type LucideIcon } from "lucide-react";
+import { ChevronRight, BarChart3, Bookmark, BookOpen, FileText, History, Sparkles, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Streak from "../components/Streak";
@@ -88,6 +88,20 @@ export default function Home() {
           </section>
         )
       )}
+
+      <Link
+        to="/pyq-papers"
+        className="mt-5 flex items-center gap-4 rounded-3xl border border-slate-800 bg-slate-900/60 p-4 transition-colors hover:border-accent/40 sm:p-5"
+      >
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-text">
+          <FileText size={19} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-bold">PYQ Papers</span>
+          <span className="mt-1 block text-xs text-slate-400">Full papers, timed like the real exam</span>
+        </span>
+        <ChevronRight size={18} className="shrink-0 text-slate-500" />
+      </Link>
 
       <section className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {CARDS.map(({ to, Icon, title, text }) => (

@@ -36,6 +36,20 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // One small record per PYQ paper attempt; only its owner can touch it.
+    match /users/{uid}/pyqAttempts/{attemptId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(
+          ["paper", "exam", "version", "attempt", "mode", "state", "answers", "review", "guess",
+           "section", "left", "index", "timeTaken", "score", "correct", "wrong", "part1",
+           "startedAt", "finishedAt", "updatedAt"])
+        && request.resource.data.answers is string
+        && request.resource.data.answers.size() <= 400;
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

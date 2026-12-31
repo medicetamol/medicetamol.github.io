@@ -257,10 +257,10 @@ export async function clearSubjectProgress(qids: string[]): Promise<void> {
   await clearSubjectProgressLocal(qids);
   const seen = new Set<string>();
   for (const qid of qids) {
-    const key = qid.slice(0, 4); // exam(2) + subject(2)
-    if (key.length === 4 && !seen.has(key)) {
+    const key = qid.slice(0, -3); // exam (2 or 3 letters) + subject (2)
+    if (key.length >= 4 && !seen.has(key)) {
       seen.add(key);
-      recordClearPending(key.slice(0, 2), key.slice(2, 4));
+      recordClearPending(key.slice(0, -2), key.slice(-2));
     }
   }
 }

@@ -25,8 +25,8 @@ export interface CloudProgress {
   updatedAt: number;
 }
 
-// qid = {2 letters exam}{2 letters subject}{3 digits}
-const QID_RE = /^([A-Z]{2})([A-Z]{2})(\d{3})$/;
+// qid = {exam: PG, IN, FM or CMS}{2 letters subject}{3 digits}
+const QID_RE = /^(CMS|[A-Z]{2})([A-Z]{2})(\d{3})$/;
 
 export function encodeSnapshot(s: LocalSnapshot): CloudProgress {
   const answers: CloudProgress["answers"] = {};

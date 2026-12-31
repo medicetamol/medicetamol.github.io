@@ -18,6 +18,7 @@ import {
   subscribePending,
   type Pending,
 } from "./pending";
+import { clearAttempts, pushDirtyAttempts } from "./pyqStore";
 
 /**
  * Cloud sync rules:
@@ -337,11 +338,13 @@ export async function flushForSignOut(): Promise<void> {
   const user = auth.currentUser;
   if (!user) return;
   await push(user.uid, { bypassInterval: true, includeModules: true });
+  await pushDirtyAttempts(user.uid);
 }
 
 /** Sign-out step 2 (after the user confirms): wipe this device's data. */
 export async function wipeLocalAfterSignOut(uid?: string): Promise<void> {
   await clearAllLocalData();
+  clearAttempts();
   resetPending();
   if (uid) localStorage.removeItem(RECONCILED_KEY(uid));
   setStatus("idle");

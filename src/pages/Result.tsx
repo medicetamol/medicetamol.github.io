@@ -9,7 +9,7 @@ import { checkCustomModuleMilestone } from "../lib/authPrompt";
 import AuthPromptModal from "../components/AuthPromptModal";
 
 // ─── Donut chart ───
-function DonutChart({
+export function DonutChart({
   correct,
   incorrect,
   skipped,

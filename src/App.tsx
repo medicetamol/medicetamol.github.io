@@ -14,6 +14,10 @@ const ModuleBuilderCraft = lazy(() => import("./pages/ModuleBuilderCraft"));
 const ModuleBuilderSolve = lazy(() => import("./pages/ModuleBuilderSolve"));
 const SharedModule = lazy(() => import("./pages/SharedModule"));
 const SolvedModules = lazy(() => import("./pages/SolvedModules"));
+const PyqPapers = lazy(() => import("./pages/PyqPapers"));
+const PyqIntro = lazy(() => import("./pages/PyqIntro"));
+const PyqExam = lazy(() => import("./pages/PyqExam"));
+const PyqResult = lazy(() => import("./pages/PyqResult"));
 const Quiz = lazy(() => import("./pages/Quiz"));
 const Result = lazy(() => import("./pages/Result"));
 const Progress = lazy(() => import("./pages/Progress"));
@@ -53,6 +57,12 @@ export default function App() {
         <Route path="/pyqs" element={<ExamSelect />} />
         <Route path="/pyqs/:exam" element={<SubjectSelect />} />
         <Route path="/pyqs/:exam/:subjectId" element={<Subject />} />
+
+        {/* Previous year papers (full, timed) */}
+        <Route path="/pyq-papers" element={<PyqPapers />} />
+        <Route path="/pyq-papers/:paperId" element={<PyqIntro />} />
+        <Route path="/pyq-papers/:paperId/exam" element={<PyqExam />} />
+        <Route path="/pyq-papers/:paperId/result" element={<PyqResult />} />
 
         {/* Module Builder — Step 1: subject list */}
         <Route path="/module/:exam" element={<ModuleBuilder />} />

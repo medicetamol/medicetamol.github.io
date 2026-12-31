@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowRight, BarChart3, Bookmark, BookOpen, Menu, Search, Settings, Table2, X } from "lucide-react";
+import { ArrowRight, BarChart3, Bookmark, BookOpen, Menu, Search, Settings, Table2, X, FileText } from "lucide-react";
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import AdminBell from "./AdminBell";
 import { useQueryDot, useQueryDotCheck } from "../lib/queryDot";
@@ -35,13 +35,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   // Detect active custom module quiz session:
   // path is /quiz/:exam/custom and source=custom param is present
-  const isCustomQuiz =
+  const inCustomModule =
     location.pathname.includes("/quiz/") &&
     location.pathname.includes("/custom") &&
     new URLSearchParams(location.search).get("source") === "custom";
 
+  // the same bare header while a PYQ paper is being solved
+  const inPaper = /^\/pyq-papers\/[^/]+\/exam$/.test(location.pathname);
+
+  const isCustomQuiz = inCustomModule || inPaper;
+
   const navBeforeSearch = [
     { to: "/pyqs", label: "PYQs", icon: BookOpen },
+    { to: "/pyq-papers", label: "Papers", icon: FileText },
     { to: "/allotment", label: "Allotments", icon: Table2 },
     { to: "/bookmarks", label: "Bookmarks", icon: Bookmark },
     { to: "/progress", label: "Progress", icon: BarChart3 },
@@ -89,7 +95,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const submitQid = async (e: FormEvent) => {
     e.preventDefault();
     const id = qid.trim().toUpperCase();
-    if (!/^[A-Z]{4}\d{3}$/.test(id)) {
+    if (!/^(CMS|[A-Z]{2})[A-Z]{2}\d{3}$/.test(id)) {
       setQidError("Enter a valid ID, like PGAN001");
       return;
     }

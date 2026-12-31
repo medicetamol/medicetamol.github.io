@@ -151,3 +151,8 @@ export function getLong(id: string): Promise<string> {
     return once(path, () => encoded(path, r, (t) => t));
   });
 }
+
+/** Plain JSON from /api/v2, with the same retry and rate-limit waiting (used by PYQ papers). */
+export async function getJson<T>(path: string): Promise<T> {
+  return (await (await request(path)).json()) as T;
+}
