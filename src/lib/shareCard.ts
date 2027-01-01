@@ -34,7 +34,7 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = src;
+    img.crossOrigin = "anonymous"; img.src = src;
   });
 }
 
