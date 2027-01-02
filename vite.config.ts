@@ -98,7 +98,14 @@ export default defineConfig({
   base: "/",
   define: { __BUILD_ID__: JSON.stringify(buildId) },
   build: {
+    // The Firebase chunk is about 545 kB and loads after first paint.
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
+      // These two files are meant to stay in the main bundle.
+      onwarn(warning, warn) {
+        if (warning.message.includes("dynamic import will not move module")) return;
+        warn(warning);
+      },
       output: {
         // Keep big third-party code in its own long-lived chunks so the entry
         // bundle stays small. Firebase is only fetched after first paint.

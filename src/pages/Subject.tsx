@@ -1,11 +1,11 @@
 import { ChevronLeft, Play, Trash2 } from "lucide-react";
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { EXAMS, getSubject } from "../constants";
+import { EXAMS, getSubject, splitQid } from "../constants";
 import { getList } from "../data/loader";
 import { toStubs } from "../data/useLazyPool";
 import { useManifest } from "../data/manifestStore";
 import EmptyState from "../components/EmptyState";
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getAllAnswers, getAllBookmarks } from "../lib/db";
 import type { PYQQuestion, QuestionAnswer } from "../types";
 import { friendly } from "../lib/messages";
@@ -27,14 +27,21 @@ export default function Subject() {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [reload, setReload] = useState(0);
+  const shownRef = useRef("");
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setFailed(false);
+    // a retry keeps the page as it is; only a new subject starts from blank
+    const key = `${examId}/${subjectId}`;
+    if (shownRef.current !== key) {
+      shownRef.current = key;
+      setLoading(true);
+      setFailed(false);
+    }
     getList(examId, subjectId ?? "").then((list) => {
       if (cancelled) return;
       setQuestions(toStubs(list, examId, subjectId ?? ""));
+      setFailed(false);
       setLoading(false);
     }).catch(() => {
       if (cancelled) return;
@@ -73,10 +80,16 @@ export default function Subject() {
     const subjectQids = new Set(questions.map((q) => q.id));
     Promise.all([getAllAnswers(), getAllBookmarks()]).then(([allAnswers, allBookmarks]) => {
       if (cancelled) return;
-      const subjectAnswers = allAnswers.filter((a) => subjectQids.has(a.qid));
+      // without the question list (offline), the id itself tells the exam and subject
+      const mine = (qid: string) => {
+        if (!failed) return subjectQids.has(qid);
+        const id = splitQid(qid);
+        return id?.exam === examId && id.code === subject?.code;
+      };
+      const subjectAnswers = allAnswers.filter((a) => mine(a.qid));
       const attempted = new Set(subjectAnswers.map((a) => a.qid));
       const correct = subjectAnswers.filter((a) => a.incorrect === undefined).length;
-      const bookmarks = allBookmarks.filter((b) => subjectQids.has(b.qid)).length;
+      const bookmarks = allBookmarks.filter((b) => mine(b.qid)).length;
       setAttemptedIds(attempted);
       setSubjectAnswers(subjectAnswers);
       setCorrectCount(correct);
@@ -84,7 +97,7 @@ export default function Subject() {
       setProgressLoaded(true);
     });
     return () => { cancelled = true; };
-  }, [questions, loading]);
+  }, [questions, loading, failed, examId, subject?.code]);
 
   if (!subject) return null;
 
@@ -113,7 +126,7 @@ export default function Subject() {
       ? totalCount
       : (manifestEntry?.topics?.[selectedTopic] ?? 0);
   const attemptedCount = attemptedIds.size;
-  const solvedPct = totalCount > 0 ? Math.round((attemptedCount / totalCount) * 100) : 0;
+  const solvedPct = totalCount > 0 ? Math.min(100, Math.round((attemptedCount / totalCount) * 100)) : 0;
   const accuracyPct = attemptedCount > 0 ? Math.round((correctCount / attemptedCount) * 100) : 0;
 
   // Per-topic counts — from loaded questions once available, else manifest counts
@@ -167,14 +180,7 @@ export default function Subject() {
         </div>
       </div>
 
-      {failed ? (
-        <div className="rounded-xl border border-slate-700 px-4 py-6 text-center">
-          <p className="text-sm text-slate-300">{friendly()}</p>
-          <button type="button" onClick={() => setReload((n) => n + 1)} className="mt-3 rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200">
-            Try again
-          </button>
-        </div>
-      ) : !loading && questions.length === 0 ? (
+      {!failed && !loading && questions.length === 0 ? (
         <EmptyState subject={subject.name} />
       ) : (
         <>
@@ -230,41 +236,50 @@ export default function Subject() {
             </div>
           </div>
 
-          {/* Start bar */}
-          <div className="mt-4 flex items-center justify-between rounded-2xl bg-accent-soft px-4 py-3">
-            <span className="text-sm text-slate-300">
-              {selectedCount} Question{selectedCount === 1 ? "" : "s"} Selected
-            </span>
-            {filtered.length > 0 && filtered.every((q) => attemptedIds.has(q.id)) ? (
-              // Every question in this topic already has a stored answer —
-              // open the read-only attempted-state view instead of a live quiz.
-              <button
-                type="button"
-                onClick={() => {
-                  const answerByQid = new Map(subjectAnswers.map((a) => [a.qid, a]));
-                  const ids = filtered.map((q) => q.id);
-                  const selections = filtered.map((q) => {
-                    const a = answerByQid.get(q.id);
-                    if (!a) return null;
-                    return a.incorrect === undefined ? q.answer : a.incorrect;
-                  });
-                  navigate(`/quiz/${exam}/custom?source=custom&readonly=1&ids=${ids.join(",")}`, {
-                    state: { answers: selections },
-                  });
-                }}
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-accent-ink hover:brightness-110"
-              >
-                <Play size={15} /> Start
+          {/* Start bar; offline it says so instead */}
+          {failed ? (
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-800 px-4 py-3">
+              <span className="text-sm text-slate-300">{friendly()}</span>
+              <button type="button" onClick={() => setReload((n) => n + 1)} className="shrink-0 rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-bold text-slate-200">
+                Try again
               </button>
-            ) : (
-              <Link
-                to={`/quiz/${exam}/${subjectId}?source=direct&topic=${selectedTopic}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-accent-ink hover:brightness-110"
-              >
-                <Play size={15} /> Start
-              </Link>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="mt-4 flex items-center justify-between rounded-2xl bg-accent-soft px-4 py-3">
+              <span className="text-sm text-slate-300">
+                {selectedCount} Question{selectedCount === 1 ? "" : "s"} Selected
+              </span>
+              {filtered.length > 0 && filtered.every((q) => attemptedIds.has(q.id)) ? (
+                // Every question in this topic already has a stored answer —
+                // open the read-only attempted-state view instead of a live quiz.
+                <button
+                  type="button"
+                  onClick={() => {
+                    const answerByQid = new Map(subjectAnswers.map((a) => [a.qid, a]));
+                    const ids = filtered.map((q) => q.id);
+                    const selections = filtered.map((q) => {
+                      const a = answerByQid.get(q.id);
+                      if (!a) return null;
+                      return a.incorrect === undefined ? q.answer : a.incorrect;
+                    });
+                    navigate(`/quiz/${exam}/custom?source=custom&readonly=1&ids=${ids.join(",")}`, {
+                      state: { answers: selections },
+                    });
+                  }}
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-accent-ink hover:brightness-110"
+                >
+                  <Play size={15} /> Start
+                </button>
+              ) : (
+                <Link
+                  to={`/quiz/${exam}/${subjectId}?source=direct&topic=${selectedTopic}`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-accent-ink hover:brightness-110"
+                >
+                  <Play size={15} /> Start
+                </Link>
+              )}
+            </div>
+          )}
 
           {/* Progress section — always rendered so the page layout never shifts: the
               skeleton is replaced in place by the real numbers once they load (zeros
@@ -301,7 +316,7 @@ export default function Subject() {
                       {accuracyPct}% Accuracy
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500">
-                      {attemptedCount} Solved · {totalCount - attemptedCount} Remaining · {bookmarkCount} Bookmark{bookmarkCount === 1 ? "" : "s"}
+                      {attemptedCount} Solved · {Math.max(0, totalCount - attemptedCount)} Remaining · {bookmarkCount} Bookmark{bookmarkCount === 1 ? "" : "s"}
                     </p>
                   </>
                 ) : (
