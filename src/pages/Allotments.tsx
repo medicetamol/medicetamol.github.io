@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
+import { friendly } from "../lib/messages";
 
 // The tool itself (app.js + app.css + the data) lives in the separate "allotments" repo, so it can be
 // updated by pushing there only. In production both repos share one origin (medicetamol.github.io,
@@ -79,7 +80,7 @@ export default function Allotments() {
 
       {failed && (
         <p className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-sm text-slate-400">
-          Could not load the allotment tool. Please check your connection and reload the page.
+          {friendly()}
         </p>
       )}
     </main>

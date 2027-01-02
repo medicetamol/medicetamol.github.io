@@ -4,7 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { SUBJECTS } from "../constants";
 import { getList, pickIds } from "../data/loader";
 import { toStubs } from "../data/useLazyPool";
-import { useManifest } from "../data/manifestStore";
+import { refreshManifest, useManifest } from "../data/manifestStore";
+import { friendly, PICK_FAILED, SUBJECTS_FAILED } from "../lib/messages";
 import { getAllAnswers, getAllBookmarks } from "../lib/db";
 import type { QuestionAnswer } from "../types";
 import type { Exam, PYQQuestion, StatusFilter } from "../types";
@@ -166,52 +167,76 @@ export default function ModuleBuilderCraft() {
 
   // ── Background fetch of the selected subjects' questions (only for Incorrect / Correct / Bookmarked) ──
   const [questionsBySubject, setQuestionsBySubject] = useState<Record<string, PYQQuestion[]>>({});
-  const [dataLoading, setDataLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState(""); // which selection the loaded lists belong to
+  const [loadError, setLoadError] = useState("");
+  const [reload, setReload] = useState(0);
   const topicsKey = JSON.stringify(builderState.topicsBySubject);
+  const wantedKey = `${examId}|${selectedSubjects.join(",")}|${topicsKey}|${reload}`;
 
   useEffect(() => {
-    if (selectedSubjects.length === 0) return;
-    if (!needList) {
-      setDataLoading(false);
-      return;
-    }
+    if (selectedSubjects.length === 0 || !needList) return;
     let cancelled = false;
-    setDataLoading(true);
+    setLoadError("");
 
     Promise.all(
       selectedSubjects.map(async (subjectId) => {
         const chosen = builderState.topicsBySubject[subjectId] ?? ["all"];
-        const list = await getList(examId, subjectId).catch(() => []);
+        const list = await getList(examId, subjectId);
         const qs = toStubs(chosen.includes("all") ? list : list.filter((q) => chosen.includes(q.topicId)), examId, subjectId);
         return [subjectId, qs] as const;
       })
     ).then((results) => {
       if (cancelled) return;
       setQuestionsBySubject(Object.fromEntries(results));
-      setDataLoading(false);
+      setLoadedKey(wantedKey);
+    }).catch((err) => {
+      // one missing subject would make the count wrong, so show no count at all
+      if (!cancelled) setLoadError(friendly(err, SUBJECTS_FAILED));
     });
 
     return () => {
       cancelled = true;
     };
-  }, [examId, selectedSubjects.join(","), needList, topicsKey]);
+  }, [examId, selectedSubjects.join(","), needList, topicsKey, reload]);
+
+  // "All": the counts come from the manifest. A chosen subject missing from it means it never loaded.
+  const manifestMissing = !needList && selectedSubjects.some((id) => !manifest[examId]?.[id]);
+  const [manifestTried, setManifestTried] = useState(false);
+  useEffect(() => {
+    if (!manifestMissing) return;
+    let cancelled = false;
+    setManifestTried(false);
+    void refreshManifest(true).finally(() => { if (!cancelled) setManifestTried(true); });
+    return () => { cancelled = true; };
+  }, [manifestMissing, reload]);
 
   // ── Progress data (separate, fast source — loads independently of JSON fetch) ──
   const [answers, setAnswers] = useState<Record<string, QuestionAnswer>>({});
   const [bookmarkedQids, setBookmarkedQids] = useState<Set<string>>(new Set());
+  const [progressReady, setProgressReady] = useState(false);
+  const [progressError, setProgressError] = useState("");
 
   useEffect(() => {
+    setProgressError("");
     Promise.all([getAllAnswers(), getAllBookmarks()]).then(([a, b]) => {
       setAnswers(Object.fromEntries(a.map((x) => [x.qid, x])));
       setBookmarkedQids(new Set(b.map((x) => x.qid)));
-    });
-  }, []);
+      setProgressReady(true);
+    }).catch((err) => setProgressError(friendly(err)));
+  }, [reload]);
+
+  const countError = needList
+    ? loadError || progressError
+    : manifestMissing && manifestTried ? friendly(undefined, SUBJECTS_FAILED) : "";
+  const dataLoading = !countError && (needList ? loadedKey !== wantedKey || !progressReady : manifestMissing);
 
   // ── User choices (all available immediately, independent of fetch) ──
   const [mode, setMode] = useState<"quiz" | "guide" | null>("quiz"); // Exam Mode preselected
   const [modeError, setModeError] = useState(false);
   const [questionCount, setQuestionCount] = useState(20);
   const [creating, setCreating] = useState(false);
+  const [pickError, setPickError] = useState("");
+  useEffect(() => setPickError(""), [statuses, questionCount]);
 
   const caption = useTypewriterCaption(dataLoading);
 
@@ -268,8 +293,9 @@ export default function ModuleBuilderCraft() {
       window.setTimeout(() => setModeError(false), 1600);
       return;
     }
-    if (dataLoading || matchingCount === 0 || creating) return;
+    if (dataLoading || countError || matchingCount === 0 || creating) return;
     setCreating(true);
+    setPickError("");
 
     let shuffled: PYQQuestion[];
     if (needList) {
@@ -281,7 +307,15 @@ export default function ModuleBuilderCraft() {
         const chosen = builderState.topicsBySubject[subjectId] ?? ["all"];
         return chosen.includes("all") ? [`${examId}:${subjectId}`] : chosen.map((t) => `${examId}:${subjectId}:${t}`);
       });
-      const picked = await pickIds(selections, Math.min(questionCount, matchingCount)).catch(() => []);
+      let picked: string[];
+      try {
+        picked = await pickIds(selections, Math.min(questionCount, matchingCount));
+      } catch (err) {
+        setPickError(friendly(err, PICK_FAILED));
+        setCreating(false);
+        return;
+      }
+      if (!picked.length) setPickError(PICK_FAILED);
       shuffled = picked.map((id) => ({ id }) as PYQQuestion); // only the ids are needed here
     }
 
@@ -317,6 +351,19 @@ export default function ModuleBuilderCraft() {
         <div className="mb-6 rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3.5 text-center text-sm text-slate-400">
           <span>{caption}</span>
           <span className="ml-0.5 inline-block w-px animate-pulse bg-slate-500 align-middle" style={{ height: "1em" }} />
+        </div>
+      )}
+
+      {(countError || pickError) && (
+        <div role="alert" className="mb-6 rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3.5 text-center">
+          <p className="text-sm text-slate-300">{countError || pickError}</p>
+          <button
+            type="button"
+            onClick={() => (countError ? setReload((n) => n + 1) : void handleCreate())}
+            className="mt-3 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink"
+          >
+            Try again
+          </button>
         </div>
       )}
 
@@ -359,13 +406,13 @@ export default function ModuleBuilderCraft() {
 
         <button
           type="button"
-          disabled={dataLoading || matchingCount === 0 || creating}
+          disabled={dataLoading || Boolean(countError) || matchingCount === 0 || creating}
           onClick={handleCreate}
           className="py-3 flex-1 rounded-xl bg-accent px-5 text-xs font-bold text-accent-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
           {dataLoading
             ? "LOADING…"
-            : matchingCount === 0
+            : !countError && matchingCount === 0
               ? "NO QUESTIONS AVAILABLE"
               : "CREATE MODULE"}
         </button>

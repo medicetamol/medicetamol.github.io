@@ -5,6 +5,7 @@ import { useAuth } from "../lib/AuthContext";
 import { MAX_REOPEN_MESSAGE, categoryLabel, fetchMine, formatWhen, getSeen, markRaised, reopenQuery, timeAgo } from "../lib/queries";
 import type { MyQuery, QueryStatus } from "../lib/queries";
 import { markQueriesSeen } from "../lib/queryDot";
+import { friendly } from "../lib/messages";
 
 const STATUS_STYLE: Record<QueryStatus, { label: string; cls: string }> = {
   pending: { label: "Pending", cls: "border-amber-500/50 text-amber-300" },
@@ -39,8 +40,8 @@ export default function MyQueries() {
       setList(rows);
       if (rows.length) markRaised(uid);
       markQueriesSeen(uid, rows);
-    } catch {
-      setError("Couldn't load your queries. Please try again.");
+    } catch (err) {
+      setError(friendly(err));
     } finally {
       setLoading(false);
     }
@@ -66,7 +67,7 @@ export default function MyQueries() {
       setMessage("");
       await load();
     } catch (e) {
-      setReopenError(e instanceof Error ? e.message : "Couldn't reopen the query.");
+      setReopenError(friendly(e));
     } finally {
       setBusy(false);
     }

@@ -1,6 +1,7 @@
 import { AlertTriangle } from "lucide-react";
 import { useState } from "react";
 import { signInWithGoogle } from "../lib/auth";
+import { friendly } from "../lib/messages";
 
 interface Props {
   /** "hard": sign-in is required to proceed (e.g. report error) — dismiss just cancels the action, no soft warning shown.
@@ -23,7 +24,7 @@ export default function AuthPromptModal({ variant, reason, onSignedIn, onDismiss
       await signInWithGoogle();
       onSignedIn();
     } catch (err) {
-      setError("Sign-in was cancelled or failed. Please try again.");
+      setError(friendly(err, "Sign-in didn't finish. Please try again."));
       console.error(err);
     } finally {
       setSigningIn(false);

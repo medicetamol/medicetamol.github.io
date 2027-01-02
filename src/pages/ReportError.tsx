@@ -6,6 +6,7 @@ import { MAX_DESCRIPTION, QUERY_CATEGORIES, compressImage, markRaised, submitQue
 import { findQuestion, loadExplanations } from "../data/questions";
 import type { PYQQuestion } from "../types";
 import AuthPromptModal from "../components/AuthPromptModal";
+import { friendly } from "../lib/messages";
 
 const OPTION_LABELS = ["A", "B", "C", "D", "E", "F"];
 
@@ -85,7 +86,7 @@ export default function ReportError() {
       setImage(small);
       setImagePreview(URL.createObjectURL(small));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't use that image.");
+      setError(err instanceof Error && /image|screenshot/i.test(err.message) && err.name === "Error" ? err.message : "Couldn't use that image. Please try another one.");
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
   };
@@ -115,7 +116,7 @@ export default function ReportError() {
       setDone(true);
     } catch (err) {
       console.error(err);
-      setError(err instanceof Error ? err.message : "Couldn't submit the query. Please try again.");
+      setError(friendly(err));
     } finally {
       setSubmitting(false);
     }

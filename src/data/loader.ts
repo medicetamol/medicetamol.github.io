@@ -23,6 +23,8 @@ class Stale extends Error {}
 async function request(path: string): Promise<Response> {
   for (let attempt = 0; ; attempt++) {
     let res: Response | null = null;
+    // no internet: say so at once instead of retrying
+    if (navigator.onLine === false) throw new Error("offline");
     try {
       const token = await auth.currentUser?.getIdToken();
       res = await fetch(`${API_BASE}/api/v2/${path}`, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined);
@@ -74,7 +76,14 @@ async function encoded<T>(path: string, rev: string, parse: (text: string) => T)
 
 const questionsOf = (text: string) => (JSON.parse(text) as { questions: ApiQuestion[] }).questions.map(toQuestion);
 
+const revKey = (exam: string, subject: string) => `mc_rev:${exam}/${subject}`;
+
 async function subjectRev(exam: string, subject: string): Promise<string | undefined> {
+  // offline: use the version saved on this device, even if newer questions exist
+  if (navigator.onLine === false) {
+    const saved = localStorage.getItem(revKey(exam, subject));
+    if (saved) return saved;
+  }
   if (!revOf(exam, subject)) await refreshManifest(true);
   if (!getStamp()) throw new Error("offline");
   return revOf(exam, subject);
@@ -94,6 +103,7 @@ export function getList(exam: string, subject: string): Promise<LightQuestion[]>
         void save(path, bytes);
       }
       const rows = JSON.parse(new TextDecoder().decode(bytes)) as [string, string, number | null][];
+      try { localStorage.setItem(revKey(exam, subject), r); } catch { /* storage full or blocked */ }
       return rows.map(([id, topicId, year]) => ({ id, topicId, year: year ?? 0 }));
     });
   });

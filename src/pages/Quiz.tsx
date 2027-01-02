@@ -18,7 +18,6 @@ import { useHeaderAction } from "../components/Layout";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { getManifest } from "../data/manifestStore";
 import {
-  findQuestion,
   fetchQuiz,
   explanationBaseUrl,
   hasDetailedExplanation,
@@ -41,8 +40,9 @@ import {
 } from "../lib/db";
 import { useAuth } from "../lib/AuthContext";
 import { syncAfterModuleFinish } from "../lib/syncEngine";
-import { getBlock, getList } from "../data/loader";
+import { getBlock, getByIds, getList } from "../data/loader";
 import { toStubs, stubsForIds, hydrate, blockByIds, useLazyPool } from "../data/useLazyPool";
+import { peekQuestion } from "../data/questions";
 import { checkDqbMilestone, checkStreakMilestone } from "../lib/authPrompt";
 import AuthPromptModal from "../components/AuthPromptModal";
 import { readModuleDraft, writeModuleDraft, clearModuleDraft } from "../lib/moduleDraft";
@@ -54,6 +54,7 @@ import { buildShareCardFile } from "../lib/shareCard";
 import type { Exam, PYQQuestion, QuizAnswer } from "../types";
 import { SUBJECTS } from "../constants";
 import { isStandalone } from "../lib/pwa";
+import { friendly } from "../lib/messages";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -122,6 +123,8 @@ export default function Quiz() {
   // Derive session identity
   const [targetQuestion, setTargetQuestion] = useState<PYQQuestion | undefined>(undefined);
   const [targetReady, setTargetReady] = useState(!questionId);
+  const [targetError, setTargetError] = useState("");
+  const [targetAttempt, setTargetAttempt] = useState(0);
 
   useEffect(() => {
     if (!questionId) {
@@ -131,13 +134,17 @@ export default function Quiz() {
     }
     let cancelled = false;
     setTargetReady(false);
-    findQuestion(questionId).then((result) => {
-      if (cancelled) return;
-      setTargetQuestion(result);
-      setTargetReady(true);
-    });
+    setTargetError("");
+    // getByIds throws when the download fails, so that never reads as "no such question"
+    (async () => peekQuestion(questionId) ?? (await getByIds([questionId]))[0])()
+      .then((result) => {
+        if (cancelled) return;
+        setTargetQuestion(result);
+        setTargetReady(true);
+      })
+      .catch((err) => { if (!cancelled) setTargetError(friendly(err)); });
     return () => { cancelled = true; };
-  }, [questionId]);
+  }, [questionId, targetAttempt]);
 
   const examId = ((exam as Exam | undefined) ?? targetQuestion?.exam ?? "NEET-PG") as Exam;
   const isSolveLink = Boolean(questionId);
@@ -767,8 +774,10 @@ export default function Quiz() {
   }, [isQuizMode, submitted, question?.id, secondsLeft]);
 
   // ── Global timer (quiz mode) ──
+  // The clock stands still while there is no question on screen to answer.
+  const clockHeld = !startIndexReady || !question || Boolean(question.stub) || lazy.failed;
   useEffect(() => {
-    if (!isQuizMode || !poolReady) return;
+    if (!isQuizMode || !poolReady || clockHeld) return;
 
     const timer = window.setInterval(() => {
       if (!globalTimerRunningRef.current) return;
@@ -776,7 +785,7 @@ export default function Quiz() {
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [isQuizMode, poolReady]);
+  }, [isQuizMode, poolReady, clockHeld]);
 
   // Time up → submit. Kept out of the state updater above: calling finishQuiz (which sets
   // state and navigates) from inside an updater is a side effect during render.
@@ -1335,20 +1344,20 @@ export default function Quiz() {
     pool.map((q, i) => (guessMarked.has(q.id) ? i : -1)).filter((i) => i >= 0)
   );
 
-  if (listFailed || lazy.failed) {
+  if (targetError || listFailed || lazy.failed) {
     return (
       <main className="mx-auto max-w-md px-4 py-16 text-center">
-        <p className="text-sm text-slate-300">Couldn’t load questions. Check your connection.</p>
-        <button type="button" onClick={() => (listFailed ? setReload((n) => n + 1) : lazy.retry())}
+        <p className="text-sm text-slate-300">{targetError || friendly()}</p>
+        <button type="button" onClick={() => (targetError ? setTargetAttempt((n) => n + 1) : listFailed ? setReload((n) => n + 1) : lazy.retry())}
           className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">
-          Retry
+          Try again
         </button>
       </main>
     );
   }
 
-  if (!startIndexReady || !poolReady || !pool.length || question?.stub) {
-    if (!startIndexReady || !poolReady || question?.stub) {
+  if (!targetReady || !startIndexReady || !poolReady || !pool.length || question?.stub) {
+    if (!targetReady || !startIndexReady || !poolReady || question?.stub) {
       return (
         <main
           className="relative mx-auto min-h-dvh w-full max-w-4xl px-1 pb-24 sm:px-2"

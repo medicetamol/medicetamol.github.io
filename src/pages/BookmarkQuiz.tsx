@@ -27,6 +27,7 @@ import AskAiSheet from "../components/AskAiSheet";
 import MarkdownContent from "../components/MarkdownContent";
 import { buildShareCardFile } from "../lib/shareCard";
 import type { Exam, PYQQuestion, QuizAnswer } from "../types";
+import { friendly } from "../lib/messages";
 
 const SECONDS_PER_QUESTION = 60;
 const LAST_TEN_SECONDS = 10;
@@ -43,7 +44,7 @@ function decodeQid(qid: string): { exam: Exam; subjectId: string } | null {
   return { exam: parts.exam as Exam, subjectId: subject.id };
 }
 
-type LoadState = "loading" | "ready" | "empty";
+type LoadState = "loading" | "ready" | "empty" | "error";
 
 // ─── Craft step: subject header + topic filter + "Solve Module" ──
 export default function BookmarkQuiz() {
@@ -55,6 +56,8 @@ export default function BookmarkQuiz() {
   const [bundle, setBundle] = useState<PYQQuestion[]>([]);
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
   const [started, setStarted] = useState(false);
+  const [loadError, setLoadError] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -65,15 +68,19 @@ export default function BookmarkQuiz() {
       if (cancelled) return;
       const bookmarkedIds = items.map((b) => b.qid);
       const relevantIds = bookmarkedIds.filter((qid) => decodeQid(qid)?.subjectId === subjectId);
-      const questions = await stubsForIds(relevantIds).catch(() => []);
+      const questions = await stubsForIds(relevantIds);
 
       if (cancelled) return;
       setBundle(questions);
       setLoadState(questions.length ? "ready" : "empty");
+    }).catch((err) => {
+      if (cancelled) return;
+      setLoadError(friendly(err));
+      setLoadState("error");
     });
 
     return () => { cancelled = true; };
-  }, [subjectId]);
+  }, [subjectId, attempt]);
 
   const topics = useMemo(() => {
     return Array.from(
@@ -124,7 +131,16 @@ export default function BookmarkQuiz() {
         </div>
       )}
 
-      {loadState !== "empty" && (
+      {loadState === "error" && (
+        <div className="text-center">
+          <p className="text-sm text-slate-300">{loadError}</p>
+          <button type="button" onClick={() => setAttempt((n) => n + 1)} className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">
+            Try again
+          </button>
+        </div>
+      )}
+
+      {loadState !== "empty" && loadState !== "error" && (
         <>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
             <div className="flex flex-wrap gap-2">
@@ -440,7 +456,7 @@ function ReviewSession({
     return (
       <main className="mx-auto max-w-md px-4 py-16 text-center text-sm text-slate-300">
         {lazy.failed ? (
-          <button type="button" onClick={lazy.retry} className="underline">Couldn’t load. Tap to retry.</button>
+          <button type="button" onClick={lazy.retry} className="underline">{friendly()} Tap to retry.</button>
         ) : "Loading…"}
         <button type="button" onClick={onExit} className="mt-4 block w-full text-slate-400">Back</button>
       </main>

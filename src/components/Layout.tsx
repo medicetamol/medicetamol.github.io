@@ -3,6 +3,8 @@ import { ArrowRight, BarChart3, Bookmark, BookOpen, Menu, Search, Settings, Tabl
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import AdminBell from "./AdminBell";
 import { useQueryDot, useQueryDotCheck } from "../lib/queryDot";
+import { friendly, BUSY } from "../lib/messages";
+import { getByIds, limitListeners } from "../data/loader";
 
 // ─── Header actions slot ────────────────────────────────────────────────────
 // Lets any page register a right-side icon/button in the top navbar (e.g. the
@@ -30,6 +32,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const qidInputRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    limitListeners.add(setWaiting);
+    return () => { limitListeners.delete(setWaiting); };
+  }, []);
   useQueryDotCheck(); // one request per site open, only for people who have raised a query
   const queryDot = useQueryDot(); // my query was resolved / rejected since I last looked
 
@@ -102,8 +109,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     setQidBusy(true);
     setQidError("");
     try {
-      const { findQuestion } = await import("../data/questions");
-      const found = await findQuestion(id);
+      const found = (await getByIds([id]))[0]; // throws if the download fails
       if (!found) {
         setQidError("No question found with that ID");
         return;
@@ -112,8 +118,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       setQidOpen(false);
       setOpen(false);
       navigate(`/solve/${id}`);
-    } catch {
-      setQidError("Couldn't search right now. Try again");
+    } catch (err) {
+      setQidError(friendly(err));
     } finally {
       setQidBusy(false);
     }
@@ -203,6 +209,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
         </header>
+
+        {waiting && (
+          <p role="status" className="fixed inset-x-3 top-16 z-40 mx-auto max-w-md rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-center text-sm text-slate-200 shadow-lg">
+            {BUSY}
+          </p>
+        )}
 
         {children}
 

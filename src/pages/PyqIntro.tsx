@@ -6,6 +6,7 @@ import { duration, formatMarks, getPaper, paperTitle, type Paper } from "../data
 import { getByIds } from "../data/loader";
 import { useAuth } from "../lib/AuthContext";
 import { attemptsOf, pullAttempts, writeLocal, type Attempt } from "../lib/pyqStore";
+import { friendly } from "../lib/messages";
 
 export default function PyqIntro() {
   const { paperId = "" } = useParams();
@@ -35,7 +36,7 @@ export default function PyqIntro() {
   if (failed) {
     return (
       <main className="mx-auto max-w-md px-4 py-16 text-center">
-        <p className="text-sm text-slate-300">Couldn’t load this paper. Check your connection.</p>
+        <p className="text-sm text-slate-300">{friendly()}</p>
         <button type="button" onClick={load} className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">Retry</button>
       </main>
     );
@@ -69,7 +70,7 @@ export default function PyqIntro() {
       writeLocal(attempt);
       navigate(`/pyq-papers/${paper.id}/exam`);
     } catch {
-      setError("Couldn’t start the paper. Check your connection and try again.");
+      setError(friendly());
       setBusy(false);
     }
   }

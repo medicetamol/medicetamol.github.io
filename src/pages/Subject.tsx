@@ -8,6 +8,7 @@ import EmptyState from "../components/EmptyState";
 import React, { useEffect, useMemo, useState } from 'react';
 import { getAllAnswers, getAllBookmarks } from "../lib/db";
 import type { PYQQuestion, QuestionAnswer } from "../types";
+import { friendly } from "../lib/messages";
 
 type SubjectManifest = { total: number; topics: Record<string, number> };
 type Manifest = Record<string, Record<string, SubjectManifest>>;
@@ -43,6 +44,14 @@ export default function Subject() {
     });
     return () => { cancelled = true; };
   }, [examId, subjectId, reload]);
+
+  // load by itself when the internet returns
+  useEffect(() => {
+    if (!failed) return;
+    const again = () => setReload((n) => n + 1);
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, [failed]);
 
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
 
@@ -159,9 +168,12 @@ export default function Subject() {
       </div>
 
       {failed ? (
-        <button type="button" onClick={() => setReload((n) => n + 1)} className="text-sm text-slate-300 underline">
-          Couldn’t load. Tap to retry.
-        </button>
+        <div className="rounded-xl border border-slate-700 px-4 py-6 text-center">
+          <p className="text-sm text-slate-300">{friendly()}</p>
+          <button type="button" onClick={() => setReload((n) => n + 1)} className="mt-3 rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200">
+            Try again
+          </button>
+        </div>
       ) : !loading && questions.length === 0 ? (
         <EmptyState subject={subject.name} />
       ) : (

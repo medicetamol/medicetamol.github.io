@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { EXAMS, SUBJECTS } from "../constants";
 import { getMeta } from "../data/loader";
 import { decodeModuleParams, subjectNamesFromIds } from "../lib/moduleShareCode";
+import { friendly } from "../lib/messages";
 
 // ─── Typewriter caption (same pattern as Step 2) ────────────────────────────
 
@@ -98,10 +99,13 @@ export default function SharedModule() {
 
   const [validIds, setValidIds] = useState<string[] | null>(null); // null = still loading
   const [loadFailed, setLoadFailed] = useState(false);
+  const [loadError, setLoadError] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!decoded) return;
     let cancelled = false;
+    setLoadError("");
 
     // Ask the API for exactly the questions in the link; ids that no longer exist are dropped.
     getMeta(decoded.ids)
@@ -115,16 +119,16 @@ export default function SharedModule() {
           setValidIds(stillValid);
         }
       })
-      .catch(() => {
-        if (!cancelled) setLoadFailed(true);
+      .catch((err) => {
+        if (!cancelled) setLoadError(friendly(err));
       });
 
     return () => {
       cancelled = true;
     };
-  }, [decoded]);
+  }, [decoded, attempt]);
 
-  const caption = useTypewriterCaption(!loadFailed && validIds === null && Boolean(decoded));
+  const caption = useTypewriterCaption(!loadFailed && !loadError && validIds === null && Boolean(decoded));
 
   if (!decoded) {
     return (
@@ -136,6 +140,17 @@ export default function SharedModule() {
         <Link to="/pyqs" className="mt-6 inline-block rounded-xl bg-accent px-5 py-3 text-sm font-bold text-accent-ink">
           Go to PYQs
         </Link>
+      </main>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <main className="mx-auto max-w-lg px-4 py-14 text-center sm:px-6">
+        <p className="text-sm text-slate-300">{loadError}</p>
+        <button type="button" onClick={() => setAttempt((n) => n + 1)} className="mt-6 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-accent-ink">
+          Try again
+        </button>
       </main>
     );
   }

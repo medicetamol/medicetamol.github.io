@@ -6,6 +6,7 @@ import { useAuth } from "../lib/AuthContext";
 import { getAllBookmarks } from "../lib/db";
 import { attemptsOf, pullAttempts, pushInBackground, writeLocal, type Attempt } from "../lib/pyqStore";
 import { DonutChart } from "./Result";
+import { friendly } from "../lib/messages";
 
 const card = "rounded-2xl border border-slate-800 bg-slate-900/60 p-5";
 const main = "w-full rounded-xl bg-accent px-4 py-3.5 text-center text-sm font-bold text-accent-ink";
@@ -153,7 +154,7 @@ export default function PyqResult() {
         {attempt.state === "done" && !paper?.hidden && <Link to={`/pyq-papers/${paperId}`} className={`block ${plain}`}>Reattempt</Link>}
       </div>
       {keyFailed && (
-        <p className="mt-3 text-center text-xs text-slate-400">Couldn’t check the answer key. <button type="button" className="font-semibold text-accent-text" onClick={() => setRetry((n) => n + 1)}>Retry</button></p>
+        <p className="mt-3 text-center text-xs text-slate-400">{friendly()} <button type="button" className="font-semibold text-accent-text" onClick={() => setRetry((n) => n + 1)}>Retry</button></p>
       )}
 
       {layout && (

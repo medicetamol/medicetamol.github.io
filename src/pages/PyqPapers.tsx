@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { EXAM_ORDER, comparePapers, formatMarks, getPaper, getPapers, paperTitle, summaryOf, type PaperInfo } from "../data/pyq";
 import { useAuth } from "../lib/AuthContext";
 import { attemptsOf, pullAttempts, pushDirtyAttempts, type Attempt } from "../lib/pyqStore";
+import { friendly } from "../lib/messages";
 
 function status(p: PaperInfo, a: Attempt | undefined): { text: string; to: string; tone: string } {
   const base = `/pyq-papers/${p.id}`;
@@ -55,7 +56,7 @@ export default function PyqPapers() {
 
       {failed && (
         <div className="mt-8 text-center">
-          <p className="text-sm text-slate-300">Couldn’t load the papers. Check your connection.</p>
+          <p className="text-sm text-slate-300">{friendly()}</p>
           <button type="button" onClick={load} className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">Retry</button>
         </div>
       )}

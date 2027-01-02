@@ -10,6 +10,7 @@ import { useAuth } from "../lib/AuthContext";
 import { isBookmarked, recordDailyActivityBatch, toggleBookmark } from "../lib/db";
 import { attemptsOf, pushInBackground, writeLocal, type Attempt } from "../lib/pyqStore";
 import type { PYQQuestion } from "../types";
+import { friendly } from "../lib/messages";
 
 const SWIPE = 60;
 const center = "mx-auto max-w-md px-4 py-16 text-center";
@@ -37,7 +38,7 @@ export default function PyqExam() {
       const full = { ...found, layout: p.sections, marking: p.marking, version: p.version };
       writeLocal(full);
       setAttempt(full);
-    }).catch(() => { if (!cancelled) setProblem("Couldn’t load the paper. Check your connection."); });
+    }).catch(() => { if (!cancelled) setProblem(friendly()); });
     return () => { cancelled = true; };
   }, [user?.uid, paperId, retry]);
 
@@ -245,7 +246,7 @@ function Exam({ initial }: { initial: Attempt }) {
   const button = "rounded-xl border border-slate-700 bg-slate-800 px-4 py-3.5 text-sm font-semibold text-slate-200 disabled:opacity-40";
 
   if (submitting) return <main className={center} aria-busy="true"><p className="text-sm text-slate-300">Submitting…</p></main>;
-  if (submitFailed) return <main className={center}><p className="text-sm text-slate-300">Couldn’t submit. Your answers are saved on this device.</p><button type="button" className={primary} onClick={() => void submit()}>Retry</button></main>;
+  if (submitFailed) return <main className={center}><p className="text-sm text-slate-300">{friendly()} Your answers are saved on this device.</p><button type="button" className={primary} onClick={() => void submit()}>Retry</button></main>;
 
   return (
     <main className="relative mx-auto w-full max-w-4xl px-1 pb-24 sm:px-2">
@@ -275,7 +276,7 @@ function Exam({ initial }: { initial: Attempt }) {
 
       {lazy.failed ? (
         <div className={center}>
-          <p className="text-sm text-slate-300">Couldn’t load this question. The timer is stopped.</p>
+          <p className="text-sm text-slate-300">{friendly()} The timer is stopped.</p>
           <button type="button" className={primary} onClick={lazy.retry}>Retry</button>
         </div>
       ) : question.stub ? (

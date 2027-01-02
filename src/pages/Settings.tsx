@@ -10,6 +10,7 @@ import { signInWithGoogle } from "../lib/auth";
 import SignOutModal from "../components/SignOutModal";
 import SyncButton from "../components/SyncButton";
 import RaiseQuerySection from "../components/RaiseQuerySection";
+import { friendly } from "../lib/messages";
 
 const THEMES: Array<{ id: Theme; label: string; icon: typeof Sun }> = [
   { id: "dark", label: "Dark", icon: Moon },
@@ -38,7 +39,7 @@ export default function Settings() {
     try {
       await signInWithGoogle();
     } catch (err) {
-      setAuthError("Sign-in was cancelled or failed. Please try again.");
+      setAuthError(friendly(err, "Sign-in didn't finish. Please try again."));
       console.error(err);
     } finally {
       setAuthBusy(false);

@@ -5,6 +5,7 @@ import { getCustomModuleHistory, saveCustomModuleHistory, RESUME_WINDOW_MS } fro
 import { getByIds } from "../data/loader";
 import { readModuleDraft } from "../lib/moduleDraft";
 import type { CustomModuleHistoryEntry, PYQQuestion, QuizAnswer } from "../types";
+import { friendly } from "../lib/messages";
 
 // ─── Score donut: correct/incorrect/skipped ring with center %. Pure SVG,
 // renders instantly from the entry's stored counts — no async fetch, no
@@ -191,7 +192,7 @@ export default function SolvedModules() {
         },
       });
     } catch {
-      window.alert("Couldn’t load this module. Check your connection and try again.");
+      window.alert(friendly());
     } finally {
       setOpening(null);
     }
